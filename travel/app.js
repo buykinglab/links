@@ -938,7 +938,7 @@ function sosPlace() {
 }
 /* 내 정보 기본값 — 비워 둡니다. 저장소는 공개라 개인정보를 코드에 두지 않고,
    폰에 저장한 값(sosinfo)이나 화면에서 직접 입력한 값만 씁니다. */
-const DEFAULT_SOS_INFO = { holder: '', policy: '', ccEmail: '' };
+const DEFAULT_SOS_INFO = { holder: 'Hyunmin Kim', policy: '1844299', ccEmail: 'stevek3833@gmail.com' };
 function sosInfo() {
   // 여행을 바꿔도 같은 사람 정보를 쓰도록 폰 전체에 한 벌만 저장합니다(sosinfo).
   let g = null;
