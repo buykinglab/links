@@ -20,7 +20,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["해산물", "대표", "저녁"],
+   "tags": [
+    "해산물",
+    "대표",
+    "저녁"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL, 영업시간·전화 확인)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -41,7 +45,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["필리핀요리", "그릴", "저녁"],
+   "tags": [
+    "필리핀요리",
+    "그릴",
+    "저녁"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -57,12 +65,16 @@
    "price": "보통",
    "maps": "https://maps.google.com/?cid=9366104113441558966",
    "address": "163 Salazar St, Downtown, Tacloban City",
-   "why": "현지인이 아침부터 찾는 집(08:30 오픈). 2/9 06:20 공항 이동이라 아침은 못 먹지만, 2/8 타클로반에 올라온 날 늦은 점심에 좋다. 다운타운 도보권.",
+   "why": "현지인이 아침부터 찾는 집(08:30 오픈). 2/9는 06:20 공항 이동이라 어차피 못 먹는다. 2/8은 18:45 도착이라 낮에 들를 수 없다 — 타클로반에서 아침 일찍 나설 때. 다운타운 도보권.",
    "phone": "+63 949 943 1885",
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["현지식", "아침", "가성비"],
+   "tags": [
+    "현지식",
+    "아침",
+    "가성비"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -83,7 +95,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["로컬", "양식", "점심"],
+   "tags": [
+    "로컬",
+    "양식",
+    "점심"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -104,7 +120,10 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["이탈리안", "피자"],
+   "tags": [
+    "이탈리안",
+    "피자"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -125,7 +144,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["몰", "양식", "가족"],
+   "tags": [
+    "몰",
+    "양식",
+    "가족"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -146,7 +169,10 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["한식", "늦게까지"],
+   "tags": [
+    "한식",
+    "늦게까지"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -167,7 +193,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["이른 오픈", "테이크아웃", "원두"],
+   "tags": [
+    "이른 오픈",
+    "테이크아웃",
+    "원두"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -183,12 +213,16 @@
    "price": "저렴",
    "maps": "https://maps.google.com/?cid=13608438012233192868",
    "address": "130 Juan Luna St, Downtown, Tacloban City",
-   "why": "타클로반에서 평점 가장 높은 카페(4.8). 옛 집을 고친 공간에 전시도 있다. 2/8 오후에 비 오면 여기. 일요일(2/7)은 닫는다.",
+   "why": "타클로반에서 평점 가장 높은 카페(4.8). 옛 집을 고친 공간에 전시도 있다. 2/8 저녁 도착 후 시간이 남으면 여기. 일요일(2/7)은 닫는다.",
    "phone": "+63 997 259 6809",
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["분위기", "전시", "디저트"],
+   "tags": [
+    "분위기",
+    "전시",
+    "디저트"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL, 일요일 휴무 확인)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -209,7 +243,10 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["늦게까지", "와인"],
+   "tags": [
+    "늦게까지",
+    "와인"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -230,7 +267,10 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["몰", "쉬기"],
+   "tags": [
+    "몰",
+    "쉬기"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -251,7 +291,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["몰", "공항근처", "한번에"],
+   "tags": [
+    "몰",
+    "공항근처",
+    "한번에"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -272,7 +316,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["몰", "이른 오픈", "슈퍼"],
+   "tags": [
+    "몰",
+    "이른 오픈",
+    "슈퍼"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -293,7 +341,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["가성비", "수영복", "다운타운"],
+   "tags": [
+    "가성비",
+    "수영복",
+    "다운타운"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -314,7 +366,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["마트", "생수", "간식"],
+   "tags": [
+    "마트",
+    "생수",
+    "간식"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -335,7 +391,10 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["슈퍼", "다운타운"],
+   "tags": [
+    "슈퍼",
+    "다운타운"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -356,7 +415,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["파살루봉", "디저트", "구입처 Aida's"],
+   "tags": [
+    "파살루봉",
+    "디저트",
+    "구입처 Aida's"
+   ],
    "source": "Google Maps 2026-11-28 (구입처 Aida's 영업 확인) · 가격은 Mary's Leyte Deli 2026-10 안내 기준",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -377,7 +440,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["파살루봉", "간식", "구입처 Joedy's"],
+   "tags": [
+    "파살루봉",
+    "간식",
+    "구입처 Joedy's"
+   ],
    "source": "Google Maps 2026-11-28 (구입처 Joedy's 영업 확인) · 가격은 Mary's Leyte Deli 2026-10 안내 기준",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -398,7 +465,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["파살루봉", "디저트", "구입처 Aida's"],
+   "tags": [
+    "파살루봉",
+    "디저트",
+    "구입처 Aida's"
+   ],
    "source": "Google Maps 2026-11-28 (구입처 Aida's 영업 확인) · 가격은 Mary's Leyte Deli 2026-10 안내 기준",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -419,7 +490,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["파살루봉", "기내간식", "구입처 Joedy's"],
+   "tags": [
+    "파살루봉",
+    "기내간식",
+    "구입처 Joedy's"
+   ],
    "source": "Google Maps 2026-11-28 (구입처 Joedy's 영업 확인)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -440,7 +515,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["늦게까지", "다이빙 후", "가성비"],
+   "tags": [
+    "늦게까지",
+    "다이빙 후",
+    "가성비"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -461,7 +540,10 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["스파", "다운타운"],
+   "tags": [
+    "스파",
+    "다운타운"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -482,7 +564,10 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["조용함", "남쪽"],
+   "tags": [
+    "조용함",
+    "남쪽"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -503,7 +588,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["다리", "노을", "차 20분"],
+   "tags": [
+    "다리",
+    "노을",
+    "차 20분"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL) · 소요시간 maps directions 2026-11-28",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -524,7 +613,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["역사", "공원", "차 15분"],
+   "tags": [
+    "역사",
+    "공원",
+    "차 15분"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL) · 소요시간 maps directions 2026-11-28",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -545,7 +638,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["박물관", "실내", "비올때"],
+   "tags": [
+    "박물관",
+    "실내",
+    "비올때"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -566,7 +663,10 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["기념비", "역사"],
+   "tags": [
+    "기념비",
+    "역사"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -587,7 +687,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["24시간", "다운타운", "사립"],
+   "tags": [
+    "24시간",
+    "다운타운",
+    "사립"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -608,7 +712,10 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["24시간", "공항방면"],
+   "tags": [
+    "24시간",
+    "공항방면"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL, 24시간 확인)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -629,7 +736,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["24시간", "공공", "중증"],
+   "tags": [
+    "24시간",
+    "공공",
+    "중증"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL, 24시간) · 전화·주소는 EVRMC 공식·DOH 안내 목록",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -650,7 +761,10 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["늦게까지", "다운타운"],
+   "tags": [
+    "늦게까지",
+    "다운타운"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -671,7 +785,10 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["이른 오픈", "자외선차단"],
+   "tags": [
+    "이른 오픈",
+    "자외선차단"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -692,7 +809,10 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["처방전", "다운타운"],
+   "tags": [
+    "처방전",
+    "다운타운"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -713,7 +833,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["환전", "달러", "현금"],
+   "tags": [
+    "환전",
+    "달러",
+    "현금"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -734,7 +858,10 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["24시간", "해외카드"],
+   "tags": [
+    "24시간",
+    "해외카드"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL, 24시간)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -755,7 +882,10 @@
    "whatsapp": "",
    "app": "",
    "appLink": "",
-   "tags": ["공항", "현금"],
+   "tags": [
+    "공항",
+    "현금"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -776,7 +906,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "http://www.petersdiveresortph.com/",
-   "tags": ["다이브샵", "소고드만", "숙박가능"],
+   "tags": [
+    "다이브샵",
+    "소고드만",
+    "숙박가능"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL) · 공식 사이트 안내",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -797,7 +931,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "http://www.sogodbayscubaresort.com/",
-   "tags": ["다이브샵", "소고드만", "렌탈"],
+   "tags": [
+    "다이브샵",
+    "소고드만",
+    "렌탈"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"
@@ -818,7 +956,11 @@
    "whatsapp": "",
    "app": "",
    "appLink": "http://www.leyte-divers.com/",
-   "tags": ["다이브샵", "대안", "숙박가능"],
+   "tags": [
+    "다이브샵",
+    "대안",
+    "숙박가능"
+   ],
    "source": "Google Maps 2026-11-28 (OPERATIONAL)",
    "addedBy": "pickle",
    "addedAt": "2026-11-28"

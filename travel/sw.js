@@ -1,5 +1,5 @@
 /* 다이빙 여행 PWA — 화면은 캐시에서 즉시, 데이터는 네트워크 우선 */
-var V = 'trip-v24';
+var V = 'trip-v25';
 var SHELL = ['./', 'index.html', 'style.css?v=20261128n', 'app.js?v=20261207a', 'search.js?v=20261128', 'sync.js?v=20261128', 'manifest.webmanifest', 'icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
