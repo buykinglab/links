@@ -1,0 +1,1441 @@
+{
+ "schema": 1,
+ "trip": "cebu-2026-12",
+ "updated": "2026-11-28",
+ "home": {
+  "name": "씨홀스 다이브",
+  "ll": [
+   10.2872,
+   124.0022
+  ]
+ },
+ "places": [
+  {
+   "id": "buko-seaside",
+   "name": "Buko Seaside Bar & Restaurant",
+   "category": "맛집",
+   "area": "Maribago",
+   "rating": 4.8,
+   "reviews": 3061,
+   "hours": "11:00–22:00",
+   "price": "보통",
+   "dist": {
+    "min": 8,
+    "km": 1.7,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=10261134558490432916",
+   "address": "Kontiki Datag, Maribago",
+   "why": "바다 바로 앞 테이블. 12월 일몰이 17:20이라 17시 전에 앉으면 선셋 자리. 해산물·필리핀 요리와 맥주.",
+   "phone": "+63 917 140 5696",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "선셋",
+    "해산물"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "7107",
+   "name": "7107 Restaurant",
+   "category": "맛집",
+   "area": "Maribago",
+   "rating": 4.9,
+   "reviews": 5124,
+   "hours": "11:00–21:00",
+   "price": "보통",
+   "dist": {
+    "min": 4,
+    "km": 1.2,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=6353263034578126600",
+   "address": "Maribago, Lapu-Lapu",
+   "why": "리뷰 5천 개가 넘는 마리바고 대표 필리핀 요리집. 21시 마감이라 다이빙 끝나고 19시 전후로.",
+   "phone": "+63 967 204 0839",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "필리핀요리",
+    "대표"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "gold-mango",
+   "name": "Gold Mango Grill & Restaurant",
+   "category": "맛집",
+   "area": "Maribago",
+   "rating": 4.6,
+   "reviews": 2984,
+   "hours": "11:00–22:00",
+   "price": "보통",
+   "dist": {
+    "min": 3,
+    "km": 0.8,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=1059706312295605133",
+   "address": "M.L. Quezon Hwy, Maribago",
+   "why": "M.L. Quezon 하이웨이. 그릴 해산물과 필리핀 정찬, 테이블이 넓어 여럿이 가도 편하다.",
+   "phone": "+63 917 122 0520",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "그릴",
+    "단체"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "chonnom",
+   "name": "Chonnom Korean Restaurant (촌놈)",
+   "category": "맛집",
+   "area": "Maribago",
+   "rating": 4.9,
+   "reviews": 919,
+   "hours": "12:00–01:00",
+   "price": "보통",
+   "dist": {
+    "min": 3,
+    "km": 0.8,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=14306654453647716050",
+   "address": "Bagumbayan 1, Maribago",
+   "why": "한식. 새벽 1시까지 해서 다이빙 후 늦은 저녁이나 술자리에 맞다.",
+   "phone": "+63 927 197 7941",
+   "whatsapp": "",
+   "app": "카카오톡 채널",
+   "appLink": "http://pf.kakao.com/_xigMHxj",
+   "tags": [
+    "한식",
+    "늦게까지"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "crab-seafood",
+   "name": "The Crab Seafood & Grill",
+   "category": "맛집",
+   "area": "Maribago",
+   "rating": 4.6,
+   "reviews": 519,
+   "hours": "11:00–22:00",
+   "price": "높음",
+   "dist": {
+    "min": 5,
+    "km": 1.3,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=5757552554106262314",
+   "address": "Agus Gamay, Maribago",
+   "why": "게·해산물 전문. 가격대가 '높음'이라 마지막 날 기념 저녁처럼 한 번 쓸 곳.",
+   "phone": "+63 917 140 5657",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "게",
+    "기념일"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "labuyo",
+   "name": "Labuyo Native Restaurant",
+   "category": "맛집",
+   "area": "Maribago",
+   "rating": 4.4,
+   "reviews": 1125,
+   "hours": "10:30–21:00",
+   "price": "보통",
+   "dist": {
+    "min": 3,
+    "km": 0.6,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=12645619507384427716",
+   "address": "M.L. Quezon Hwy, Maribago",
+   "why": "현지식(필리핀 전통) 요리. 실내 테이블이라 비 오는 점심에 무난하다.",
+   "phone": "+63 32 509 4702",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "현지식",
+    "실내"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "maribago-grill",
+   "name": "Maribago Grill",
+   "category": "맛집",
+   "area": "Maribago",
+   "rating": 4.5,
+   "reviews": 532,
+   "hours": "10:00–22:00",
+   "price": "보통",
+   "dist": {
+    "min": 2,
+    "km": 0.5,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=14124768768645461093",
+   "address": "Maribago, Lapu-Lapu",
+   "why": "정원형 그릴 레스토랑. 다이빙 끝난 오후 2~3시 늦은 점심이나 가볍게 한 잔.",
+   "phone": "+63 917 864 8722",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "정원",
+    "가벼운식사"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "mir",
+   "name": "MIR 미르식당 (Hotel the MIR)",
+   "category": "맛집",
+   "area": "Maribago",
+   "rating": 4.8,
+   "reviews": 96,
+   "hours": "07:30–04:00",
+   "price": "저렴",
+   "dist": {
+    "min": 2,
+    "km": 0.6,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=11004158952258882172",
+   "address": "Bagumbayan 1, Maribago",
+   "why": "한식 아침·해장. 07:30부터 열어서 아침 다이빙 나가기 전에 밥을 먹을 수 있다.",
+   "phone": "+63 945 882 6085",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "한식",
+    "아침",
+    "해장"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "mercato-mactan",
+   "name": "Mercato de Mactan Food Park",
+   "category": "맛집",
+   "area": "Mactan",
+   "rating": 4.2,
+   "reviews": 365,
+   "hours": "화–일 16:00–24:00 (월 휴무)",
+   "price": "저렴",
+   "dist": {
+    "min": 8,
+    "km": 2.7,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=10907202227319421848",
+   "address": "Mactan, Lapu-Lapu",
+   "why": "여러 가게에서 골라 먹는 푸드파크. 도착 첫날 저녁에 쓰기 좋다.",
+   "phone": "+63 917 301 4528",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "푸드파크",
+    "첫날"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "mactan-nite",
+   "name": "Mactan Nite Market",
+   "category": "맛집",
+   "area": "Mactan",
+   "rating": 3.6,
+   "reviews": 76,
+   "hours": "16:00–04:00 (토 휴무)",
+   "price": "저렴",
+   "dist": {
+    "min": 5,
+    "km": 1.4,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=12687025287956519119",
+   "address": "Mactan, Lapu-Lapu",
+   "why": "현지인 야시장. 위생과 소매치기는 각오하고 현금 소액만 들고 갈 것.",
+   "phone": "",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "야시장",
+    "현지"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "cafe-soom",
+   "name": "Cafe Soom",
+   "category": "카페",
+   "area": "Maribago",
+   "rating": 4.6,
+   "reviews": 379,
+   "hours": "08:00–24:00",
+   "price": "보통",
+   "dist": {
+    "min": 3,
+    "km": 1.1,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=15935212087278278108",
+   "address": "M.L. Quezon Hwy, Maribago",
+   "why": "M.L. Quezon 하이웨이. 자정까지 해서 저녁 식사 후 커피·디저트로 이어가기 좋다.",
+   "phone": "+63 966 254 3595",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "디저트",
+    "늦게까지"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "point-roasters",
+   "name": "Cafe Point Roasters Cafe",
+   "category": "카페",
+   "area": "Maribago",
+   "rating": 4.5,
+   "reviews": 145,
+   "hours": "09:00–22:00",
+   "price": "저렴",
+   "dist": {
+    "min": 3,
+    "km": 0.7,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=3794885370803896437",
+   "address": "COAST CENTER, Maribago",
+   "why": "COAST CENTER 안. 원두를 직접 로스팅하는 동네 카페. 다이빙 후 책·노트북 작업하기 편하다.",
+   "phone": "+63 32 493 6377",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "로스팅",
+    "작업"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "cafecaptain",
+   "name": "cafecaptain",
+   "category": "카페",
+   "area": "Maribago",
+   "rating": 4.8,
+   "reviews": 83,
+   "hours": "09:00–19:00 (일 휴무)",
+   "price": "저렴",
+   "dist": {
+    "min": 2,
+    "km": 0.6,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=1028097562390147136",
+   "address": "Maribago, Lapu-Lapu",
+   "why": "작은 동네 카페. 일요일은 문을 닫으니 12/6(일)에는 피할 것.",
+   "phone": "+63 905 317 6266",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "조용",
+    "일휴무"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "savemore",
+   "name": "Savemore Market Maribago",
+   "category": "쇼핑",
+   "area": "Maribago",
+   "rating": 4.0,
+   "reviews": 1396,
+   "hours": "07:00–21:00",
+   "price": "",
+   "dist": {
+    "min": 3,
+    "km": 0.7,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=976387945633322670",
+   "address": "Maribago, Lapu-Lapu",
+   "why": "숙소에서 가장 가까운 슈퍼. 생수·이온음료·과일·세탁세제. 건물 안에 왓슨스(상비약·화장품)도 있다.",
+   "phone": "+63 32 236 4832",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "슈퍼",
+    "상비약"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "island-central",
+   "name": "Island Central Mactan",
+   "category": "쇼핑",
+   "area": "MEPZ",
+   "rating": 4.1,
+   "reviews": 2525,
+   "hours": "09:00–21:00",
+   "price": "",
+   "dist": {
+    "min": 21,
+    "km": 8.8,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=7471609802495333182",
+   "address": "MEPZ, Lapu-Lapu",
+   "why": "MEPZ 안 대형몰. 슈퍼마켓·식당·수영용품 매장을 한 번에. 비 오는 날 오후 코스로 적당.",
+   "phone": "+63 32 888 6194",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "몰",
+    "수영용품"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "gaisano",
+   "name": "Gaisano Mactan Island Mall",
+   "category": "쇼핑",
+   "area": "Mactan",
+   "rating": 3.9,
+   "reviews": 3396,
+   "hours": "09:00–20:00",
+   "price": "",
+   "dist": {
+    "min": 28,
+    "km": 11.2,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=8680491502370367989",
+   "address": "Mactan, Lapu-Lapu",
+   "why": "현지인 마트형 몰. 값이 싸고 물량이 많지만 시설은 오래됐다. 20시 마감 주의.",
+   "phone": "",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "마트",
+    "저렴"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "mango-bongbong",
+   "name": "Mango Bongbong Souvenir",
+   "category": "쇼핑",
+   "area": "Maribago",
+   "rating": 4.9,
+   "reviews": 238,
+   "hours": "09:00–23:00",
+   "price": "",
+   "dist": {
+    "min": 5,
+    "km": 1.2,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=12053212523834756455",
+   "address": "Maribago, Lapu-Lapu",
+   "why": "망고·건망고·기념품. 마리바고 안이라 마지막 날 밤에 들러 짐에 넣기 좋다.",
+   "phone": "",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "기념품",
+    "망고"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "aquaventure",
+   "name": "Aquaventure Whitetip Dive Supply – Mactan",
+   "category": "쇼핑",
+   "area": "Maribago",
+   "rating": 4.4,
+   "reviews": 28,
+   "hours": "09:00–18:00 (일 휴무)",
+   "price": "",
+   "dist": {
+    "min": 4,
+    "km": 1.2,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=7234486449595213086",
+   "address": "Bagumbayan 2, M.L. Quezon Hwy",
+   "why": "마스크·핀·소모품. 스트랩이나 버클이 끊어졌을 때.",
+   "phone": "+63 920 955 5861",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "다이빙장비",
+    "부품",
+    "일휴무"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "ocean-dive-supply",
+   "name": "Ocean Dive Supply Philippines / Tech Asia – Mactan",
+   "category": "쇼핑",
+   "area": "Maribago",
+   "rating": 4.9,
+   "reviews": 9,
+   "hours": "09:00–19:00 (일 ~18:00)",
+   "price": "",
+   "dist": {
+    "min": 5,
+    "km": 1.3,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=1386216321731329888",
+   "address": "Maribago, Lapu-Lapu",
+   "why": "테크 장비까지 있는 공급점. O링·스트랩·실리콘 그리스 같은 급한 부품을 여기서 산다.",
+   "phone": "+63 917 178 7277",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "다이빙장비",
+    "테크"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "ners-money",
+   "name": "Ner's Money Changer",
+   "category": "환전",
+   "area": "Maribago",
+   "rating": 4.0,
+   "reviews": 5,
+   "hours": "08:00–23:00",
+   "price": "",
+   "dist": {
+    "min": 4,
+    "km": 1.2,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=11436810258885251412",
+   "address": "Maribago, Lapu-Lapu",
+   "why": "마리바고 환전소 — 23:00까지 해서 네일·저녁 뒤에도 된다(잇츠네일에서 160m). 리조트에서 환전상을 불러 줬다는 후기도 있으니 프런트에 먼저 물어볼 것.",
+   "phone": "+63 32 494 0409",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "환전"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "gold-moon-spa",
+   "name": "Gold Moon SPA",
+   "category": "마사지",
+   "area": "Agus Gamay",
+   "rating": 4.7,
+   "reviews": 1599,
+   "hours": "10:00–24:00",
+   "price": "",
+   "dist": {
+    "min": 5,
+    "km": 1.3,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=8609816388139364198",
+   "address": "Agus Gamay, Maribago",
+   "why": "큰 스파. 하루 3회 입수한 뒤 어깨·허리 풀기. 한국어 안내 페이지가 있다(cebugoldmoon.imweb.me).",
+   "phone": "+63 917 122 2705",
+   "whatsapp": "",
+   "app": "한국어 안내",
+   "appLink": "https://cebugoldmoon.imweb.me/",
+   "tags": [
+    "스파",
+    "한국어"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "retreat-spa",
+   "name": "Retreat Spa Maribago",
+   "category": "마사지",
+   "area": "Maribago",
+   "rating": 4.7,
+   "reviews": 355,
+   "hours": "10:00–01:00",
+   "price": "",
+   "dist": {
+    "min": 4,
+    "km": 1.0,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=7849819092530341935",
+   "address": "Jinju Square, Maribago",
+   "why": "Jinju Square 2층. 새벽 1시까지 해서 저녁 식사 후에도 갈 수 있다.",
+   "phone": "+63 945 496 1818",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "늦게까지",
+    "가까움"
+   ],
+   "source": "Google Maps 2026-11-26",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-26"
+  },
+  {
+   "id": "lantaw-cordova",
+   "name": "Lantaw Native Restaurant – Cordova",
+   "category": "맛집",
+   "area": "Cordova",
+   "rating": 4.2,
+   "reviews": 2886,
+   "hours": "10:00–22:00",
+   "price": "보통",
+   "dist": {
+    "min": 18,
+    "km": 9.1,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=Lantaw+Native+Restaurant+%E2%80%93+Cordova+Cordova+Cebu",
+   "address": "Sa Baybayon, Brgy. Day-as, Cordova, Cebu",
+   "why": "물 위 부두 좌석에서 마크탄 해협과 세부 시티 스카이라인. 12월 일몰 17:20이라 16:30 도착해야 선셋 자리. 12/04(금) 저녁에 배치 — 주말은 대기 15분.",
+   "phone": "+63 985 052 3061",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "선셋",
+    "해산물",
+    "물위좌석"
+   ],
+   "source": "Google Maps 4.2(2,886)·Philippine Primer 2026-05-29 — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "choobi-choobi",
+   "name": "Choobi Choobi – Mactan Newtown",
+   "category": "맛집",
+   "area": "Mactan Newtown",
+   "rating": 3.6,
+   "reviews": 462,
+   "hours": "11:00–22:00",
+   "price": "보통",
+   "dist": {
+    "min": 7,
+    "km": 3.6,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=Choobi+Choobi+%E2%80%93+Mactan+Newtown+Mactan+Newtown+Cebu",
+   "address": "8 Newtown Ave, The Mactan Newtown, Lapu-Lapu",
+   "why": "새우·홍합·크리스피 파타 등 필리핀 해산물 요리. 뉴타운 안 실내 매장이라 비 오는 저녁에도 이동이 짧다. 22시까지.",
+   "phone": "+63 915 760 0936",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "해산물",
+    "새우",
+    "실내"
+   ],
+   "source": "choobichoobi.com 지점 안내·The Freeman 2024-04-17 — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "sutukil-mactan",
+   "name": "Sutukil Seafood Market (Mactan Shrine)",
+   "category": "맛집",
+   "area": "Mactan",
+   "rating": 3.6,
+   "reviews": 313,
+   "hours": "08:30–22:00",
+   "price": "저렴",
+   "dist": {
+    "min": 8,
+    "km": 3.9,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=Sutukil+Seafood+Market+%28Mactan+Shrine%29+Mactan+Cebu",
+   "address": "Mactan Shrine, Punta Engaño Rd, Lapu-Lapu",
+   "why": "수족관에서 고른 해산물을 숯불구이(수그바)·탕(투와)·회(키라우)로. 값은 현지식, 카드 안 되는 곳이 많아 현금. 다이빙 끝난 15시 늦은 점심이나 17시 이른 저녁에.",
+   "phone": "+63 927 219 0777",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "숯불",
+    "현지",
+    "현금"
+   ],
+   "source": "Google Maps 3.6(313) — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "starbucks-marina",
+   "name": "Starbucks – Mactan Marina Mall",
+   "category": "카페",
+   "area": "Mactan Marina Mall",
+   "rating": 4.3,
+   "reviews": 823,
+   "hours": "월–금 07:00–23:00 · 토·일 09:00–22:00",
+   "price": "보통",
+   "dist": {
+    "min": 18,
+    "km": 8.9,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=Starbucks+%E2%80%93+Mactan+Marina+Mall+Mactan+Marina+Mall+Cebu",
+   "address": "G/F Block E, Mactan Marina Mall, Airport Rd, Brgy. Ibo, Lapu-Lapu",
+   "why": "몰 안 실내 좌석·에어컨. 12/03 비 오는 오후에 커피 + 같은 건물 Savemore·Watsons 장보기를 한 번에. 12/06 출국 전 마지막 커피도 여기.",
+   "phone": "+63 32 512 7257",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "실내",
+    "몰",
+    "와이파이"
+   ],
+   "source": "starbucks.ph 매장 안내·kapean.ph — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "bos-pueblo-verde",
+   "name": "Bo's Coffee – Pueblo Verde",
+   "category": "카페",
+   "area": "MEPZ II (Basak)",
+   "rating": 4.1,
+   "reviews": 209,
+   "hours": "24시간",
+   "price": "보통",
+   "dist": {
+    "min": 13,
+    "km": 6.7,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=Bo%27s+Coffee+%E2%80%93+Pueblo+Verde+MEPZ+II+%28Basak%29+Cebu",
+   "address": "Zone 2, Pueblo Verde, MEPZ II, Lapu-Lapu",
+   "why": "24시간 매장. 12/05 08:00 조식 전 이른 커피(보트는 09:15 출항), 늦은 밤 정리 작업. 필리핀산 원두를 매장에서 판다(기념품).",
+   "phone": "+63 32 239 8279",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "24시간",
+    "로컬원두"
+   ],
+   "source": "boscoffee.com 매장 목록·Google Maps — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "sm-city-cebu",
+   "name": "SM City Cebu",
+   "category": "쇼핑",
+   "area": "Cebu City (North Reclamation)",
+   "rating": 4.4,
+   "hours": "월–목 10:00–21:00 · 금–일 10:00–22:00 (12/01–12/23은 매일 22:00까지)",
+   "price": "",
+   "dist": {
+    "min": 34,
+    "km": 14.8,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=SM+City+Cebu+Cebu+City+%28North+Reclamation%29+Cebu",
+   "address": "Juan Luna Ave. cor. Cabahug & Kaoshiung St., North Reclamation Area, Mabolo, Cebu City",
+   "why": "세부 최대 몰. 비로 다이빙이 취소된 오후를 통째로 쓰는 실내 코스(영화·식당·슈퍼). 막탄에서 차 35~50분 — 12/03 오후 대안 1순위.",
+   "phone": "+63 32 231 0557",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "대형몰",
+    "비오는날",
+    "슈퍼"
+   ],
+   "source": "smsupermalls.com 몰 정보·ClickTheCity — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "ayala-center-cebu",
+   "name": "Ayala Center Cebu",
+   "category": "쇼핑",
+   "area": "Cebu Business Park",
+   "rating": 4.4,
+   "hours": "일–목 10:00–21:00 · 금·토 10:00–22:00",
+   "price": "",
+   "dist": {
+    "min": 37,
+    "km": 16.4,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=Ayala+Center+Cebu+Cebu+Business+Park+Cebu",
+   "address": "Archbishop Reyes Ave, Cebu Business Park, Cebu City",
+   "why": "1층 Metro 슈퍼에서 7D 건망고 100g ₱130.75(2026-09 실측), Philippine Brand ₱117.75 — 공항보다 20~40% 싸다. 주세부 대한민국 분관(China Bank 빌딩)이 같은 지구라 여권·영사 문제 때 이 동선.",
+   "phone": "+63 32 888 3777",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "슈퍼",
+    "기념품",
+    "영사관근처"
+   ],
+   "source": "ayalamalls.com·sugbo.ph·Metro 매장 실측(2026-09-17) — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "marina-mall",
+   "name": "Mactan Marina Mall",
+   "category": "쇼핑",
+   "area": "MEPZ 1 (Ibo)",
+   "rating": 3.9,
+   "reviews": 2515,
+   "hours": "매장별 상이 — Savemore 07:00–20:00 · Watsons 07:00–21:00 · Rose Pharmacy 06:00–24:00 · 스타벅스 07:00–23:00",
+   "price": "",
+   "dist": {
+    "min": 18,
+    "km": 8.9,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=Mactan+Marina+Mall+MEPZ+1+%28Ibo%29+Cebu",
+   "address": "Mactan Marina Mall, Airport Rd, Brgy. Ibo, Lapu-Lapu 6015",
+   "why": "공항에서 차 5~7분. 12/06 출국 전 건망고·커피 사기와 상비약을 한 건물에서. 공항 터미널과 도보로 연결되지 않으니 차로 이동.",
+   "phone": "+63 945 582 6943",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "공항근처",
+    "슈퍼",
+    "약국"
+   ],
+   "source": "Google Maps·Navicebu(2026-10)·Rose Pharmacy 공식 — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "chong-hua",
+   "name": "Chong Hua Hospital",
+   "category": "응급병원",
+   "area": "Cebu City (Capitol Site)",
+   "hours": "응급실 24시간",
+   "price": "",
+   "dist": {
+    "min": 42,
+    "km": 18.0,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=Chong+Hua+Hospital+Cebu+City+%28Capitol+Site%29+Cebu",
+   "address": "Don Mariano Cui St. cor. J. Llorente St., Brgy. Capitol Site, Cebu City 6000",
+   "why": "24/7 응급실(공식 FAQ). 세부 최대 사립병원. 응급실에서 이렇게 말한다: \"I'm a Korean tourist. This is an emergency. Please help me.\" / 통증·호흡곤란이면 \"I have trouble breathing.\" 마리바고에서 차 40~60분, 러시아워엔 더.",
+   "phone": "+63 32 255 8000",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "응급실",
+    "24시간"
+   ],
+   "source": "chonghua.com.ph FAQ·Patients & Visitors Guide — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "cebu-doctors",
+   "name": "Cebu Doctors' University Hospital",
+   "category": "응급병원",
+   "area": "Cebu City (Osmeña Blvd)",
+   "hours": "응급실 24시간",
+   "price": "",
+   "dist": {
+    "min": 43,
+    "km": 18.3,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=Cebu+Doctors%27+University+Hospital+Cebu+City+%28Osme%C3%B1a+Blvd%29+Cebu",
+   "address": "Osmeña Blvd., Brgy. Capitol Site, Cebu City 6000",
+   "why": "병원 안에 Center for Hyperbaric Medicine(재가압 챔버)이 있어 감압병 의심 시 1차 목적지. 응급실 내선 102/103. 이렇게 말한다: \"I'm a Korean diver. I may have decompression sickness. Please call the hyperbaric chamber doctor.\" 병원 전화는 (032) 253-7511.",
+   "phone": "+63 32 253 7511",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "감압챔버",
+    "24시간",
+    "응급실"
+   ],
+   "source": "CebuDoc 환자 안내 booklet·Google Maps 24시간 — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "rose-southgate",
+   "name": "Rose Pharmacy – Southgate Plaza (MEPZ II)",
+   "category": "약국",
+   "area": "Basak",
+   "hours": "24시간",
+   "price": "",
+   "dist": {
+    "min": 20,
+    "km": 9.0,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=Rose+Pharmacy+%E2%80%93+Southgate+Plaza+%28MEPZ+II%29+Basak+Cebu",
+   "address": "Southgate Plaza, MEPZ II, Basak, Lapu-Lapu City",
+   "why": "Rose Pharmacy 공식 지점 목록에 24시간으로 표시된 막탄 쪽 지점. 야간 상비약(지사제·해열제·파스·소독약). 마리바고에서 차 15~20분.",
+   "phone": "+63 32 340 6844",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "24시간",
+    "상비약"
+   ],
+   "source": "rosepharmacy.com Visayas 지점 목록 — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "watsons-newtown",
+   "name": "Watsons – Mactan Newtown",
+   "category": "약국",
+   "area": "Mactan Newtown",
+   "hours": "24시간",
+   "price": "",
+   "dist": {
+    "min": 8,
+    "km": 3.4,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=Watsons+%E2%80%93+Mactan+Newtown+Mactan+Newtown+Cebu",
+   "address": "GF, The Mactan Newtown, Newtown Blvd, Lapu-Lapu",
+   "why": "24시간으로 확인된 왓슨스. 숙소에서 차 10분 이내라 야간에 가장 현실적. 심야에 약사가 상주하는지는 전화로 확인.",
+   "phone": "+63 32 253 7877",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "24시간",
+    "가까움"
+   ],
+   "source": "Watsons 매장 페이지(2026-10-03 확인·Navicebu 정리) — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "curex-t2",
+   "name": "Curex Money Changer – 막탄공항 T2 도착층",
+   "category": "환전",
+   "area": "MCIA Terminal 2",
+   "hours": "T2 카운터 게시 시간 없음 (T1 카운터는 24시간)",
+   "price": "",
+   "dist": {
+    "min": 20,
+    "km": 9.1,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=Curex+Money+Changer+%E2%80%93+%EB%A7%89%ED%83%84%EA%B3%B5%ED%95%AD+T2+%EB%8F%84%EC%B0%A9%EC%B8%B5+MCIA+Terminal+2+Cebu",
+   "address": "MCIA Terminal 2 Arrival Area, Lapu-Lapu Airport Rd, Lapu-Lapu",
+   "why": "01:20 도착이면 카운터가 닫혀 있을 수 있다 — 공항이 T2 카운터 영업시간을 게시하지 않는다. 도착 후 첫날 쓸 3,000~5,000페소만 바꾸고 나머지는 마리바고 환전소(차 4분)·ATM 이용. 공항 환율은 시내보다 2~5% 불리.",
+   "phone": "",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "환전",
+    "공항"
+   ],
+   "source": "MCIA 공식 서비스 목록(Terminal 2 Arrival/Departure/Check-in)·JesTiny 2026-11-23 정리 — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "rcbc-atm-t2",
+   "name": "RCBC ATM – 막탄공항 T2 도착홀",
+   "category": "ATM",
+   "area": "MCIA Terminal 2",
+   "rating": 4.0,
+   "reviews": 2,
+   "hours": "24시간",
+   "price": "",
+   "dist": {
+    "min": 20,
+    "km": 9.1,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=RCBC+ATM+%E2%80%93+%EB%A7%9D%ED%83%84%EA%B3%B5%ED%95%AD+T2+%EB%8F%84%EC%B0%A9%ED%99%80+MCIA+Terminal+2+Cebu",
+   "address": "MCIA Arrival Area, Terminal 2, Lapu-Lapu",
+   "why": "도착홀 ATM. 심야 도착으로 환전소가 닫혔을 때 현금을 뽑는 대안. 해외 출금 수수료·1회 한도는 카드사에 확인(ATM 옆에 은행 핫라인 표기).",
+   "phone": "",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "ATM",
+    "공항"
+   ],
+   "source": "Google Maps 4.0(2)·설치 위치 표기 — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "cheava-spa",
+   "name": "Cheava Spa Mactan",
+   "category": "마사지",
+   "area": "Maribago",
+   "rating": 4.8,
+   "reviews": 441,
+   "hours": "11:00–02:00",
+   "price": "보통",
+   "dist": {
+    "min": 3,
+    "km": 1.0,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=Cheava+Spa+Mactan+Maribago+Cebu",
+   "address": "Maribago, Lapu-Lapu (숙소에서 차 3분)",
+   "why": "숙소에서 가장 가까운 대형 스파. 새벽 2시까지 해서 3회 입수한 날 저녁 늦게도 가능. 어깨·허리 위주 90분으로.",
+   "phone": "+63 32 255 3283",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "가까움",
+    "늦게까지"
+   ],
+   "source": "Google Maps 4.8(441) — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "bougainvillea-spa",
+   "name": "Bougainvillea Spa (Aozora Seaside Mactan)",
+   "category": "마사지",
+   "area": "Punta Engaño",
+   "hours": "13:00–22:00 (접수 마감 21:00)",
+   "price": "스웨디시 60분 ₱1,000 · 90분 ₱1,450 · 드라이 60분 ₱800 · 발 30분 ₱400",
+   "dist": {
+    "min": 10,
+    "km": 5.2,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=Bougainvillea+Spa+%28Aozora+Seaside+Mactan%29+Punta+Enga%C3%B1o+Cebu",
+   "address": "Aozora Seaside Mactan, Punta Engaño, Lapu-Lapu",
+   "why": "가격이 공개된 스파라 예산 잡기 쉽다(60분 ₱1,000). 13시에 열어서 다이빙 끝난 오후·해 질 무렵에 맞는다. 숙박객이 아니어도 이용 가능하다고 안내.",
+   "phone": "",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "가격공개",
+    "바다뷰"
+   ],
+   "source": "cebu-nikka.jp 스파 페이지(운영시간·요금) — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "cebu-ocean-park",
+   "name": "Cebu Ocean Park",
+   "category": "관광",
+   "area": "Cebu City (SRP)",
+   "hours": "10:00–18:00 (매표 마감 17:00)",
+   "price": "평일 ₱750 · 주말·공휴일 ₱900 (온라인)",
+   "dist": {
+    "min": 38,
+    "km": 18.0,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=Cebu+Ocean+Park+Cebu+City+%28SRP%29+Cebu",
+   "address": "SM Seaside Complex, Mambaling, Cebu City",
+   "why": "실내 아쿠아리움 — 비 오는 날 대안. 12/05는 토요일이라 ₱900. 14:30 리조트 복귀 후 출발하면 15:10 도착·17:00 매표 마감으로 빠듯하니, 다이빙이 취소된 날 오전~낮에 쓰는 편이 낫다.",
+   "phone": "",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "실내",
+    "비오는날",
+    "아쿠아리움"
+   ],
+   "source": "cebuoceanpark.com Tickets and Hours — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "casa-gorordo",
+   "name": "Casa Gorordo Museum",
+   "category": "관광",
+   "area": "Cebu City (Parian)",
+   "hours": "월–토 09:00–17:00 (일 휴관)",
+   "price": "₱100 자유관람 · ₱150 가이드",
+   "dist": {
+    "min": 40,
+    "km": 17.0,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=Casa+Gorordo+Museum+Cebu+City+%28Parian%29+Cebu",
+   "address": "35 E. Aboitiz St., Parian, Cebu City",
+   "why": "19세기 세부 부유층 저택을 그대로 살린 실내 박물관. 12/05(토)는 다이빙, 12/06은 11시 체크아웃이라 실제로 갈 수 있는 건 비로 다이빙이 취소된 날. 관람 45분~1시간.",
+   "phone": "+63 995 911 7603",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "실내",
+    "역사",
+    "박물관"
+   ],
+   "source": "casagorordomuseum.org 공식 — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "yap-sandiego",
+   "name": "Yap-Sandiego Ancestral House",
+   "category": "관광",
+   "area": "Cebu City (Parian)",
+   "hours": "매일 09:00–19:00(대략)",
+   "price": "₱100 (학생·경로 ₱50)",
+   "dist": {
+    "min": 40,
+    "km": 16.9,
+    "mode": "drive"
+   },
+   "maps": "https://www.google.com/maps/search/?api=1&query=Yap-Sandiego+Ancestral+House+Cebu+City+%28Parian%29+Cebu",
+   "address": "155 Lopez Jaena cor. Mabini St., Parian, Cebu City",
+   "why": "1675~1700년대 가옥. Casa Gorordo에서 도보 2분이라 같이 묶는다. 냉방이 없어 선선한 오전이 편하다.",
+   "phone": "+63 32 514 3004",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "역사",
+    "실내",
+    "도보"
+   ],
+   "source": "cebudestinations.com·holiplo(2026-11 확인) — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "dried-mango-7d",
+   "name": "7D 건망고 100g",
+   "category": "쇼핑템",
+   "area": "SM·Ayala Metro·Savemore 슈퍼, 마리바고 기념품점",
+   "hours": "",
+   "price": "₱130~140 (100g)",
+   "maps": "https://www.google.com/maps/search/?api=1&query=7D+%EA%B1%B4%EB%A7%9D%EA%B3%A0+100g+SM%C2%B7Ayala+Metro%C2%B7Savemore+%EC%8A%88%ED%8D%BC%2C+%EB%A7%88%EB%A6%AC%EB%B0%94%EA%B3%A0+%EA%B8%B0%EB%85%90%ED%92%88%EC%A0%90+Cebu",
+   "address": "",
+   "why": "세부 대표 기념품. 슈퍼가 공항·기념품점보다 20~40% 싸다 — 12/06 출국 전 Marina Mall Savemore나 마리바고 Mango Bongbong에서. 신선 망고는 한국 반입 금지라 건망고로 산다.",
+   "phone": "",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "기념품",
+    "건망고"
+   ],
+   "source": "Ayala Metro 실측 ₱130.75(2026-09-17) · SM Supermarket ₱138.50 — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "dried-mango-philippine",
+   "name": "Philippine Brand 건망고 100g",
+   "category": "쇼핑템",
+   "area": "SM·Ayala Metro·Savemore 슈퍼",
+   "hours": "",
+   "price": "₱117.75 (100g)",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Philippine+Brand+%EA%B1%B4%EB%A7%9D%EA%B3%A0+100g+SM%C2%B7Ayala+Metro%C2%B7Savemore+%EC%8A%88%ED%8D%BC+Cebu",
+   "address": "",
+   "why": "같은 100g에 7D보다 ₱13 싸다. 더 달고 쫀득한 편. 여러 봉지 살 때 이쪽으로 섞으면 값이 준다.",
+   "phone": "",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "기념품",
+    "건망고",
+    "가성비"
+   ],
+   "source": "Ayala Metro 실측(2026-09-17) — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "mango-thins",
+   "name": "7D Mango Thins 80g · Mango Bites 80g",
+   "category": "쇼핑템",
+   "area": "SM·Ayala Metro·Savemore 슈퍼",
+   "hours": "",
+   "price": "₱80 · ₱93",
+   "maps": "https://www.google.com/maps/search/?api=1&query=7D+Mango+Thins+80g+%C2%B7+Mango+Bites+80g+SM%C2%B7Ayala+Metro%C2%B7Savemore+%EC%8A%88%ED%8D%BC+Cebu",
+   "address": "",
+   "why": "얇게 슬라이스한 망고칩과 다크초콜릿 망고. 가볍고 나눠 주기 좋아 직장·지인 선물용.",
+   "phone": "",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "기념품",
+    "초콜릿"
+   ],
+   "source": "Ayala Metro 실측(2026-09-17) — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "otap-shamrock",
+   "name": "Shamrock 오타드(otap)",
+   "category": "쇼핑템",
+   "area": "Shamrock 매장·SM/Ayala 슈퍼·마리나몰",
+   "hours": "",
+   "price": "₱60~150 (1박스)",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Shamrock+%EC%98%A4%ED%83%80%EB%93%9C%28otap%29+Shamrock+%EB%A7%A4%EC%9E%A5%C2%B7SM%2FAyala+%EC%8A%88%ED%8D%BC%C2%B7%EB%A7%88%EB%A6%AC%EB%82%98%EB%AA%B0+Cebu",
+   "address": "",
+   "why": "세부 전통 페이스트리. 버터·설탕 맛이 진하고 부서지기 쉬워 기내 가방에 넣는다. 커피와 같이.",
+   "phone": "",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "기념품",
+    "과자"
+   ],
+   "source": "cebudestinations.com 파살루봉 가이드(2026-07 확인) — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "rosquillos-titay",
+   "name": "Titay's 로스퀴요스",
+   "category": "쇼핑템",
+   "area": "Titay's 매장(릴로안)·몰 카운터·슈퍼",
+   "hours": "",
+   "price": "₱75~180 (1박스)",
+   "maps": "https://www.google.com/maps/search/?api=1&query=Titay%27s+%EB%A1%9C%EC%8A%A4%ED%80%B4%EC%9A%94%EC%8A%A4+Titay%27s+%EB%A7%A4%EC%9E%A5%28%EB%A6%B4%EB%A1%9C%EC%95%88%29%C2%B7%EB%AA%B0+%EC%B9%B4%EC%9A%B4%ED%84%B0%C2%B7%EC%8A%88%ED%8D%BC+Cebu",
+   "address": "",
+   "why": "1907년 릴로안에서 시작한 고리 모양 비스킷. 세부에서만 나는 과자라 선물용으로 좋다. 몰 카운터·슈퍼에서도 판다.",
+   "phone": "",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "기념품",
+    "과자"
+   ],
+   "source": "cebudestinations.com 파살루봉 가이드(2026-07 확인) — 2026-11-27 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "cebu-coffee",
+   "name": "세부 로컬 커피 원두",
+   "category": "쇼핑템",
+   "area": "Bo's Coffee 매장(마리바고·푸에블로 베르데)·SM 슈퍼",
+   "hours": "",
+   "price": "확인 필요",
+   "maps": "https://www.google.com/maps/search/?api=1&query=%EC%84%B8%EB%B6%80+%EB%A1%9C%EC%BB%AC+%EC%BB%A4%ED%94%BC+%EC%9B%90%EB%91%90+Bo%27s+Coffee+%EB%A7%A4%EC%9E%A5%28%EB%A7%88%EB%A6%AC%EB%B0%94%EA%B3%A0%C2%B7%ED%91%B8%EC%97%90%EB%B8%94%EB%A1%9C+%EB%B2%A0%EB%A5%B4%EB%8D%B0%29%C2%B7SM+%EC%8A%88%ED%8D%BC+Cebu",
+   "address": "",
+   "why": "필리핀산 원두를 Bo's Coffee 매장에서 봉지로 판다. 24시간 매장(Pueblo Verde)이라 밤에 사기 편하다. 가격은 매장 확인.",
+   "phone": "",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "기념품",
+    "커피"
+   ],
+   "source": "bo's 매장 안내(원두 판매) — 2026-11-27 확인, 가격 미확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "pearl-accessories",
+   "name": "진주 액세서리",
+   "category": "쇼핑템",
+   "area": "Mango Bongbong Souvenir·Island Souvenirs(Marina Mall)",
+   "hours": "",
+   "price": "확인 필요",
+   "maps": "https://www.google.com/maps/search/?api=1&query=%EC%A7%84%EC%A3%BC+%EC%95%A1%EC%84%B8%EC%84%9C%EB%A6%AC+Mango+Bongbong+Souvenir%C2%B7Island+Souvenirs%28Marina+Mall%29+Cebu",
+   "address": "",
+   "why": "남해 양식 진주 목걸이·귀걸이. 기념품점마다 값이 달라 두 곳 비교하고 흥정. 가격은 확인 필요.",
+   "phone": "",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "기념품",
+    "액세서리"
+   ],
+   "source": "현지 기념품점 취급 — 2026-11-27 확인, 가격 미확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-27"
+  },
+  {
+   "id": "its-nail",
+   "name": "잇츠네일 (it's nail)",
+   "category": "마사지",
+   "area": "Maribago · Jinju Square",
+   "rating": 4.7,
+   "reviews": 120,
+   "hours": "10:00–20:00 (마지막 예약 19:00)",
+   "price": "자석젤 원컬러 손발 세트 ₱2,400 → ₱2,000 (카톡 예약·가요가요 쿠폰)",
+   "dist": {
+    "min": 4,
+    "km": 1.0,
+    "mode": "drive"
+   },
+   "maps": "https://maps.google.com/?cid=12450316496896752291",
+   "address": "Jinju Square 1F, M.L. Quezon Hwy, Datag, Maribago, Lapu-Lapu (산미구엘 프라자 옆)",
+   "why": "한국인 사장 상주, 한국식 아트·패디. 영업 20:00 마감에 마지막 예약이 19:00라 패디+젤(1시간 30분~2시간)은 저녁 전 15시대에 시작해야 여유롭다(12/2은 15:30 카톡 예약 완료). 카톡 예약 필수 — 카톡 예약 100페소 할인, '가요가요 쿠폰' 화면이면 자석젤 손발 세트 2,400→2,000페소. 리조트에서 차 4분·도보 13분, 바로 앞에 환전 창구.",
+   "phone": "+63 977 427 9620",
+   "whatsapp": "",
+   "app": "인스타그램",
+   "appLink": "https://www.instagram.com/its_nail_salon",
+   "tags": [
+    "네일",
+    "패디",
+    "한국어",
+    "예약필수"
+   ],
+   "source": "Google Maps 4.7(120)·10:00–20:00 — 2026-11-28 확인 / 가요가요 매장정보(마지막 예약 19:00·카톡 itsnail·쿠폰)",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-28",
+   "reserve": "카카오톡 itsnail · 채널 '잇츠네일세부' (카톡 예약 100페소 할인)"
+  },
+  {
+   "id": "cebuana-maribago",
+   "name": "Cebuana Lhuillier – Maribago (환전)",
+   "category": "환전",
+   "area": "Maribago · Looc",
+   "rating": 4.4,
+   "reviews": 20,
+   "hours": "08:00–19:00 (일 08:00–17:00)",
+   "price": "",
+   "dist": {
+    "min": 1,
+    "km": 0.1,
+    "mode": "walk"
+   },
+   "maps": "https://maps.google.com/?cid=18052100290153135494",
+   "address": "7XMW+W56, Looc, Maribago, Lapu-Lapu",
+   "why": "잇츠네일 바로 앞·옆(약 50m, 도보 1분) — 네일 끝나고 17시대에 들르기 좋다(19:00 마감). 사용자가 2026-11-28 '네일샵 앞 환전소 환율 괜찮다'고 확인한 곳. 마리바고에서 환율이 좋은 편이고 여권 없이 이름·국적만 적으면 된다는 후기(2025 네이버 블로그)도 있다.",
+   "phone": "+63 942 733 6642",
+   "whatsapp": "",
+   "app": "홈페이지",
+   "appLink": "https://www.cebuanalhuillier.com/",
+   "tags": [
+    "환전",
+    "네일샵앞",
+    "가까움"
+   ],
+   "source": "Google Maps 4.4(20)·영업시간 — 2026-11-28 확인 / 환율 평판: 사용자 확인 + 네이버 블로그(2025) 마리바고점 후기",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-28"
+  },
+  {
+   "id": "jy-money-changer",
+   "name": "J.Y. Money Changer",
+   "category": "환전",
+   "area": "Maribago · Datag",
+   "rating": null,
+   "reviews": null,
+   "hours": "게시된 영업시간 없음",
+   "price": "",
+   "dist": {
+    "min": 1,
+    "km": 0.1,
+    "mode": "walk"
+   },
+   "maps": "https://maps.google.com/?cid=12949227914708161113",
+   "address": "7XMW+W4P, Datag, Maribago, Lapu-Lapu",
+   "why": "잇츠네일에서 가장 가까운 환전 창구(약 40m, 바로 앞). 영업시간이 게시돼 있지 않아 낮에 지나가며 환율판부터 확인 — 19:00 이후에는 Ner's(23:00까지)로.",
+   "phone": "+63 32 236 2032",
+   "whatsapp": "",
+   "app": "",
+   "appLink": "",
+   "tags": [
+    "환전",
+    "네일샵앞"
+   ],
+   "source": "Google Maps(리뷰·영업시간 미게시) — 2026-11-28 확인",
+   "addedBy": "pickle",
+   "addedAt": "2026-11-28"
+  }
+ ]
+}
