@@ -287,7 +287,8 @@
 
   /* ── 푸터 ─────────────────────────────────── */
   .foot {
-    margin: 68px auto 0; max-width: 1200px; background: var(--ink); color: rgba(255,255,255,.68);
+    margin: 68px auto calc(-48px - env(safe-area-inset-bottom)); max-width: 1200px;
+    background: var(--ink); color: rgba(255,255,255,.68);
     box-shadow: 0 0 0 100vw var(--ink); clip-path: inset(0 -100vw);
     padding: 44px 20px calc(44px + env(safe-area-inset-bottom));
   }
