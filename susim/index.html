@@ -596,7 +596,7 @@
 <span id="top"></span>
 
 <div class="wrap">
-  <div class="notice">3개국 직수입 검수 완료 · <b>⚡ 국내배송 1~2일</b> · 배대지 없는 원클릭 통관</div>
+  <div class="notice">3개국 직수입 검수 완료 · <b>⚡ 국내배송 5만 원 이상 무료</b> · 해외직구는 무게·사이즈별 배송비 자동 산정</div>
 
   <header class="hd">
     <div class="hd-in">
@@ -656,7 +656,7 @@
             <button class="btn btn-light" onclick="jumpList('home')">베스트 상품 보기</button>
             <button class="btn btn-ghost" onclick="openDetail('set_starter')">첫 바다 7종 세트</button>
           </div>
-          <p class="hero-meta">3 COUNTRIES · 18 ITEMS · SELECTED BY SUSIM</p>
+          <p class="hero-meta">3 COUNTRIES · 21 ITEMS · SELECTED BY SUSIM</p>
         </div>
         <div class="hero-visual" aria-hidden="true">
           <figure class="hv hv-main">
@@ -715,7 +715,7 @@
         </div>
         <div>
           <h5>Shipping</h5>
-          <p>직수입 영업일 7~12일 · 국내배송 1~2일 · 5만 원 이상 무료배송</p>
+          <p>국내배송 1~2일 · 5만 원 이상 무료 / 직수입 영업일 7~12일 · 배송비는 무게·부피로 자동 산정</p>
           <p class="fine">표기된 국내 시세는 수집 시점 기준이며 실제 판매가와 다를 수 있습니다.</p>
         </div>
       </div>
@@ -739,7 +739,7 @@
   <!-- 장바구니 -->
   <div id="view-cart" class="hidden panel">
     <h2>장바구니</h2>
-    <p class="p-lede" id="cart-lede">모든 가격에 해외 배대지·국제운임이 반영되어 있습니다. 5만 원 이상 구매 시 3,000원 자동할인과 무료배송이 적용됩니다.</p>
+    <p class="p-lede" id="cart-lede">국내배송은 5만 원 이상이면 배송비가 무료입니다. 해외직구는 담긴 상품의 무게·부피로 배대지비를 계산해 함께 더하며, 금액과 관계없이 무료배송이 적용되지 않습니다.</p>
     <div id="cart-items"></div>
     <div id="cart-totals"></div>
   </div>
@@ -797,6 +797,7 @@
 const PRODUCTS = [
   {
     id: "set_basic", cat: ["set", "bada"], badge: "SET 01", country: "수심마켓 단독", pieces: 4,
+    weightKg: 1.2, volKg: 1.9, boxCm: "34×24×14",
     name: "[입문 4종 세트] M206 마스크 + EVA 케이스 + 스트랩커버 + 건식 스노클",
     sub: "첫 장비를 한 번에, 마스크부터 스노클까지",
     krPrice: 100900, krPlace: "국내 최저 개별 합산가", price: 64900,
@@ -830,6 +831,7 @@ const PRODUCTS = [
   },
   {
     id: "set_bag", cat: ["set", "bada"], badge: "SET 02", country: "수심마켓 단독", pieces: 3,
+    weightKg: 0.85, volKg: 1.67, boxCm: "40×25×10",
     name: "[망가방 3종 세트] 사각 메쉬백 + 투톤 파라코드 스트랩 + 316 스냅볼트 2개",
     sub: "젖은 장비를 그대로 담고, 말리고, 들고 다니는 구성",
     krPrice: 74000, krPlace: "국내 최저 개별 합산가", price: 36900,
@@ -863,6 +865,7 @@ const PRODUCTS = [
   },
   {
     id: "set_safety", cat: ["set", "us"], badge: "SET 03", country: "미국 직수입", pieces: 3,
+    weightKg: 0.9, volKg: 1.2, boxCm: "30×20×12",
     name: "[안전 3종 세트] SMB 1.5m + 알루미늄 스풀 30m + 316 볼트스냅",
     sub: "보트 다이빙 전에 반드시 챙기는 안전 장비",
     krPrice: 107000, krPlace: "국내 최저 개별 합산가", price: 84900,
@@ -895,6 +898,7 @@ const PRODUCTS = [
   },
   {
     id: "m206", cat: ["bada", "cn"], badge: "BEST", country: "중국 직수입",
+    weightKg: 0.45, volKg: 0.51, boxCm: "22×14×10",
     name: "M206 알루미늄 프레임 마스크",
     sub: "로우 볼륨 · 4.0mm 강화유리 · 액상 실리콘",
     krPrice: 31900, krPlace: "국내 시세", price: 29900,
@@ -928,6 +932,7 @@ const PRODUCTS = [
   },
   {
     id: "meshbag", cat: ["bada", "cn"], badge: "NEW", country: "중국 직수입",
+    weightKg: 0.65, volKg: 1.32, boxCm: "38×26×8",
     name: "사각 다이빙 메쉬 망가방",
     sub: "상단 지퍼 · 양쪽 D링 · 헤비듀티 사각 박스형",
     krPrice: 39000, krPlace: "국내 시세", price: 19800,
@@ -955,6 +960,7 @@ const PRODUCTS = [
   },
   {
     id: "paracord", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
+    weightKg: 0.18, volKg: 0.35, boxCm: "26×16×5",
     name: "투톤 파라코드 어깨 스트랩 (316 스냅볼트 포함)",
     sub: "550 파라코드 8줄 직조 · 메쉬백·BCD 겸용",
     krPrice: 29000, krPlace: "국내 시세", price: 14900,
@@ -981,6 +987,7 @@ const PRODUCTS = [
   },
   {
     id: "strapcover", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
+    weightKg: 0.12, volKg: 0.14, boxCm: "18×12×4",
     name: "네오프렌 마스크 스트랩 커버",
     sub: "뒷머리 눌림과 머리카락 걸림을 줄이는 쿠션",
     krPrice: 12000, krPlace: "국내 시세", price: 5900,
@@ -1006,6 +1013,7 @@ const PRODUCTS = [
   },
   {
     id: "snorkel", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
+    weightKg: 0.35, volKg: 0.42, boxCm: "42×10×6",
     name: "실리콘 건식 스노클",
     sub: "드라이탑 밸브 · 스플래시 가드 · 민트",
     krPrice: 45000, krPlace: "국내 시세", price: 24900,
@@ -1033,6 +1041,7 @@ const PRODUCTS = [
   },
   {
     id: "snap", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
+    weightKg: 0.05, volKg: 0.05, boxCm: "12×8×3",
     name: "316 스테인리스 스냅볼트",
     sub: "염수에 강한 316L · 단품 또는 2개 세트",
     krPrice: 6000, krPlace: "국내 시세", price: 3300,
@@ -1059,6 +1068,7 @@ const PRODUCTS = [
   },
   {
     id: "mew", cat: ["jp"], badge: "JAPAN", country: "일본 직수입",
+    weightKg: 2.3, volKg: 2.26, boxCm: "56×22×11",
     name: "GULL 뮤(MEW) 풀풋 고무핀",
     sub: "일본 GULL 정품 · 소프트 풋포켓 · 5가지 컬러",
     krPrice: 243000, krPlace: "국내 시세 최고가", price: 212000,
@@ -1089,13 +1099,14 @@ const PRODUCTS = [
     checks: [
       { k: "정품", t: "일본 GULL 정품, 박스·보증 씰 동봉" },
       { k: "사이즈", t: "M 25~26cm / L 27~28cm (맨발 기준)" },
-      { k: "운임", t: "표시 가격에 해외 배대지·국제운임이 포함되어 있습니다" },
+      { k: "운임", t: "표시 가격에 국제운임이 반영되어 있고, 국내 배송비는 무게로 따로 계산됩니다" },
       { k: "교환", t: "사이즈 교환은 수령 후 7일 이내 미사용 상태에서 가능" }
     ],
     specs: { "브랜드": "일본 GULL 정품", "소재": "천연 고무", "사이즈": "M(25~26cm) / L(27~28cm)", "무게": "약 750g (M)", "컬러": "셸블루·화이트·블랙·루비레드·토머린핑크" }
   },
   {
     id: "smb", cat: ["us"], badge: "USA", country: "미국 직수입",
+    weightKg: 0.8, volKg: 0.9, boxCm: "30×18×10",
     name: "SMB 1.5m + 알루미늄 스풀 30m 세트",
     sub: "오픈워터 필수 안전 장비 · 형광 컬러 2종",
     krPrice: 101000, krPlace: "국내 시세", price: 88200,
@@ -1123,6 +1134,7 @@ const PRODUCTS = [
   },
   {
     id: "magnet", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
+    weightKg: 0.1, volKg: 0.06, boxCm: "12×8×4",
     name: "알루미늄 마그네틱 호스 홀더",
     sub: "네오디뮴 자석 · 아노다이징 알루미늄 · 3컬러",
     krPrice: 35000, krPlace: "국내 시세", price: 8800,
@@ -1150,6 +1162,7 @@ const PRODUCTS = [
   },
   {
     id: "pointer", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
+    weightKg: 0.15, volKg: 0.2, boxCm: "40×6×5",
     name: "알루미늄 다이빙 지시봉 35cm",
     sub: "버디 케어·펀다이빙 커뮤니케이션",
     krPrice: 13500, krPlace: "국내 시세", price: 8300,
@@ -1176,6 +1189,7 @@ const PRODUCTS = [
   },
   {
     id: "mantis5", cat: ["jp"], badge: "SOLD", country: "일본 직수입",
+    weightKg: 0.4, volKg: 0.54, boxCm: "24×15×9",
     name: "GULL 만티스5 마스크",
     sub: "클리어 실리콘 · 로우 볼륨 프레임",
     krPrice: 150000, krPlace: "국내 최저가", price: 149900,
@@ -1201,12 +1215,12 @@ const PRODUCTS = [
     id: "kr_antifog", cat: ["kr"], badge: "", country: "국내배송", domestic: true,
     name: "마스크 안티포그 스프레이 60ml",
     sub: "김서림 방지 · 마스크·고글 겸용 · 국내 재고",
-    krPrice: 12000, krPlace: "국내 정가", price: 8900,
+    krPrice: 16200, krPlace: "국내 시세", price: 12900,
     img: "prod-kr-antifog.jpg", soldout: false,
     optionGroups: [
       { name: "수량", type: "text", items: [
         { label: "1개" },
-        { label: "2개 세트", note: "+6,000원" }
+        { label: "2개 세트", note: "+11,900원" }
       ]}
     ],
     thumbs: ["prod-kr-antifog.jpg"],
@@ -1223,7 +1237,7 @@ const PRODUCTS = [
     id: "kr_drybag", cat: ["kr"], badge: "", country: "국내배송", domestic: true,
     name: "500D 드라이백 20L",
     sub: "500D 타포린 · 롤탑 완전 방수 · 보트다이빙용",
-    krPrice: 32000, krPlace: "국내 정가", price: 24900,
+    krPrice: 25000, krPlace: "국내 시세", price: 19900,
     img: "prod-kr-drybag.jpg", soldout: false,
     optionGroups: [
       { name: "용량", type: "text", items: [
@@ -1246,12 +1260,12 @@ const PRODUCTS = [
     id: "kr_lanyard", cat: ["kr"], badge: "", country: "국내배송", domestic: true,
     name: "316 스프링 코일 랜야드",
     sub: "장비 분실 방지 · 316 스테인리스 · 볼트스냅 양단",
-    krPrice: 14000, krPlace: "국내 정가", price: 9900,
+    krPrice: 32000, krPlace: "국내 시세", price: 19900,
     img: "prod-kr-lanyard.jpg", soldout: false,
     optionGroups: [
       { name: "구성", type: "text", items: [
         { label: "단품" },
-        { label: "2개 세트", note: "+7,000원" }
+        { label: "2개 세트", note: "+14,900원" }
       ]}
     ],
     thumbs: ["prod-kr-lanyard.jpg"],
@@ -1268,7 +1282,7 @@ const PRODUCTS = [
     id: "kr_gloves", cat: ["kr"], badge: "", country: "국내배송", domestic: true,
     name: "3mm 네오프렌 다이빙 글러브",
     sub: "3mm 네오프렌 · 손바닥 그립 패드 · S~XL",
-    krPrice: 27000, krPlace: "국내 정가", price: 19900,
+    krPrice: 67500, krPlace: "국내 시세", price: 24900,
     img: "prod-kr-gloves.jpg", soldout: false,
     optionGroups: [
       { name: "사이즈", type: "text", items: [
@@ -1288,7 +1302,100 @@ const PRODUCTS = [
     ],
     specs: { "두께": "3mm 네오프렌", "사이즈": "S / M / L / XL", "손목": "벨크로 조절 스트랩", "용도": "스쿠버·프리다이빙·스노클링" }
   }
-
+,
+  {
+    id: "color_meshbag", cat: ["bada", "cn"], badge: "NEW", country: "수심마켓 단독",
+    weightKg: 0.7, volKg: 1.25, boxCm: "36×26×8",
+    name: "컬러 포인트 사각 메쉬백",
+    sub: "웨빙 5색 · 상단 지퍼 · 하드 몰디드 바닥",
+    krPrice: 29000, krPlace: "국내 시세(BP 프리다이빙)", price: 27900,
+    img: "prod-color-meshbag.jpg", soldout: false,
+    optionGroups: [
+      { name: "웨빙 컬러", type: "color", items: [
+        { label: "블랙", img: "prod-color-meshbag.jpg", hex: "#1b1b1b" },
+        { label: "네온그린", hex: "#9bf03a", note: "샘플 제작 중" },
+        { label: "핫핑크", hex: "#ff4f87", note: "샘플 제작 중" },
+        { label: "오렌지", hex: "#ff7a18", note: "샘플 제작 중" },
+        { label: "네이비", hex: "#243a5e", note: "샘플 제작 중" }
+      ]}
+    ],
+    thumbs: ["prod-color-meshbag.jpg"],
+    detailImgs: [
+      { src: "prod-color-meshbag.jpg", cap: "하드 몰디드 바닥 · D링 2개", sub: "바닥을 단단하게 성형해 젖은 장비를 넣어도 가방이 가라앉지 않습니다. 앞면 D링 두 개에 어깨끈이나 스냅볼트를 걸 수 있습니다." }
+    ],
+    story: "지퍼로 크게 열리는 사각 메쉬백에 컬러 웨빙을 넣었습니다. 손잡이와 D링을 감싼 웨빙에만 색을 넣어, 장비는 검게 두고 가방으로만 포인트를 줄 수 있습니다.",
+    story2: "블랙은 공급처 실물 사진으로 바로 출고합니다. 네온그린·핫핑크·오렌지·네이비는 웨빙 염색 샘플을 만드는 중이고, 샘플이 도착하면 색별 실물 사진으로 바꿔 올립니다.",
+    whyCheap: "국내에서 같은 형태가 29,000원에 팔립니다. 동일 사양을 브랜드 라벨 없이 공장에서 직접 받아, 색상 전개 비용을 더하고도 1,100원 낮췄습니다.",
+    checks: [
+      { k: "구조", t: "상단 지퍼 · 앞면 D링 2개 · 하드 몰디드 바닥" },
+      { k: "색상", t: "블랙(즉시 출고) / 네온그린·핫핑크·오렌지·네이비(샘플 제작 중)" },
+      { k: "사진", t: "지금 사진은 공급처 구조 확인용 컷입니다. 5색 샘플 촬영이 끝나면 실제 판매 컷으로 교체합니다" },
+      { k: "배송", t: "해외 직수입 상품으로 영업일 기준 7~12일" },
+      { k: "교환", t: "수령 후 7일 이내 미사용 상태에서 교환·반품 가능" }
+    ],
+    specs: { "형태": "사각 박스형", "여닫이": "상단 지퍼", "부착": "앞면 D링 2개", "소재": "PVC 코팅 메쉬 · 웨빙 손잡이", "색상": "블랙 · 네온그린 · 핫핑크 · 오렌지 · 네이비" }
+  },
+  {
+    id: "gull_boots", cat: ["jp"], badge: "JAPAN", country: "일본 직수입",
+    weightKg: 0.9, volKg: 1.9, boxCm: "34×24×14",
+    name: "GULL 뮤부츠 3mm (GA-5621)",
+    sub: "일본 GULL 정품 · 3mm 네오프렌 · 뮤·와프 핀 전용",
+    krPrice: 108000, krPlace: "국내 최저가", price: 95000,
+    img: "prod-gull-boots.jpg", soldout: false,
+    optionGroups: [
+      { name: "사이즈", type: "text", items: [
+        { label: "230mm" },
+        { label: "240mm" },
+        { label: "250mm", note: "기본" },
+        { label: "260mm" },
+        { label: "270mm" }
+      ]}
+    ],
+    thumbs: ["prod-gull-boots.jpg"],
+    detailImgs: [
+      { src: "prod-gull-boots.jpg", cap: "다이아몬드 러버솔", sub: "젖은 보트 갑판에서 발이 밀리지 않도록 바닥면을 다이아몬드 패턴으로 성형했습니다. 발목까지 덮는 길이라 수온이 낮은 계절에도 버팁니다." }
+    ],
+    story: "GULL 뮤·슈퍼뮤·와프·바라쿠다 핀에 맞춰 나오는 3mm 부츠입니다. 핀 풋포켓 안에서 발을 헐렁하지 않게 잡아 주고, 발목까지 덮어 찬물에서도 발끝이 덜 시립니다.",
+    story2: "뮤부츠는 실제 발보다 작게 나온다는 후기가 많습니다. 평소 250mm라면 260mm를 고르시는 편이 안전합니다.",
+    whyCheap: "일본 현지 실판가로 들여와 국내 최저가(108,000원)보다 12% 낮췄습니다. 관부가세와 국제운임을 모두 포함한 가격입니다.",
+    checks: [
+      { k: "정품", t: "일본 GULL 정품 · 국내 재고 없이 일본에서 직수입" },
+      { k: "사이즈", t: "230~270mm 5사이즈 · 작게 나오므로 반 사이즈 위 권장" },
+      { k: "호환", t: "GULL 뮤·슈퍼뮤·와프·바라쿠다 핀 전용 (타사 핀 비호환)" },
+      { k: "A/S", t: "일본 내수 정품으로 국내 A/S는 제공되지 않습니다" },
+      { k: "배송", t: "영업일 기준 7~12일" }
+    ],
+    specs: { "브랜드": "일본 GULL (GA-5621)", "두께": "3mm 네오프렌", "사이즈": "230 / 240 / 250 / 260 / 270mm", "밑창": "다이아몬드 러버솔", "용도": "뮤·와프 핀용 부츠" }
+  },
+  {
+    id: "gull_warp", cat: ["jp"], badge: "JAPAN", country: "일본 직수입",
+    weightKg: 2.5, volKg: 3.12, boxCm: "60×26×12",
+    name: "GULL 와프(WARP) 핀",
+    sub: "일본 GULL 정품 · 풀풋 고무핀 · M / L",
+    krPrice: 622500, krPlace: "국내 정식 최저가", price: 395000,
+    img: "prod-gull-warp.jpg", soldout: false,
+    optionGroups: [
+      { name: "사이즈", type: "text", items: [
+        { label: "M" },
+        { label: "L" }
+      ]}
+    ],
+    thumbs: ["prod-gull-warp.jpg"],
+    detailImgs: [
+      { src: "prod-gull-warp.jpg", cap: "긴 고무 블레이드", sub: "블레이드를 고무로 성형해 발차기 끝에서도 물을 놓치지 않습니다. 맨발로 신거나 뮤부츠와 함께 신을 수 있습니다." }
+    ],
+    story: "GULL 고무 풀풋핀 가운데 블레이드가 가장 긴 모델입니다. 발차기 한 번에 추진이 크게 나와 조류가 있는 투어나 테크 다이빙에서 자주 선택됩니다.",
+    story2: "국내 정식 유통 최저가가 622,500원입니다. 병행 구매대행 상품은 관부가세가 따로 붙는 경우가 많은데, 여기 표시된 가격은 관부가세와 국제운임을 모두 포함한 금액입니다.",
+    whyCheap: "일본 현지 실판가에 관부가세·국제운임을 더해도 국내 정식 최저가보다 36% 낮습니다.",
+    checks: [
+      { k: "정품", t: "일본 GULL 정품 · 일본 정규 판매처에서 구매" },
+      { k: "사이즈", t: "M / L · 뮤부츠와 같은 사이즈로 고르시면 됩니다" },
+      { k: "가격", t: "표시 가격에 관부가세·국제운임 포함 (추가 청구 없음)" },
+      { k: "A/S", t: "일본 내수 정품으로 국내 A/S는 제공되지 않습니다" },
+      { k: "배송", t: "영업일 기준 7~12일" }
+    ],
+    specs: { "브랜드": "일본 GULL WARP", "형태": "풀풋 고무핀", "사이즈": "M / L", "소재": "천연 고무", "용도": "스쿠버·프리다이빙" }
+  }
 ];
 
 /* ─────────────────────────────────────────────
@@ -1500,7 +1607,8 @@ window.openDetail = function (id) {
       </div>
     </section>` : "";
 
-  const specRows = Object.entries(p.specs).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
+  const specRows = Object.entries(p.specs).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")
+    + (p.domestic ? "" : `<tr><th>배송 무게</th><td>실무게 ${p.weightKg}kg · 부피무게 ${p.volKg}kg (${esc(p.boxCm)}cm ÷ 6,000) · 적용 ${shipKg(p).toFixed(2)}kg</td></tr>`);
 
   $("detail-content").innerHTML = `
     <div class="d-nav"><button onclick="goHome()" style="background:none;border:0;padding:0;color:var(--ink-3);font-size:11px;cursor:pointer;">← 목록으로</button> &nbsp;/&nbsp; ${esc(p.country)}</div>
@@ -1526,7 +1634,7 @@ window.openDetail = function (id) {
             ${dc > 0 ? `<span class="off">${dc}%</span>` : ""}
             <span class="price">${won(p.price)}</span><span class="price-unit">원</span>
           </div>
-          ${p.soldout ? `<div class="save-line">일시 품절 · 재입고 예정</div>` : `<div class="save-line">${p.domestic ? "국내배송 1~2일 · 5만 원 이상 무료배송" : `국내 시세 대비 ${won(save)}원 절약 · 배송비 5만 원 이상 무료`}</div>`}
+          ${p.soldout ? `<div class="save-line">일시 품절 · 재입고 예정</div>` : `<div class="save-line">${p.domestic ? "국내배송 1~2일 · 5만 원 이상 무료배송" : `국내 시세 대비 ${won(save)}원 절약 · 배송비는 무게·부피로 자동 산정`}</div>`}
         </div>
 
         ${groups}
@@ -1538,8 +1646,8 @@ window.openDetail = function (id) {
         </div>
 
         <div class="d-notes">
-          <div class="d-note"><b>배송</b><span>${p.domestic ? "국내 당일출발 · 영업일 기준 1~2일 (평일 2시 이전 결제)" : "해외 배대지·국제운임 포함 · 영업일 기준 7~12일"}</span></div>
-          ${p.domestic ? "" : `<div class="d-note"><b>통관</b><span>개인통관고유부호만 입력하면 배대지 없이 진행됩니다</span></div>`}
+          <div class="d-note"><b>배송</b><span>${p.domestic ? "국내 당일출발 · 영업일 기준 1~2일 (평일 2시 이전 결제) · 5만 원 이상 무료" : `해외직구 · 영업일 기준 7~12일 · 배송비는 무게·부피로 자동 산정 (적용 ${shipKg(p).toFixed(2)}kg)`}</span></div>
+          ${p.domestic ? "" : `<div class="d-note"><b>통관</b><span>개인통관고유부호만 입력하면 됩니다. 고객이 배대지에 가입할 필요는 없습니다</span></div>`}
           <div class="d-note"><b>교환</b><span>수령 후 7일 이내 미사용 상태에서 가능</span></div>
         </div>
       </div>
@@ -1689,6 +1797,17 @@ function getCart() {
   }
   return out;
 }
+/* 배송비: 국내배송은 5만 원 이상 무료, 해외직구는 무게·부피로 배대지비 산정 (무료배송 없음) */
+const KR_FREE_LIMIT = 50000;
+const INT_SHIP_BASE = 5500;   // 1kg까지
+const INT_SHIP_STEP = 1200;   // 0.5kg마다 추가
+function shipKg(p) { return Math.max(Number(p.weightKg) || 0, Number(p.volKg) || 0); }
+function intlShipFee(kg) {
+  if (!(kg > 0)) return 0;
+  const steps = Math.ceil(Math.max(0, kg - 1) / 0.5);
+  return INT_SHIP_BASE + steps * INT_SHIP_STEP;
+}
+
 function updateCartCnt() {
   const s = Object.values(getCart()).reduce((a, b) => a + b, 0);
   const e = $("cart-cnt");
@@ -1723,8 +1842,8 @@ function renderCart() {
   const lede = $("cart-lede");
 
   if (lede) lede.textContent = (rows.length && rows.every(r => r.p.domestic))
-    ? "국내배송 상품은 통관 없이 1~2일 안에 도착합니다. 5만 원 이상 구매 시 3,000원 자동할인과 무료배송이 적용됩니다."
-    : "모든 가격에 해외 배대지·국제운임이 반영되어 있습니다. 5만 원 이상 구매 시 3,000원 자동할인과 무료배송이 적용됩니다.";
+    ? "국내배송 상품은 통관 없이 1~2일 안에 도착합니다. 5만 원 이상이면 배송비가 무료이고, 3,000원 자동할인이 함께 적용됩니다."
+    : "국내배송은 5만 원 이상이면 배송비가 무료입니다. 해외직구는 담긴 상품의 무게·부피로 배대지비를 계산해 함께 더하며, 금액과 관계없이 무료배송이 적용되지 않습니다.";
 
   if (!rows.length) {
     el.innerHTML = `<div class="empty" style="padding:50px 0;">장바구니가 비어 있어요.</div>`;
@@ -1745,19 +1864,38 @@ function renderCart() {
   }).join("");
 
   const allKr = rows.every(r => r.p.domestic);
-  const freeShip = sum >= 50000;
-  const shipFee = freeShip ? 0 : 3000;
+  const krRows = rows.filter(r => r.p.domestic);
+  const inRows = rows.filter(r => !r.p.domestic);
+
+  const krSum = krRows.reduce((a, r) => a + r.p.price * r.q, 0);
+  const inSum = inRows.reduce((a, r) => a + r.p.price * r.q, 0);
+  const krFree = krSum >= 50000;
+  const krShip = krRows.length ? (krFree ? 0 : 3000) : 0;
+
+  const inKg = inRows.reduce((a, r) => a + shipKg(r.p) * r.q, 0);
+  const inShip = inRows.length ? intlShipFee(inKg) : 0;
+
   const coupon = sum >= 50000 ? 3000 : 0;
-  const finalTot = sum + shipFee - coupon;
+  const finalTot = sum + krShip + inShip - coupon;
+
+  const shipRows = [
+    krRows.length ? `<div class="row"><span>배송비 · 국내배송 <em style="font-style:normal;color:var(--ink-3);">(${krFree ? "5만 원 이상 무료" : "5만 원 미만"})</em></span><span>${krFree ? "무료" : "+" + won(krShip) + "원"}</span></div>` : "",
+    inRows.length ? `<div class="row"><span>배송비 · 해외직구 <em style="font-style:normal;color:var(--ink-3);">(${inKg.toFixed(1)}kg 배대지 산정)</em></span><span style="color:var(--rose);font-weight:600;">+${won(inShip)}원</span></div>` : ""
+  ].join("");
+
+  const shipNote = [
+    krRows.length ? "국내배송은 5만 원 이상이면 배송비가 면제됩니다." : "",
+    inRows.length ? "해외직구 배송비는 담긴 상품의 실무게와 부피무게(가로×세로×높이÷6,000) 중 큰 값을 합산해 1kg까지 5,500원, 이후 0.5kg마다 1,200원으로 계산합니다. 직구 상품은 결제 금액과 관계없이 무료배송이 적용되지 않습니다." : ""
+  ].filter(Boolean).join(" ");
 
   tot.innerHTML = `
     <div class="totals">
       <div class="row"><span>상품 합계</span><span>${won(sum)}원</span></div>
-      <div class="row"><span>배송비 (${allKr ? "국내배송 1~2일" : "해외 배대지·국제운임 기준"}, 5만 원 이상 무료)</span><span>${freeShip ? "무료" : "+3,000원"}</span></div>
+      ${shipRows}
       <div class="row"><span>세트·고액 자동할인 (5만 원 이상)</span><span style="color:var(--ocean);font-weight:600;">${coupon ? "-3,000원 자동적용" : "미적용 (5만 원 미만)"}</span></div>
       <div class="grand"><span>총 결제 금액</span><span>${won(finalTot)}원</span></div>
     </div>
-    <p style="margin:12px 0 0;font-size:11px;color:var(--ink-3);line-height:1.7;">${allKr ? "국내배송 상품은 통관 없이 1~2일 안에 도착하며, 5만 원 이상 구매 시 배송비가 면제됩니다." : "표시 가격에는 해외 배대지·국제운임이 반영되어 있고, 5만 원 이상 구매 시 배송비가 면제됩니다."}</p>
+    <p style="margin:12px 0 0;font-size:11px;color:var(--ink-3);line-height:1.7;">${shipNote}</p>
     <a href="prompt:수심마켓 장바구니 상품 기준으로 진행해 주세요." class="btn-ink" style="margin-top:20px;">주문 요청하기</a>
   `;
 }
@@ -1821,7 +1959,7 @@ function csAnswer(q) {
     return "개인통관고유부호는 관세청 유니패스(unipass.customs.go.kr)에서 바로 발급됩니다. P로 시작하는 13자리를 결제 화면에 한 번만 입력해 주세요. 이름과 휴대폰 번호가 주문자와 같아야 통관이 막히지 않습니다.";
   }
   if (/배송|며칠|언제|도착|기간/.test(t)) {
-    return "해외 직수입 상품은 결제 후 영업일 기준 7~12일 안에 도착합니다. 통관이 길어지면 개별로 안내드리고, 5만 원 이상이면 배송비는 무료입니다. 세트 상품은 구성품을 한 박스로 합배송합니다.";
+    return "해외 직수입 상품은 결제 후 영업일 기준 7~12일 안에 도착합니다. 통관이 길어지면 개별로 안내드립니다. 배송비는 담긴 상품의 무게와 부피로 자동 계산되고, 국내배송 상품만 5만 원 이상이면 무료입니다. 세트 상품은 구성품을 한 박스로 합배송합니다.";
   }
   if (/교환|반품|환불|취소|사이즈교환/.test(t)) {
     return "수령 후 7일 이내, 사용하지 않은 상태라면 교환·반품이 가능합니다. 단순 변심은 왕복 배송비가 발생하고, 핀·마스크는 위생상 개봉 후 교환이 어렵습니다. 주문번호와 사진을 함께 남겨주시면 바로 접수해 드릴게요.";
@@ -1830,7 +1968,7 @@ function csAnswer(q) {
     return "상품명을 함께 남겨주시면 사이즈·소재를 정확히 확인해 드립니다. 예를 들어 GULL 뮤 핀은 M(25~26cm)·L(27~28cm), 메쉬백은 S(소품용)·M(중형)·L(대형 풀장비)로 나갑니다. 상세페이지 '상세 스펙'에도 같은 내용이 정리되어 있어요.";
   }
   if (/할인|쿠폰|무료배송|결제|가격/.test(t)) {
-    return "장바구니 합계 5만 원 이상이면 배송비가 무료이고 3,000원 자동할인이 함께 적용됩니다. 5만 원 미만은 배송비 3,000원이 붙습니다. 가격은 국내 시세와 비교해 표기하고 있어요.";
+    return "국내배송 상품은 5만 원 이상이면 배송비가 무료이고, 5만 원 미만은 3,000원입니다. 해외직구 상품은 금액과 관계없이 무게·부피로 배대지비를 계산합니다(1kg까지 5,500원, 이후 0.5kg마다 1,200원). 5만 원 이상이면 3,000원 자동할인은 함께 적용됩니다.";
   }
   if (/안녕|반가|감사|고마/.test(t)) {
     return "네, 반갑습니다. 상품명이나 궁금한 점을 남겨주시면 바로 확인해 드릴게요.";
