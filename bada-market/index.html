@@ -662,7 +662,7 @@
         </div>
         <div class="hero-visual" aria-hidden="true">
           <figure class="hv hv-main">
-            <img src="prod-m206.jpg" alt="M206 알루미늄 프레임 마스크">
+            <img src="prod-m206.jpg" alt="M206 알루미늄 프레임 마스크">
             <figcaption class="hv-cap">M206 · Aluminum Frame Mask</figcaption>
           </figure>
           <figure class="hv">
@@ -713,11 +713,11 @@
         <div>
           <h5>Info</h5>
           <p>상호 수심마켓 SUSIM · 오픈 준비중 · 해외직구대행업 525105</p>
-          <p>본 상품은 구매대행·직수입 상품으로 개인통관부호 확인이 필요합니다.</p>
+          <p>직수입 상품은 개인통관부호가 필요하고, 국내배송 상품은 통관 없이 1~2일 안에 도착합니다.</p>
         </div>
         <div>
           <h5>Shipping</h5>
-          <p>영업일 기준 7~12일 · 5만 원 이상 무료배송</p>
+          <p>직수입 영업일 7~12일 · 국내배송 1~2일 · 5만 원 이상 무료배송</p>
           <p class="fine">표기된 국내 시세는 수집 시점 기준이며 실제 판매가와 다를 수 있습니다.</p>
         </div>
       </div>
@@ -799,7 +799,7 @@
 const PRODUCTS = [
   {
     id: "set_basic", cat: ["set", "bada"], badge: "SET 01", country: "수심마켓 단독", pieces: 4,
-    name: "[입문 4종 세트] M206 마스크 + EVA 케이스 + 스트랩커버 + 건식 스노클",
+    name: "[입문 4종 세트] M206 마스크 + EVA 케이스 + 스트랩커버 + 건식 스노클",
     sub: "첫 장비를 한 번에, 마스크부터 스노클까지",
     krPrice: 100900, krPlace: "국내 최저 개별 합산가", price: 64900,
     img: "prod-set-basic.jpg", soldout: false,
@@ -811,8 +811,8 @@ const PRODUCTS = [
     ],
     thumbs: ["prod-set-basic.jpg", "prod-m206.jpg", "prod-case.jpg", "prod-strapcover.jpg", "prod-snorkel.jpg"],
     components: [
-      { img: "prod-m206.jpg", name: "M206 알루미늄 마스크", role: "4.0mm 강화유리 · 액상 실리콘 스커트" },
-      { img: "prod-case.jpg", name: "EVA 하드케이스", role: "마스크를 눌림과 스크래치에서 보호" },
+      { img: "prod-m206.jpg", name: "M206 알루미늄 마스크", role: "4.0mm 강화유리 · 액상 실리콘 스커트" },
+      { img: "prod-case.jpg", name: "EVA 하드케이스", role: "마스크를 눌림과 스크래치에서 보호" },
       { img: "prod-strapcover.jpg", name: "네오프렌 스트랩 커버", role: "뒷머리 눌림과 머리카락 걸림을 줄임" },
       { img: "prod-snorkel.jpg", name: "실리콘 건식 스노클", role: "입수 시 상단 밸브가 닫히는 드라이탑" }
     ],
@@ -824,15 +824,15 @@ const PRODUCTS = [
     story2: "처음 장비를 맞추는 분이 가장 많이 헤매는 조합이라, 서로 맞는 사이즈와 색으로만 구성했습니다.",
     whyCheap: "해외 공급처와 직접 거래해 유통 단계를 줄였습니다. 같은 구성의 국내 판매가와 비교해 부담을 낮췄어요.",
     checks: [
-      { k: "구성", t: "M206 마스크 + EVA 하드케이스 + 네오프렌 스트랩 커버 + 실리콘 건식 스노클" },
+      { k: "구성", t: "M206 마스크 + EVA 하드케이스 + 네오프렌 스트랩 커버 + 실리콘 건식 스노클" },
       { k: "배송", t: "구성품은 한 박스로 합배송됩니다 · 영업일 7~12일" },
       { k: "교환", t: "수령 후 7일 이내 미사용 상태에서 교환·반품 가능" }
     ],
-    specs: { "구성": "마스크 + EVA 케이스 + 스트랩 커버 + 건식 스노클", "마스크": "4.0mm 강화유리 · 알루미늄 프레임", "추천": "오픈워터·프리다이빙 입문자" }
+    specs: { "구성": "마스크 + EVA 케이스 + 스트랩 커버 + 건식 스노클", "마스크": "4.0mm 강화유리 · 알루미늄 프레임", "추천": "오픈워터·프리다이빙 입문자" }
   },
   {
     id: "set_bag", cat: ["set", "bada"], badge: "SET 02", country: "수심마켓 단독", pieces: 3,
-    name: "[망가방 3종 세트] 사각 메쉬백 + 투톤 파라코드 스트랩 + 316 스냅볼트 2개",
+    name: "[망가방 3종 세트] 사각 메쉬백 + 투톤 파라코드 스트랩 + 316 스냅볼트 2개",
     sub: "젖은 장비를 그대로 담고, 말리고, 들고 다니는 구성",
     krPrice: 74000, krPlace: "국내 최저 개별 합산가", price: 36900,
     img: "prod-set-bag.jpg", soldout: false,
@@ -847,25 +847,25 @@ const PRODUCTS = [
     components: [
       { img: "prod-meshbag.jpg", name: "사각 메쉬 망가방", role: "상단 지퍼 · 양쪽 D링 · 사각 박스형" },
       { img: "prod-paracord.jpg", name: "투톤 파라코드 스트랩", role: "550 파라코드 8줄 직조 어깨끈" },
-      { img: "prod-snap.jpg", name: "316 스냅볼트 2개", role: "염수에 강한 316 스테인리스" }
+      { img: "prod-snap.jpg", name: "316 스냅볼트 2개", role: "염수에 강한 316 스테인리스" }
     ],
     detailImgs: [
       { src: "prod-meshbag.jpg", cap: "사각 박스형 메쉬백", sub: "상단을 따라 지퍼가 이어지고 양쪽에 D링이 달려 있습니다. 젖은 장비를 넣은 채로 세척하고 그대로 말릴 수 있습니다." },
-      { src: "prod-paracord.jpg", cap: "파라코드 어깨끈", sub: "550 파라코드 8줄을 직조해 어깨에 걸었을 때 무게가 넓게 분산됩니다. 끝에는 316 스냅볼트를 달았습니다." }
+      { src: "prod-paracord.jpg", cap: "파라코드 어깨끈", sub: "550 파라코드 8줄을 직조해 어깨에 걸었을 때 무게가 넓게 분산됩니다. 끝에는 316 스냅볼트를 달았습니다." }
     ],
     story: "메쉬백 하나만 사면 들고 다니기 불편하고, 끈만 사면 가방이 없습니다. 이 세트는 사각 메쉬백에 어깨끈과 스냅볼트를 맞춰 한 번에 정리한 구성입니다.",
     story2: "가방 사이즈는 소품용 S, 중형 M, 풀장비 L 중에서 고르시면 됩니다. 기본은 M입니다.",
     whyCheap: "세 가지를 개별로 사는 대신 한 번에 묶어 국내 개별 구매보다 부담을 낮췄습니다.",
     checks: [
-      { k: "구성", t: "사각 메쉬 망가방 + 투톤 파라코드 스트랩 + 316 스냅볼트 2개" },
+      { k: "구성", t: "사각 메쉬 망가방 + 투톤 파라코드 스트랩 + 316 스냅볼트 2개" },
       { k: "사이즈", t: "S(소품용) / M(중형) / L(대형 풀장비) — 기본 M" },
       { k: "배송", t: "영업일 기준 7~12일" }
     ],
-    specs: { "구성": "메쉬백 + 파라코드 스트랩 + 스냅볼트 2", "메쉬백": "상단 지퍼 · 양측 D링 · 사각 박스형", "소재": "PVC 메쉬 · 550 파라코드 · 316 스테인리스" }
+    specs: { "구성": "메쉬백 + 파라코드 스트랩 + 스냅볼트 2", "메쉬백": "상단 지퍼 · 양측 D링 · 사각 박스형", "소재": "PVC 메쉬 · 550 파라코드 · 316 스테인리스" }
   },
   {
     id: "set_safety", cat: ["set", "us"], badge: "SET 03", country: "미국 직수입", pieces: 3,
-    name: "[안전 3종 세트] SMB 1.5m + 알루미늄 스풀 30m + 316 볼트스냅",
+    name: "[안전 3종 세트] SMB 1.5m + 알루미늄 스풀 30m + 316 볼트스냅",
     sub: "보트 다이빙 전에 반드시 챙기는 안전 장비",
     krPrice: 107000, krPlace: "국내 최저 개별 합산가", price: 84900,
     img: "prod-set-safety.jpg", soldout: false,
@@ -877,9 +877,9 @@ const PRODUCTS = [
     ],
     thumbs: ["prod-set-safety.jpg", "prod-smb.jpg", "prod-smb-spool.jpg", "prod-snap.jpg"],
     components: [
-      { img: "prod-smb-buoy.jpg", name: "SMB 1.5m", role: "수면 위치를 알리는 형광 부이" },
-      { img: "prod-smb-spool.jpg", name: "알루미늄 스풀 30m", role: "장갑 낀 채로도 감기는 와이드 핸들" },
-      { img: "prod-snap.jpg", name: "316 볼트스냅", role: "SMB와 스풀을 장비에 고정" }
+      { img: "prod-smb-buoy.jpg", name: "SMB 1.5m", role: "수면 위치를 알리는 형광 부이" },
+      { img: "prod-smb-spool.jpg", name: "알루미늄 스풀 30m", role: "장갑 낀 채로도 감기는 와이드 핸들" },
+      { img: "prod-snap.jpg", name: "316 볼트스냅", role: "SMB와 스풀을 장비에 고정" }
     ],
     detailImgs: [
       { src: "prod-smb-buoy.jpg", cap: "구강 인플레이션 방식", sub: "별도 호스 없이 입으로 불어 채웁니다. 오픈워터 교육 과정에서 가장 먼저 쓰는 장비입니다." },
@@ -889,15 +889,15 @@ const PRODUCTS = [
     story2: "SMB는 입으로 불어 채우는 방식이라 별도 공기 공급이 필요 없습니다.",
     whyCheap: "미국 직수입으로 같은 구성의 국내 구매보다 부담을 낮췄습니다.",
     checks: [
-      { k: "구성", t: "5ft(1.5m) SMB + 30m 알루미늄 스풀 + 316 볼트스냅" },
+      { k: "구성", t: "5ft(1.5m) SMB + 30m 알루미늄 스풀 + 316 볼트스냅" },
       { k: "사용", t: "구강 인플레이션 방식, 별도 호스 불필요" },
       { k: "배송", t: "영국·미국 직수입 · 영업일 7~12일" }
     ],
-    specs: { "구성": "SMB 1.5m + 스풀 30m + 스냅볼트", "재질": "210D 나일론 · 알루미늄 · 316 스테인리스", "컬러": "형광 오렌지 · 형광 핑크" }
+    specs: { "구성": "SMB 1.5m + 스풀 30m + 스냅볼트", "재질": "210D 나일론 · 알루미늄 · 316 스테인리스", "컬러": "형광 오렌지 · 형광 핑크" }
   },
   {
     id: "m206", cat: ["bada", "cn"], badge: "BEST", country: "중국 직수입",
-    name: "M206 알루미늄 프레임 마스크",
+    name: "M206 알루미늄 프레임 마스크",
     sub: "로우 볼륨 · 4.0mm 강화유리 · 액상 실리콘",
     krPrice: 31900, krPlace: "국내 시세", price: 29900,
     img: "prod-m206.jpg", soldout: false,
@@ -909,7 +909,7 @@ const PRODUCTS = [
       ]},
       { name: "구성", type: "text", items: [
         { label: "단품" },
-        { label: "EVA 하드케이스 포함", note: "+9,900원" }
+        { label: "EVA 하드케이스 포함", note: "+9,900원" }
       ]}
     ],
     thumbs: ["prod-m206.jpg", "prod-m206-side.jpg", "prod-m206-silver.jpg", "prod-m206-red.jpg"],
@@ -926,7 +926,7 @@ const PRODUCTS = [
       { k: "통관", t: "결제 시 개인통관부호와 우편번호만 입력하면 됩니다" },
       { k: "검수", t: "입고 전 렌즈·스커트·버클 3단계 검수 후 발송" }
     ],
-    specs: { "렌즈": "4.0mm 강화유리", "프레임": "알루미늄 합금 (아노다이징)", "스커트": "액상 실리콘", "무게": "약 148g", "구성": "단품 / EVA 하드케이스 (+9,900원)" }
+    specs: { "렌즈": "4.0mm 강화유리", "프레임": "알루미늄 합금 (아노다이징)", "스커트": "액상 실리콘", "무게": "약 148g", "구성": "단품 / EVA 하드케이스 (+9,900원)" }
   },
   {
     id: "meshbag", cat: ["bada", "cn"], badge: "NEW", country: "중국 직수입",
@@ -957,7 +957,7 @@ const PRODUCTS = [
   },
   {
     id: "paracord", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
-    name: "투톤 파라코드 어깨 스트랩 (316 스냅볼트 포함)",
+    name: "투톤 파라코드 어깨 스트랩 (316 스냅볼트 포함)",
     sub: "550 파라코드 8줄 직조 · 메쉬백·BCD 겸용",
     krPrice: 29000, krPlace: "국내 시세", price: 14900,
     img: "prod-paracord.jpg", soldout: false,
@@ -969,17 +969,17 @@ const PRODUCTS = [
     ],
     thumbs: ["prod-paracord.jpg"],
     detailImgs: [
-      { src: "prod-paracord.jpg", cap: "8줄 파라코드 직조", sub: "무게가 어깨에 넓게 분산되도록 8줄을 직조했습니다. 양 끝에는 316 스냅볼트가 달려 있어 메쉬백 D링이나 BCD에 바로 걸 수 있습니다." }
+      { src: "prod-paracord.jpg", cap: "8줄 파라코드 직조", sub: "무게가 어깨에 넓게 분산되도록 8줄을 직조했습니다. 양 끝에는 316 스냅볼트가 달려 있어 메쉬백 D링이나 BCD에 바로 걸 수 있습니다." }
     ],
     story: "어깨끈 하나로 장비 가방을 훨씬 편하게 들 수 있습니다. 550 파라코드는 당김에 강하고 물에 젖어도 무거워지지 않습니다.",
     story2: "메쉬백 D링, BCD, 웨이트벨트 어디에나 걸 수 있고, 필요하면 풀어서 비상용 끈으로도 쓸 수 있습니다.",
     whyCheap: "해외 공급처와 직접 거래해 국내 판매가(29,000원)보다 부담을 낮췄습니다.",
     checks: [
       { k: "소재", t: "550 파라코드 8줄 직조" },
-      { k: "부착", t: "316 스테인리스 스냅볼트 2개 포함" },
+      { k: "부착", t: "316 스테인리스 스냅볼트 2개 포함" },
       { k: "길이", t: "어깨에 걸 수 있는 조절형" }
     ],
-    specs: { "소재": "550 파라코드", "직조": "8줄", "구성": "스트랩 + 316 스냅볼트 2개" }
+    specs: { "소재": "550 파라코드", "직조": "8줄", "구성": "스트랩 + 316 스냅볼트 2개" }
   },
   {
     id: "strapcover", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
@@ -1035,7 +1035,7 @@ const PRODUCTS = [
   },
   {
     id: "snap", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
-    name: "316 스테인리스 스냅볼트",
+    name: "316 스테인리스 스냅볼트",
     sub: "염수에 강한 316L · 단품 또는 2개 세트",
     krPrice: 6000, krPlace: "국내 시세", price: 3300,
     img: "prod-snap.jpg", soldout: false,
@@ -1047,7 +1047,7 @@ const PRODUCTS = [
     ],
     thumbs: ["prod-snap.jpg"],
     detailImgs: [
-      { src: "prod-snap.jpg", cap: "316 스테인리스 볼트스냅", sub: "스프링 볼트를 밀어 열고 닫는 방식이라 장갑을 낀 채로도 사용할 수 있습니다. 염수에 강한 316L 소재입니다." }
+      { src: "prod-snap.jpg", cap: "316 스테인리스 볼트스냅", sub: "스프링 볼트를 밀어 열고 닫는 방식이라 장갑을 낀 채로도 사용할 수 있습니다. 염수에 강한 316L 소재입니다." }
     ],
     story: "장비를 BCD나 D링에 고정할 때 쓰는 가장 기본적인 하드웨어입니다. 316L 스테인리스는 일반 스틸보다 소금기 부식에 강합니다.",
     story2: "SMB·스풀·호스·리트랙터 어디에나 씁니다. 여유 있게 두 개를 준비해 두면 편합니다.",
@@ -1061,7 +1061,7 @@ const PRODUCTS = [
   },
   {
     id: "mew", cat: ["jp"], badge: "JAPAN", country: "일본 직수입",
-    name: "GULL 뮤(MEW) 풀풋 고무핀",
+    name: "GULL 뮤(MEW) 풀풋 고무핀",
     sub: "일본 GULL 정품 · 소프트 풋포켓 · 5가지 컬러",
     krPrice: 243000, krPlace: "국내 시세 최고가", price: 212000,
     img: "prod-mew.jpg", soldout: false,
@@ -1098,7 +1098,7 @@ const PRODUCTS = [
   },
   {
     id: "smb", cat: ["us"], badge: "USA", country: "미국 직수입",
-    name: "SMB 1.5m + 알루미늄 스풀 30m 세트",
+    name: "SMB 1.5m + 알루미늄 스풀 30m 세트",
     sub: "오픈워터 필수 안전 장비 · 형광 컬러 2종",
     krPrice: 101000, krPlace: "국내 시세", price: 88200,
     img: "prod-smb.jpg", soldout: false,
@@ -1178,7 +1178,7 @@ const PRODUCTS = [
   },
   {
     id: "mantis5", cat: ["jp"], badge: "SOLD", country: "일본 직수입",
-    name: "GULL 만티스5 마스크",
+    name: "GULL 만티스5 마스크",
     sub: "클리어 실리콘 · 로우 볼륨 프레임",
     krPrice: 150000, krPlace: "국내 최저가", price: 149900,
     img: "prod-mantis5.jpg", soldout: true,
@@ -1201,7 +1201,7 @@ const PRODUCTS = [
   /* ── 국내배송 (통관 불필요 · 1~2일) ───────────── */
   {
     id: "kr_antifog", cat: ["kr"], badge: "", country: "국내배송", domestic: true,
-    name: "마스크 안티포그 스프레이 60ml",
+    name: "마스크 안티포그 스프레이 60ml",
     sub: "김서림 방지 · 마스크·고글 겸용 · 국내 재고",
     krPrice: 12000, krPlace: "국내 정가", price: 8900,
     img: "prod-kr-antifog.jpg", soldout: false,
@@ -1223,7 +1223,7 @@ const PRODUCTS = [
   },
   {
     id: "kr_drybag", cat: ["kr"], badge: "", country: "국내배송", domestic: true,
-    name: "500D 드라이백 20L",
+    name: "500D 드라이백 20L",
     sub: "500D 타포린 · 롤탑 완전 방수 · 보트다이빙용",
     krPrice: 32000, krPlace: "국내 정가", price: 24900,
     img: "prod-kr-drybag.jpg", soldout: false,
@@ -1246,8 +1246,8 @@ const PRODUCTS = [
   },
   {
     id: "kr_lanyard", cat: ["kr"], badge: "", country: "국내배송", domestic: true,
-    name: "316 스프링 코일 랜야드",
-    sub: "장비 분실 방지 · 316 스테인리스 · 볼트스냅 양단",
+    name: "316 스프링 코일 랜야드",
+    sub: "장비 분실 방지 · 316 스테인리스 · 볼트스냅 양단",
     krPrice: 14000, krPlace: "국내 정가", price: 9900,
     img: "prod-kr-lanyard.jpg", soldout: false,
     optionGroups: [
@@ -1257,19 +1257,19 @@ const PRODUCTS = [
       ]}
     ],
     thumbs: ["prod-kr-lanyard.jpg"],
-    story: "토치·카메라·지시봉을 몸에 묶어 두는 코일 랜야드입니다. 316 스테인리스 볼트스냅이 양 끝에 달려 있어 BC나 D링에 바로 걸 수 있고, 코일이 늘어나 작업 반경은 넓게, 놓쳤을 때는 바로 돌아옵니다.",
+    story: "토치·카메라·지시봉을 몸에 묶어 두는 코일 랜야드입니다. 316 스테인리스 볼트스냅이 양 끝에 달려 있어 BC나 D링에 바로 걸 수 있고, 코일이 늘어나 작업 반경은 넓게, 놓쳤을 때는 바로 돌아옵니다.",
     story2: "염수에 강한 316 소재라 바닷물에서 써도 녹이 잘 올지 않습니다.",
     checks: [
       { k: "배송", t: "국내 당일출발 · 영업일 기준 1~2일 (평일 2시 이전 결제)" },
       { k: "통관", t: "국내배송 상품으로 개인통관부호가 필요하지 않습니다" },
       { k: "교환", t: "미사용 상태에 한해 수령 후 7일 이내 교환·반품 가능" }
     ],
-    specs: { "재질": "316 스테인리스", "길이": "코일 25cm · 최대 늘어남 90cm", "체결": "볼트스냅 2개" }
+    specs: { "재질": "316 스테인리스", "길이": "코일 25cm · 최대 늘어남 90cm", "체결": "볼트스냅 2개" }
   },
   {
     id: "kr_gloves", cat: ["kr"], badge: "", country: "국내배송", domestic: true,
-    name: "3mm 네오프렌 다이빙 글러브",
-    sub: "3mm 네오프렌 · 손바닥 그립 패드 · S~XL",
+    name: "3mm 네오프렌 다이빙 글러브",
+    sub: "3mm 네오프렌 · 손바닥 그립 패드 · S~XL",
     krPrice: 27000, krPlace: "국내 정가", price: 19900,
     img: "prod-kr-gloves.jpg", soldout: false,
     optionGroups: [
@@ -1288,7 +1288,7 @@ const PRODUCTS = [
       { k: "통관", t: "국내배송 상품으로 개인통관부호가 필요하지 않습니다" },
       { k: "교환", t: "미착용 상태에 한해 수령 후 7일 이내 교환·반품 가능" }
     ],
-    specs: { "두께": "3mm 네오프렌", "사이즈": "S / M / L / XL", "손목": "벨크로 조절 스트랩", "용도": "스쿠버·프리다이빙·스노클링" }
+    specs: { "두께": "3mm 네오프렌", "사이즈": "S / M / L / XL", "손목": "벨크로 조절 스트랩", "용도": "스쿠버·프리다이빙·스노클링" }
   }
 
 ];
