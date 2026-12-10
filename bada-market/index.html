@@ -47,10 +47,11 @@
   /* ── 상단 공지 + 헤더 ───────────────────────── */
   .notice {
     background: var(--navy); color: rgba(255,255,255,.82);
-    font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+    font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
     padding: 8px 16px; text-align: center; font-weight: 500;
+    white-space: nowrap; overflow: hidden;
   }
-  .notice b { color: #fff; font-weight: 600; letter-spacing: .12em; }
+  .notice b { color: #fff; font-weight: 600; letter-spacing: inherit; }
   .hd {
     position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.94);
     backdrop-filter: saturate(180%) blur(12px);
@@ -583,8 +584,11 @@
   }
   .cs-foot a { color: var(--ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 
+  @media (max-width: 360px) {
+    .notice { font-size: 8.6px; letter-spacing: 0; padding: 7px 8px; }
+  }
   @media (max-width: 720px) {
-    .notice { font-size: 9.5px; letter-spacing: .04em; padding: 7px 12px; line-height: 1.45; }
+    .notice { font-size: 9.5px; letter-spacing: 0; padding: 7px 10px; line-height: 1.45; }
     .hero-meta { font-size: 9.5px; letter-spacing: .12em; margin-top: 22px; }
     .hero h1 { font-size: 30px; letter-spacing: -.05em; }
     .d-thumb { width: 56px; height: 56px; }
@@ -629,7 +633,7 @@
 <span id="top"></span>
 
 <div class="wrap">
-  <div class="notice">3개국 직수입 검수 완료 · <b>⚡ 국내배송 5만 원 이상 무료</b> · 해외직구는 무게·사이즈별 배송비 자동 산정</div>
+  <div class="notice">3개국 직수입 · <b>⚡ 국내 5만 원↑ 무료</b> · 직구 무게·부피별 자동 산정</div>
 
   <header class="hd">
     <div class="hd-in">
