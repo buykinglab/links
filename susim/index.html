@@ -741,7 +741,7 @@
   <!-- 장바구니 -->
   <div id="view-cart" class="hidden panel">
     <h2>장바구니</h2>
-    <p class="p-lede">모든 가격에 해외 배대지·국제운임이 반영되어 있습니다. 5만 원 이상 구매 시 3,000원 자동할인과 무료배송이 적용됩니다.</p>
+    <p class="p-lede" id="cart-lede">모든 가격에 해외 배대지·국제운임이 반영되어 있습니다. 5만 원 이상 구매 시 3,000원 자동할인과 무료배송이 적용됩니다.</p>
     <div id="cart-items"></div>
     <div id="cart-totals"></div>
   </div>
@@ -1722,6 +1722,11 @@ function renderCart() {
   const rows = Object.entries(c).map(([id, q]) => ({ p: PRODUCTS.find(x => x.id === id), q })).filter(x => x.p);
   const el = $("cart-items");
   const tot = $("cart-totals");
+  const lede = $("cart-lede");
+
+  if (lede) lede.textContent = (rows.length && rows.every(r => r.p.domestic))
+    ? "국내배송 상품은 통관 없이 1~2일 안에 도착합니다. 5만 원 이상 구매 시 3,000원 자동할인과 무료배송이 적용됩니다."
+    : "모든 가격에 해외 배대지·국제운임이 반영되어 있습니다. 5만 원 이상 구매 시 3,000원 자동할인과 무료배송이 적용됩니다.";
 
   if (!rows.length) {
     el.innerHTML = `<div class="empty" style="padding:50px 0;">장바구니가 비어 있어요.</div>`;
