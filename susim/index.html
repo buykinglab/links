@@ -209,8 +209,8 @@
     background: rgba(7,23,38,.66);
     box-shadow: 0 1px 3px rgba(7,23,38,.18);
   }
-  .wm img { height: 20px; width: auto; max-width: none; display: none; }
-  .wm.has-img img { display: block; }
+  .wm img.wm-i { height: 20px; width: auto; max-width: none; padding: 0; object-fit: contain; display: none; }
+  .wm.has-img img.wm-i { display: block; }
   .wm.has-img .wm-t { display: none; }
   .wm-t {
     font-family: var(--cond); font-size: 8.5px; font-weight: 600; letter-spacing: .2em;
@@ -549,7 +549,7 @@
     .logo-ko { font-size: 14px; }
     .hero-mark { height: 42px; margin-bottom: 18px; }
     .wm { padding: 3px 6px; }
-    .wm img { height: 17px; }
+    .wm img.wm-i { height: 17px; }
     .search { display: none; }
     .ico.search-ico { display: flex; }
     .catbar { top: 64px; }
@@ -1188,7 +1188,7 @@ const $ = id => document.getElementById(id);
 
 /* 사진 워터마크: logo-white.png(흰 로고)를 다크 캡슐에 얹고, 없으면 텍스트 마크 */
 function wm() {
-  return `<span class="wm"><img src="logo-white.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><span class="wm-t">SUSIM</span></span>`;
+  return `<span class="wm"><img class="wm-i" src="logo-white.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><span class="wm-t">SUSIM</span></span>`;
 }
 
 function showToast(msg) {
