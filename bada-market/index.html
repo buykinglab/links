@@ -241,7 +241,7 @@
   .off { font-size: 13px; font-weight: 700; color: var(--rose); font-variant-numeric: tabular-nums; }
   .price { font-size: 15px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
   .price-unit { font-size: 11.5px; font-weight: 500; color: var(--ink-2); }
-  .orig { font-size: 11px; color: #a8b0ba; text-decoration: line-through; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .orig { font-size: 11px; color: #8b95a1; margin-top: 3px; font-variant-numeric: tabular-nums; }
   .card-meta { margin-top: 6px; font-size: 11px; color: var(--ink-3); }
   .card-meta b { color: var(--ink-2); font-weight: 600; }
 
@@ -750,7 +750,7 @@
     <div class="cs-av">SH</div>
     <div class="cs-who">
       <b>바다마켓 CS · 상훈</b>
-      <span>AI 비서 · 평일 10:00–17:00</span>
+      <span>실시간 채팅 · 평일 10:00–17:00</span>
     </div>
     <button class="cs-x" onclick="csToggle(false)" aria-label="닫기">×</button>
   </div>
@@ -767,7 +767,7 @@
   </div>
   <div class="cs-foot">
     <span>답변은 참고용이며, 최종 확인은 상훈이 도와드립니다.</span>
-    <a id="cs-prompt" href="prompt:바다마켓 CS 상담 이어서 부탁드려요">상훈에게 전달</a>
+    <a id="cs-prompt" href="prompt:바다마켓 CS 상담 이어서 부탁드려요">CS 상담 접수</a>
   </div>
 </section>
 
@@ -1657,7 +1657,7 @@ window.saveMember = function () {
 /* ─────────────────────────────────────────────
    실시간 AI CS
    ───────────────────────────────────────────── */
-const CS_GREETING = "안녕하세요, 바다마켓 CS 담당 상훈입니다. 배송·통관·상품 사이즈 무엇이든 물어보세요. 저는 AI 비서입니다.";
+const CS_GREETING = "안녕하세요, 바다마켓 CS 담당 상훈입니다. 배송·통관·상품 사이즈 무엇이든 물어보세요.";
 let csStarted = false;
 
 function csToggle(force) {
@@ -1680,7 +1680,7 @@ function csBot(text) {
   if (text === CS_GREETING) {
     const meta = document.createElement("div");
     meta.className = "msg-meta";
-    meta.textContent = "상훈 · AI 비서 · 지금 답변 가능";
+    meta.textContent = "바다마켓 CS · 상훈 · 지금 답변 가능";
     body.appendChild(meta);
   }
   body.scrollTop = body.scrollHeight;
@@ -1715,7 +1715,7 @@ function csAnswer(q) {
   if (/안녕|반가|감사|고마/.test(t)) {
     return "네, 반갑습니다. 상품명이나 궁금한 점을 남겨주시면 바로 확인해 드릴게요.";
   }
-  return "문의 주신 내용은 상훈에게 그대로 전달하겠습니다. 아래 '상훈에게 전달'을 누르시면 대화 내용이 함께 접수됩니다. 급하시면 상품명과 함께 남겨주세요.";
+  return "문의 주신 내용은 바로 확인해 답변드리겠습니다. 아래 'CS 상담 접수'를 누르시면 대화 내용이 함께 접수됩니다. 급하시면 상품명과 함께 남겨주세요.";
 }
 
 window.csAsk = function (text) {
