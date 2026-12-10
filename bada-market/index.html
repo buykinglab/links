@@ -808,7 +808,7 @@ const PRODUCTS = [
     optionGroups: [
       { name: "세트 컬러", type: "color", items: [
         { label: "블루", img: "prod-m206.jpg", hex: "#7fb3dd" },
-        { label: "블랙", hex: "#1b1e23" }
+        { label: "블랙", img: "prod-m206-black.jpg", hex: "#1b1e23" }
       ]}
     ],
     thumbs: ["prod-set-basic.jpg", "prod-m206.jpg", "prod-case.jpg", "prod-strapcover.jpg", "prod-snorkel.jpg"],
@@ -875,11 +875,11 @@ const PRODUCTS = [
     img: "prod-set-safety.jpg", soldout: false,
     optionGroups: [
       { name: "SMB 컬러", type: "color", items: [
-        { label: "형광 오렌지", hex: "#f0672a" },
-        { label: "형광 핑크", hex: "#ee3d7a" }
+        { label: "형광 오렌지", img: "prod-set-safety.jpg", hex: "#f0672a" },
+        { label: "형광 핑크", img: "prod-set-safety-pink.jpg", hex: "#ee3d7a" }
       ]}
     ],
-    thumbs: ["prod-set-safety.jpg", "prod-smb.jpg", "prod-smb-spool.jpg", "prod-snap.jpg"],
+    thumbs: ["prod-set-safety.jpg", "prod-set-safety-pink.jpg", "prod-smb.jpg", "prod-smb-spool.jpg", "prod-snap.jpg"],
     components: [
       { img: "prod-smb-buoy.jpg", name: "SMB 1.5m", role: "수면 위치를 알리는 형광 부이" },
       { img: "prod-smb-spool.jpg", name: "알루미늄 스풀 30m", role: "장갑 낀 채로도 감기는 와이드 핸들" },
@@ -971,10 +971,10 @@ const PRODUCTS = [
     optionGroups: [
       { name: "컬러", type: "color", items: [
         { label: "라임", img: "prod-paracord.jpg", hex: "#9ac93a" },
-        { label: "블루", hex: "#2f6fa8" }
+        { label: "블루", img: "prod-paracord-blue.jpg", hex: "#2f6fa8" }
       ]}
     ],
-    thumbs: ["prod-paracord.jpg"],
+    thumbs: ["prod-paracord.jpg", "prod-paracord-blue.jpg"],
     detailImgs: [
       { src: "prod-paracord.jpg", cap: "8줄 파라코드 직조", sub: "무게가 어깨에 넓게 분산되도록 8줄을 직조했습니다. 양 끝에는 316 스냅볼트가 달려 있어 메쉬백 D링이나 BCD에 바로 걸 수 있습니다." }
     ],
@@ -1024,11 +1024,11 @@ const PRODUCTS = [
     optionGroups: [
       { name: "컬러", type: "color", items: [
         { label: "민트", img: "prod-snorkel.jpg", hex: "#3ec6c0" },
-        { label: "블랙", hex: "#1b1e23" },
-        { label: "클리어", hex: "#dfe4e8" }
+        { label: "블랙", img: "prod-snorkel-black.jpg", hex: "#1b1e23" },
+        { label: "클리어", img: "prod-snorkel-clear.jpg", hex: "#dfe4e8" }
       ]}
     ],
-    thumbs: ["prod-snorkel.jpg"],
+    thumbs: ["prod-snorkel.jpg", "prod-snorkel-black.jpg", "prod-snorkel-clear.jpg"],
     detailImgs: [
       { src: "prod-snorkel.jpg", cap: "상단 드라이탑 밸브", sub: "물이 들어오면 상단 밸브가 닫혀 스노클 안으로 물이 차지 않습니다. 입수 후에도 바로 숨을 쉴 수 있습니다." }
     ],
@@ -1116,11 +1116,11 @@ const PRODUCTS = [
     img: "prod-smb.jpg", soldout: false,
     optionGroups: [
       { name: "컬러", type: "color", items: [
-        { label: "형광 오렌지", hex: "#f0672a" },
-        { label: "형광 핑크", hex: "#ee3d7a" }
+        { label: "형광 오렌지", img: "prod-smb.jpg", hex: "#f0672a" },
+        { label: "형광 핑크", img: "prod-smb-pink.jpg", hex: "#ee3d7a" }
       ]}
     ],
-    thumbs: ["prod-smb.jpg", "prod-smb-spool.jpg", "prod-smb-buoy.jpg"],
+    thumbs: ["prod-smb.jpg", "prod-smb-pink.jpg", "prod-smb-spool.jpg", "prod-smb-buoy.jpg"],
     detailImgs: [
       { src: "prod-smb-buoy.jpg", cap: "1.5m SMB", sub: "수면에서 위치를 알리는 형광 부이입니다. 입으로 불어 채우는 방식이라 별도 공기 공급이 필요 없습니다." },
       { src: "prod-smb-spool.jpg", cap: "30m 알루미늄 스풀", sub: "장갑을 낀 채로도 감기 쉽게 손잡이를 넓게 뽑았습니다. 사용 후에는 담수로 헹궈 말리세요." }
@@ -1145,11 +1145,11 @@ const PRODUCTS = [
     optionGroups: [
       { name: "컬러", type: "color", items: [
         { label: "레드", img: "prod-magnet.jpg", hex: "#b3262c" },
-        { label: "블랙", hex: "#1b1e23" },
-        { label: "블루", hex: "#2b5c8a" }
+        { label: "블랙", img: "prod-magnet-black.jpg", hex: "#1b1e23" },
+        { label: "블루", img: "prod-magnet-blue.jpg", hex: "#2b5c8a" }
       ]}
     ],
-    thumbs: ["prod-magnet.jpg"],
+    thumbs: ["prod-magnet.jpg", "prod-magnet-black.jpg", "prod-magnet-blue.jpg"],
     detailImgs: [
       { src: "prod-magnet.jpg", cap: "자석 + 카라비너 구조", sub: "레귤레이터 2단에 붙여 호스를 정리합니다. 카라비너 쪽은 D링이나 BCD에 걸어 둘 수 있습니다." }
     ],
@@ -1316,13 +1316,14 @@ const PRODUCTS = [
     optionGroups: [
       { name: "웨빙 컬러", type: "color", items: [
         { label: "블랙", img: "prod-color-meshbag.jpg", hex: "#1b1b1b" },
-        { label: "네온그린", hex: "#9bf03a", note: "샘플 제작 중" },
-        { label: "핫핑크", hex: "#ff4f87", note: "샘플 제작 중" },
-        { label: "오렌지", hex: "#ff7a18", note: "샘플 제작 중" },
-        { label: "네이비", hex: "#243a5e", note: "샘플 제작 중" }
+        { label: "네온그린", img: "prod-meshbag-green.jpg", hex: "#9bf03a", note: "샘플 제작 중" },
+        { label: "핫핑크", img: "prod-meshbag-pink.jpg", hex: "#ff4f87", note: "샘플 제작 중" },
+        { label: "오렌지", img: "prod-meshbag-orange.jpg", hex: "#ff7a18", note: "샘플 제작 중" },
+        { label: "네이비", img: "prod-meshbag-navy.jpg", hex: "#243a5e", note: "샘플 제작 중" }
       ]}
     ],
-    thumbs: ["prod-color-meshbag.jpg"],
+    colorNote: "네온그린·핫핑크·오렌지·네이비는 시안 이미지입니다. 실물 샘플 촬영 후 교체됩니다.",
+    thumbs: ["prod-color-meshbag.jpg", "prod-meshbag-green.jpg", "prod-meshbag-pink.jpg", "prod-meshbag-orange.jpg", "prod-meshbag-navy.jpg"],
     detailImgs: [
       { src: "prod-color-meshbag.jpg", cap: "하드 몰디드 바닥 · D링 2개", sub: "바닥을 단단하게 성형해 젖은 장비를 넣어도 가방이 가라앉지 않습니다. 앞면 D링 두 개에 어깨끈이나 스냅볼트를 걸 수 있습니다." }
     ],
@@ -1567,6 +1568,7 @@ window.openDetail = function (id) {
       <p class="sec-eyebrow">Color</p>
       <h3 class="sec-title">${colorImgs.length}가지 컬러</h3>
       <p class="sec-lede">사진을 눌러 상단 이미지를 바꿔 볼 수 있습니다. 실제 컬러는 조명에 따라 조금 다르게 보일 수 있습니다.</p>
+      ${p.colorNote ? `<p class="sec-lede" style="margin-top:8px;color:var(--ink-3);">${esc(p.colorNote)}</p>` : ""}
       <div class="color-grid">
         ${colorImgs.map((c, ci) => `
           <button class="color-cell ${ci === 0 ? "active" : ""}" data-src="${c.img}" onclick="pickColor(this)">
