@@ -845,7 +845,7 @@ const PRODUCTS = [
         { label: "라임", img: "prod-set-bag.jpg", compImg: "prod-paracord.jpg", hex: "#9ac93a" },
         { label: "블루", img: "prod-set-bag-blue.jpg", compImg: "prod-paracord-blue.jpg", hex: "#2f6fa8" }
       ]},
-      { name: "메쉬백 사이즈", type: "text", items: [
+      { name: "메쉬백 사이즈", type: "text", def: 1, items: [
         { label: "S · 소품용" },
         { label: "M · 중형", note: "기본" },
         { label: "L · 대형 풀장비" }
@@ -1563,7 +1563,10 @@ function priceBits(p, sel) {
 function saveLineText(p, unit) {
   if (p.soldout) return "일시 품절 · 재입고 예정";
   if (p.domestic) return "국내배송 1~2일 · 5만 원 이상 무료배송";
-  return `국내 시세 대비 ${won(p.krPrice - unit)}원 절약 · 배송비는 무게·부피로 자동 산정`;
+  const save = p.krPrice - unit;
+  if (save > 0) return `국내 시세 대비 ${won(save)}원 절약 · 배송비는 무게·부피로 자동 산정`;
+  if (save === 0) return "국내 시세와 같은 가격 · 배송비는 무게·부피로 자동 산정";
+  return "선택한 구성 기준 금액 · 배송비는 무게·부피로 자동 산정";
 }
 function defaultSel(p) {
   return (p.optionGroups || []).map(g => (typeof g.def === "number" ? g.def : 0));
