@@ -60,12 +60,12 @@
     max-width: 1200px; margin: 0 auto; height: 72px; padding: 0 20px;
     display: flex; align-items: center; gap: 28px;
   }
-  .logo { display: flex; align-items: center; gap: 11px; cursor: pointer; background: none; border: none; padding: 0; }
+  .logo { display: flex; align-items: center; gap: 9px; cursor: pointer; background: none; border: none; padding: 0; }
   .logo-mark { display: flex; align-items: center; flex: 0 0 auto; overflow: visible; }
-  .logo-img { height: 48px; width: auto; max-width: none; display: block; }
-  .logo-div { width: 1px; height: 20px; margin-top: 6px; background: var(--line-2); flex: 0 0 auto; align-self: flex-start; }
+  .logo-img { height: 36px; width: auto; max-width: none; display: block; }
+  .logo-div { width: 1px; height: 22px; background: var(--line-2); flex: 0 0 auto; align-self: center; }
   .logo-ko {
-    display: block; align-self: flex-start; margin-top: 6px;
+    display: block; align-self: center;
     font-size: 16px; font-weight: 800; letter-spacing: -.05em; color: var(--ink); line-height: 1;
   }
   .search {
@@ -162,7 +162,7 @@
     margin-top: 28px; font-family: var(--cond); font-size: 11px; letter-spacing: .2em;
     color: rgba(255,255,255,.4); text-transform: uppercase;
   }
-  .hero-mark { height: 54px; width: auto; max-width: none; display: block; margin: 0 0 26px; opacity: .95; }
+  .hero-mark { height: 48px; width: auto; max-width: none; display: block; margin: 0 0 26px; opacity: .95; }
   .hero-visual { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .hv {
     margin: 0; background: #fff; border-radius: 2px; overflow: hidden; position: relative;
@@ -559,11 +559,11 @@
     .d-thumb { width: 56px; height: 56px; }
     .buy-btn { padding: 0 20px; }
     .hd-in { height: 64px; padding: 0 14px; gap: 12px; }
-    .logo { gap: 8px; }
-    .logo-img { height: 38px; }
-    .logo-div { height: 16px; margin-top: 4px; }
-    .logo-ko { font-size: 13px; margin-top: 4px; }
-    .hero-mark { height: 42px; margin-bottom: 18px; }
+    .logo { gap: 7px; }
+    .logo-img { height: 30px; }
+    .logo-div { height: 18px; }
+    .logo-ko { font-size: 13px; }
+    .hero-mark { height: 38px; margin-bottom: 18px; }
     .wm { padding: 3px 6px; }
     .wm img.wm-i { height: 17px; }
     .search { display: none; }
@@ -590,7 +590,7 @@
   }
   @media (max-width: 380px) {
     .logo-div, .logo-ko { display: none; }
-    .logo-img { height: 40px; }
+    .logo-img { height: 32px; }
   }
 </style>
 </head>
@@ -604,7 +604,7 @@
     <div class="hd-in">
       <button class="logo" onclick="goHome()" aria-label="수심마켓 SUSIM 홈">
         <span class="logo-mark">
-          <img class="logo-img" src="logo-header.png" alt="수심마켓 SUSIM" width="1474" height="598" draggable="false">
+          <img class="logo-img" src="logo-header.png" alt="수심마켓 SUSIM" width="2663" height="859" draggable="false">
         </span>
         <span class="logo-div" aria-hidden="true"></span>
         <span class="logo-ko" aria-hidden="true">수심마켓</span>
@@ -650,7 +650,7 @@
     <section class="hero">
       <div class="hero-in">
         <div class="hero-copy">
-          <img class="hero-mark" src="logo-white.png" alt="수심마켓 SUSIM" width="1474" height="774">
+          <img class="hero-mark" src="logo-white.png" alt="수심마켓 SUSIM" width="2747" height="943">
           <p class="eyebrow">Ocean Edit · 2026 Winter</p>
           <h1>물 앞에서 가장<br><em>단정한</em> 준비</h1>
           <p class="lede">일본·중국·미국에서 직접 들여온 다이빙 장비를 국내 시세와 나란히 놓고 골랐습니다. 배대지 없이, 통관 한 번으로 끝납니다.</p>
