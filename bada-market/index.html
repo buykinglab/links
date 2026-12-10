@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>바다마켓</title>
+<title>수심 (SUSIM) — 다이빙 기어 직수입 셀렉션</title>
 <style>
   :root {
     --ink: #0b0f16;
@@ -54,18 +54,14 @@
     border-bottom: 1px solid var(--line);
   }
   .hd-in {
-    max-width: 1200px; margin: 0 auto; height: 64px; padding: 0 20px;
+    max-width: 1200px; margin: 0 auto; height: 72px; padding: 0 20px;
     display: flex; align-items: center; gap: 28px;
   }
-  .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; background: none; border: none; padding: 0; }
-  .logo svg { width: 26px; height: 26px; color: var(--ink); }
-  .logo-mark { display: flex; align-items: center; }
-  .logo-img { height: 30px; width: auto; display: none; }
-  .logo-mark.has-img .logo-svg { display: none; }
-  .logo-mark.has-img .logo-img { display: block; }
-  .logo-txt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }
-  .logo-ko { font-size: 17px; font-weight: 800; letter-spacing: -.045em; color: var(--ink); }
-  .logo-en { font-family: var(--cond); font-size: 9.5px; font-weight: 600; letter-spacing: .34em; color: var(--ink-3); margin-top: 4px; }
+  .logo { display: flex; align-items: center; gap: 11px; cursor: pointer; background: none; border: none; padding: 0; }
+  .logo-mark { display: flex; align-items: center; flex: 0 0 auto; overflow: visible; }
+  .logo-img { height: 48px; width: auto; max-width: none; display: block; }
+  .logo-div { width: 1px; height: 24px; background: var(--line-2); flex: 0 0 auto; }
+  .logo-ko { font-size: 16px; font-weight: 800; letter-spacing: -.05em; color: var(--ink); line-height: 1; }
   .search {
     flex: 1; max-width: 340px; display: flex; align-items: center; gap: 8px;
     background: var(--paper); border: 1px solid transparent; border-radius: 2px;
@@ -98,7 +94,7 @@
 
   /* ── 카테고리 ─────────────────────────────── */
   .catbar {
-    position: sticky; top: 64px; z-index: 30; background: rgba(255,255,255,.96);
+    position: sticky; top: 72px; z-index: 30; background: rgba(255,255,255,.96);
     backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
   }
   .catbar-in {
@@ -160,6 +156,7 @@
     margin-top: 28px; font-family: var(--cond); font-size: 11px; letter-spacing: .2em;
     color: rgba(255,255,255,.4); text-transform: uppercase;
   }
+  .hero-mark { height: 54px; width: auto; max-width: none; display: block; margin: 0 0 26px; opacity: .95; }
   .hero-visual { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .hv {
     margin: 0; background: #fff; border-radius: 2px; overflow: hidden; position: relative;
@@ -207,15 +204,17 @@
   /* 사진 워터마크 (logo.png 있으면 교체됨) */
   .wm {
     position: absolute; right: 8px; bottom: 8px; z-index: 3; pointer-events: none;
-    display: flex; align-items: center; opacity: .62;
+    display: flex; align-items: center; justify-content: center;
+    padding: 4px 7px; border-radius: 999px;
+    background: rgba(7,23,38,.66);
+    box-shadow: 0 1px 3px rgba(7,23,38,.18);
   }
-  .wm img { height: 17px; width: auto; display: none; }
+  .wm img { height: 20px; width: auto; max-width: none; display: none; }
   .wm.has-img img { display: block; }
   .wm.has-img .wm-t { display: none; }
   .wm-t {
     font-family: var(--cond); font-size: 8.5px; font-weight: 600; letter-spacing: .2em;
-    color: #0b0f16; background: rgba(255,255,255,.7); border: 1px solid rgba(11,15,22,.1);
-    padding: 2px 6px; border-radius: 99px; text-transform: uppercase;
+    color: #fff; text-transform: uppercase;
   }
   .ck-ico { display: inline-flex; vertical-align: -2px; margin-right: 4px; }
   .ck-ico svg { width: 12px; height: 12px; }
@@ -265,7 +264,7 @@
   .d-top { max-width: 1200px; margin: 0 auto; padding: 18px 20px 56px; display: grid; grid-template-columns: 1fr; gap: 30px; }
   @media (min-width: 960px) {
     .d-top { grid-template-columns: 1.04fr .96fr; gap: 60px; padding-top: 26px; align-items: start; }
-    .d-gallery { position: sticky; top: 132px; }
+    .d-gallery { position: sticky; top: 140px; }
   }
   .d-hero {
     width: 100%; aspect-ratio: 1 / 1; background: var(--paper); border-radius: var(--r);
@@ -543,10 +542,17 @@
     .hero h1 { font-size: 30px; letter-spacing: -.05em; }
     .d-thumb { width: 56px; height: 56px; }
     .buy-btn { padding: 0 20px; }
-    .hd-in { height: 58px; padding: 0 14px; gap: 12px; }
+    .hd-in { height: 64px; padding: 0 14px; gap: 12px; }
+    .logo { gap: 9px; }
+    .logo-img { height: 40px; }
+    .logo-div { height: 20px; }
+    .logo-ko { font-size: 14px; }
+    .hero-mark { height: 42px; margin-bottom: 18px; }
+    .wm { padding: 3px 6px; }
+    .wm img { height: 17px; }
     .search { display: none; }
     .ico.search-ico { display: flex; }
-    .catbar { top: 58px; }
+    .catbar { top: 64px; }
     .catbar-in { gap: 20px; padding: 0 16px; }
     .hero-in { grid-template-columns: 1fr; gap: 30px; padding: 40px 20px 42px; }
     .hero .lede { font-size: 12.5px; }
@@ -576,19 +582,12 @@
 
   <header class="hd">
     <div class="hd-in">
-      <button class="logo" onclick="goHome()" aria-label="바다마켓 홈">
+      <button class="logo" onclick="goHome()" aria-label="수심 SUSIM 홈">
         <span class="logo-mark">
-        <img class="logo-img" src="logo.png" alt="바다마켓" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
-        <svg class="logo-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <circle cx="14" cy="14" r="12.6" stroke="currentColor" stroke-width="1.2"/>
-          <path d="M6.4 12.1c2.5-2.4 5-2.4 7.6 0s5.1 2.4 7.6 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-          <path d="M6.4 17.1c2.5-2.4 5-2.4 7.6 0s5.1 2.4 7.6 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-        </svg>
+          <img class="logo-img" src="logo.png" alt="수심 SUSIM" width="1474" height="774" draggable="false">
         </span>
-        <span class="logo-txt">
-          <span class="logo-ko">바다마켓</span>
-          <span class="logo-en">BADA MARKET</span>
-        </span>
+        <span class="logo-div" aria-hidden="true"></span>
+        <span class="logo-ko" aria-hidden="true">수심</span>
       </button>
 
       <div class="search">
@@ -618,7 +617,7 @@
     <div class="catbar-in">
       <button class="cat active" data-cat="home">전체</button>
       <button class="cat" data-cat="set">추천세트</button>
-      <button class="cat" data-cat="bada">바다마켓 단독</button>
+      <button class="cat" data-cat="bada">수심 단독</button>
       <button class="cat" data-cat="jp">일본</button>
       <button class="cat" data-cat="us">미국</button>
       <button class="cat" data-cat="cn">중국</button>
@@ -630,6 +629,7 @@
     <section class="hero">
       <div class="hero-in">
         <div class="hero-copy">
+          <img class="hero-mark" src="logo-white.png" alt="수심 SUSIM" width="1474" height="774">
           <p class="eyebrow">Ocean Edit · 2026 Winter</p>
           <h1>물 앞에서 가장<br><em>단정한</em> 준비</h1>
           <p class="lede">일본·중국·미국에서 직접 들여온 다이빙 장비를 국내 시세와 나란히 놓고 골랐습니다. 배대지 없이, 통관 한 번으로 끝납니다.</p>
@@ -637,7 +637,7 @@
             <button class="btn btn-light" onclick="jumpList('home')">베스트 상품 보기</button>
             <button class="btn btn-ghost" onclick="openDetail('set_starter')">첫 바다 7종 세트</button>
           </div>
-          <p class="hero-meta">3 COUNTRIES · 14 ITEMS · SELECTED BY BADA</p>
+          <p class="hero-meta">3 COUNTRIES · 14 ITEMS · SELECTED BY SUSIM</p>
         </div>
         <div class="hero-visual" aria-hidden="true">
           <figure class="hv hv-main">
@@ -656,7 +656,7 @@
       </div>
     </section>
 
-    <section class="trust" aria-label="바다마켓 안내">
+    <section class="trust" aria-label="수심 안내">
       <div class="trust-i">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6.2v5.4c0 4.3 2.9 7.7 7 9.4 4.1-1.7 7-5.1 7-9.4V6.2L12 3Z" stroke="currentColor" stroke-width="1.5"/><path d="m8.8 12 2.2 2.2 4.2-4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div><h4>3개국 직수입 검수</h4><p>일본·중국·미국 정품만, 입고 전 검수</p></div>
@@ -691,7 +691,7 @@
         </div>
         <div>
           <h5>Info</h5>
-          <p>상호 바다마켓 (오픈 준비중) · 해외직구대행업 525105</p>
+          <p>상호 수심 SUSIM · 오픈 준비중 · 해외직구대행업 525105</p>
           <p>본 상품은 구매대행·직수입 상품으로 개인통관부호 확인이 필요합니다.</p>
         </div>
         <div>
@@ -745,11 +745,11 @@
   <i>LIVE</i>
 </button>
 
-<section class="cs-panel" id="cs-panel" aria-label="바다마켓 실시간 상담">
+<section class="cs-panel" id="cs-panel" aria-label="수심 실시간 상담">
   <div class="cs-head">
     <div class="cs-av">SH</div>
     <div class="cs-who">
-      <b>바다마켓 CS · 상훈</b>
+      <b>수심 CS · 상훈</b>
       <span>실시간 채팅 · 평일 10:00–17:00</span>
     </div>
     <button class="cs-x" onclick="csToggle(false)" aria-label="닫기">×</button>
@@ -767,7 +767,7 @@
   </div>
   <div class="cs-foot">
     <span>답변은 참고용이며, 최종 확인은 상훈이 도와드립니다.</span>
-    <a id="cs-prompt" href="prompt:바다마켓 CS 상담 이어서 부탁드려요">CS 상담 접수</a>
+    <a id="cs-prompt" href="prompt:수심 CS 상담 이어서 부탁드려요">CS 상담 접수</a>
   </div>
 </section>
 
@@ -777,7 +777,7 @@
    ───────────────────────────────────────────── */
 const PRODUCTS = [
   {
-    id: "set_basic", cat: ["set", "bada"], badge: "SET 01", country: "바다마켓 단독", pieces: 4,
+    id: "set_basic", cat: ["set", "bada"], badge: "SET 01", country: "수심 단독", pieces: 4,
     name: "[입문 4종 세트] M206 마스크 + EVA 케이스 + 스트랩커버 + 건식 스노클",
     sub: "첫 장비를 한 번에, 마스크부터 스노클까지",
     krPrice: 100900, krPlace: "국내 최저 개별 합산가", price: 64900,
@@ -810,7 +810,7 @@ const PRODUCTS = [
     specs: { "구성": "마스크 + EVA 케이스 + 스트랩 커버 + 건식 스노클", "마스크": "4.0mm 강화유리 · 알루미늄 프레임", "추천": "오픈워터·프리다이빙 입문자" }
   },
   {
-    id: "set_bag", cat: ["set", "bada"], badge: "SET 02", country: "바다마켓 단독", pieces: 3,
+    id: "set_bag", cat: ["set", "bada"], badge: "SET 02", country: "수심 단독", pieces: 3,
     name: "[망가방 3종 세트] 사각 메쉬백 + 투톤 파라코드 스트랩 + 316 스냅볼트 2개",
     sub: "젖은 장비를 그대로 담고, 말리고, 들고 다니는 구성",
     krPrice: 74000, krPlace: "국내 최저 개별 합산가", price: 36900,
@@ -1186,9 +1186,9 @@ const won = n => Number(n).toLocaleString("ko-KR");
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const $ = id => document.getElementById(id);
 
-/* 사진 워터마크: logo.png가 있으면 그것을, 없으면 텍스트 마크 */
+/* 사진 워터마크: logo-white.png(흰 로고)를 다크 캡슐에 얹고, 없으면 텍스트 마크 */
 function wm() {
-  return `<span class="wm"><img src="logo.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><span class="wm-t">Bada Market</span></span>`;
+  return `<span class="wm"><img src="logo-white.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><span class="wm-t">SUSIM</span></span>`;
 }
 
 function showToast(msg) {
@@ -1401,7 +1401,7 @@ window.openDetail = function (id) {
       </div>
 
       <div class="d-info">
-        <div class="d-collection">${esc(p.country)} — Bada Select</div>
+        <div class="d-collection">${esc(p.country)} — SUSIM Select</div>
         <h1 class="d-title">${esc(p.name)}</h1>
         <p class="d-sub">${esc(p.sub || "")}</p>
         <div class="d-stars"><span class="s" style="display:inline-flex;"><svg viewBox="0 0 24 24" fill="none" width="13" height="13" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>공식 검수 완료</b><span>정품 · 입고 전 3단계 검수</span></div>
@@ -1434,7 +1434,7 @@ window.openDetail = function (id) {
     <div class="d-body">
       <section class="d-sec" style="border-top:0;padding-top:0;">
         <div style="background:var(--paper);padding:30px 26px;border-radius:2px;">
-          <p class="sec-eyebrow">Why Bada</p>
+          <p class="sec-eyebrow">Why SUSIM</p>
           <h3 class="sec-title" style="margin-bottom:14px;">${esc(p.name)}</h3>
           <p class="sec-lede">${esc(p.story || "")}</p>
           ${p.story2 ? `<p class="sec-lede" style="margin-top:14px;">${esc(p.story2)}</p>` : ""}
@@ -1454,7 +1454,7 @@ window.openDetail = function (id) {
             <div class="bar"><i style="width:100%"></i></div>
           </div>
           <div class="cmp-row">
-            <div class="cmp-top"><span class="mi">바다마켓 직구가</span><b>${won(p.price)}원</b></div>
+            <div class="cmp-top"><span class="mi">수심 직구가</span><b>${won(p.price)}원</b></div>
             <div class="bar"><i class="o" style="width:${Math.min(100, Math.round((p.price / p.krPrice) * 100))}%"></i></div>
           </div>
           <p>${esc(p.whyCheap)}</p>
@@ -1487,7 +1487,7 @@ window.openDetail = function (id) {
       <section class="d-sec" style="padding-bottom:40px;">
         <p class="sec-eyebrow">Tags</p>
         <div class="tags">
-          <span class="tag">#바다마켓</span><span class="tag">#스쿠버다이빙</span><span class="tag">#프리다이빙</span><span class="tag">#해외직수입</span><span class="tag">#${esc(p.country.replace(" 직수입", ""))}</span>
+          <span class="tag">#수심</span><span class="tag">#스쿠버다이빙</span><span class="tag">#프리다이빙</span><span class="tag">#해외직수입</span><span class="tag">#${esc(p.country.replace(" 직수입", ""))}</span>
         </div>
       </section>
     </div>`;
@@ -1609,7 +1609,7 @@ function renderCart() {
 
   if (!rows.length) {
     el.innerHTML = `<div class="empty" style="padding:50px 0;">장바구니가 비어 있어요.</div>`;
-    tot.innerHTML = `<a href="prompt:바다마켓 장바구니 상품 기준으로 진행해 주세요." class="btn-ink" style="margin-top:10px;">주문 요청하기</a>`;
+    tot.innerHTML = `<a href="prompt:수심 장바구니 상품 기준으로 진행해 주세요." class="btn-ink" style="margin-top:10px;">주문 요청하기</a>`;
     return;
   }
 
@@ -1638,7 +1638,7 @@ function renderCart() {
       <div class="grand"><span>총 결제 금액</span><span>${won(finalTot)}원</span></div>
     </div>
     <p style="margin:12px 0 0;font-size:11px;color:var(--ink-3);line-height:1.7;">표시 가격에는 해외 배대지·국제운임이 반영되어 있고, 5만 원 이상 구매 시 배송비가 면제됩니다.</p>
-    <a href="prompt:바다마켓 장바구니 상품 기준으로 진행해 주세요." class="btn-ink" style="margin-top:20px;">주문 요청하기</a>
+    <a href="prompt:수심 장바구니 상품 기준으로 진행해 주세요." class="btn-ink" style="margin-top:20px;">주문 요청하기</a>
   `;
 }
 
@@ -1657,7 +1657,7 @@ window.saveMember = function () {
 /* ─────────────────────────────────────────────
    실시간 AI CS
    ───────────────────────────────────────────── */
-const CS_GREETING = "안녕하세요, 바다마켓 CS 담당 상훈입니다. 배송·통관·상품 사이즈 무엇이든 물어보세요.";
+const CS_GREETING = "안녕하세요, 수심(SUSIM) CS 담당 상훈입니다. 배송·통관·상품 사이즈 무엇이든 물어보세요.";
 let csStarted = false;
 
 function csToggle(force) {
@@ -1680,7 +1680,7 @@ function csBot(text) {
   if (text === CS_GREETING) {
     const meta = document.createElement("div");
     meta.className = "msg-meta";
-    meta.textContent = "바다마켓 CS · 상훈 · 지금 답변 가능";
+    meta.textContent = "수심 CS · 상훈 · 지금 답변 가능";
     body.appendChild(meta);
   }
   body.scrollTop = body.scrollHeight;
@@ -1731,7 +1731,7 @@ window.csSend = function () {
   input.value = "";
   csMe(text);
   const link = $("cs-prompt");
-  if (link) link.setAttribute("href", "prompt:바다마켓 CS 문의 — " + text.replace(/\n/g, " ").slice(0, 120) + " (답변 이어서 부탁드려요)");
+  if (link) link.setAttribute("href", "prompt:수심 CS 문의 — " + text.replace(/\n/g, " ").slice(0, 120) + " (답변 이어서 부탁드려요)");
   setTimeout(() => csBot(csAnswer(text)), 300);
 };
 
