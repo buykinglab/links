@@ -734,7 +734,7 @@
             <figcaption class="hv-cap">GULL MEW</figcaption>
           </figure>
           <figure class="hv">
-            <img src="prod-meshbag.jpg" alt="헤비듀티 메쉬 기어백">
+            <img src="prod-meshbag.jpg" alt="사각 메쉬 망가방">
             <figcaption class="hv-cap">Mesh Gear Bag</figcaption>
           </figure>
         </div>
@@ -869,13 +869,11 @@ const PRODUCTS = [
     krPrice: 100900, krPlace: "국내 최저 개별 합산가", price: 64900,
     img: "prod-set-basic.jpg", soldout: false,
     optionGroups: [
-      { name: "M206 마스크 색상 선택 (케이스·스트랩커버 블랙, 스노클 민트 고정)", type: "color", compKey: "mask", items: [
+      { name: "M206 마스크 색상 (스카이 블루 고정 · 케이스·스트랩커버 블랙, 스노클 민트 고정)", type: "color", compKey: "mask", items: [
         { label: "스카이 블루", img: "prod-set-basic.jpg", compImg: "prod-m206.jpg", hex: "#7fb3dd" },
-        { label: "실버", img: "prod-set-basic-silver.jpg", compImg: "prod-m206-silver.jpg", hex: "#c9ccd1" },
-        { label: "레드", img: "prod-set-basic-red.jpg", compImg: "prod-m206-red.jpg", hex: "#c8453f" }
       ]}
     ],
-    thumbs: ["prod-set-basic.jpg", "prod-set-basic-silver.jpg", "prod-set-basic-red.jpg", "prod-case.jpg", "prod-strapcover.jpg", "prod-snorkel.jpg"],
+    thumbs: ["prod-set-basic.jpg", "prod-m206-side.jpg", "prod-case.jpg", "prod-strapcover.jpg", "prod-snorkel.jpg"],
     components: [
       { compKey: "mask", img: "prod-m206.jpg", name: "M206 알루미늄 마스크", role: "4.0mm 강화유리 · 액상 실리콘 스커트" },
       { img: "prod-case.jpg", name: "EVA 하드케이스", role: "마스크를 눌림과 스크래치에서 보호" },
@@ -892,6 +890,7 @@ const PRODUCTS = [
     checks: [
       { k: "구성", t: "M206 마스크 + EVA 하드케이스 + 네오프렌 스트랩 커버 + 실리콘 건식 스노클" },
       { k: "배송", t: "구성품은 한 박스로 합배송됩니다 · 영업일 7~12일" },
+      { k: "색상", t: "마스크는 스카이 블루 한 색으로 나갑니다. 실버·레드는 공장 색상 재고 확인 후 사진과 함께 열 예정입니다" },
       { k: "교환", t: "수령 후 7일 이내 미사용 상태에서 교환·반품 가능" }
     ],
     specs: { "구성": "마스크 + EVA 케이스 + 스트랩 커버 + 건식 스노클", "마스크": "4.0mm 강화유리 · 알루미늄 프레임", "추천": "오픈워터·프리다이빙 입문자" }
@@ -901,38 +900,33 @@ const PRODUCTS = [
     weightKg: 0.85, volKg: 1.67, boxCm: "40×25×10",
     name: "[망가방 3종 세트] 사각 메쉬백 + 파라코드 스트랩 + 스냅볼트",
     sub: "젖은 장비를 그대로 담고, 말리고, 들고 다니는 구성",
-    krPrice: 74000, krPlace: "국내 최저 개별 합산가", price: 36900,
+    krPrice: 64000, krPlace: "국내 최저 개별 합산가", price: 36900,
     img: "prod-set-bag.jpg", soldout: false,
     optionGroups: [
       { name: "파라코드 스트랩 색상 선택 (메쉬백 블랙, 스냅볼트 스텐 고정)", type: "color", compKey: "strap", items: [
         { label: "라임", img: "prod-set-bag.jpg", compImg: "prod-paracord.jpg", hex: "#9ac93a" },
         { label: "블루", img: "prod-set-bag-blue.jpg", compImg: "prod-paracord-blue.jpg", hex: "#2f6fa8" }
-      ]},
-      { name: "메쉬백 사이즈", type: "text", def: 1, items: [
-        { label: "S · 소품용" },
-        { label: "M · 중형", note: "기본" },
-        { label: "L · 대형 풀장비" }
       ]}
     ],
     thumbs: ["prod-set-bag.jpg", "prod-set-bag-blue.jpg", "prod-meshbag.jpg", "prod-paracord.jpg", "prod-paracord-blue.jpg", "prod-snap.jpg"],
     components: [
-      { img: "prod-meshbag.jpg", name: "사각 메쉬 망가방", role: "상단 지퍼 · 양쪽 D링 · 사각 박스형" },
-      { compKey: "strap", img: "prod-paracord.jpg", name: "투톤 파라코드 스트랩", role: "550 파라코드 8줄 직조 어깨끈" },
+      { img: "prod-meshbag.jpg", name: "사각 메쉬 망가방", role: "사각 박스형 · 앞면 D링 2개 · 하드 몰디드 바닥" },
+      { compKey: "strap", img: "prod-paracord.jpg", name: "파라코드 스트랩", role: "550 파라코드 코브라 매듭 어깨끈" },
       { img: "prod-snap.jpg", name: "316 스냅볼트 2개", role: "염수에 강한 316 스테인리스" }
     ],
     detailImgs: [
-      { src: "prod-meshbag.jpg", cap: "사각 박스형 메쉬백", sub: "상단을 따라 지퍼가 이어지고 양쪽에 D링이 달려 있습니다. 젖은 장비를 넣은 채로 세척하고 그대로 말릴 수 있습니다." },
-      { src: "prod-paracord.jpg", cap: "파라코드 어깨끈", sub: "550 파라코드 8줄을 직조해 어깨에 걸었을 때 무게가 넓게 분산됩니다. 끝에는 316 스냅볼트를 달았습니다." }
+      { src: "prod-meshbag.jpg", cap: "사각 박스형 메쉬백", sub: "앞면에 D링 두 개가 달려 있고 바닥은 단단하게 성형되어 있습니다. 젖은 장비를 넣은 채로 세척하고 그대로 말릴 수 있습니다." },
+      { src: "prod-paracord.jpg", cap: "파라코드 어깨끈", sub: "550 파라코드를 코브라(솔로몬) 매듭으로 엮어 어깨에 걸었을 때 무게가 넓게 분산됩니다. 양 끝에는 316 스냅볼트가 달려 있습니다." }
     ],
     story: "메쉬백 하나만 사면 들고 다니기 불편하고, 끈만 사면 가방이 없습니다. 이 세트는 사각 메쉬백에 어깨끈과 스냅볼트를 맞춰 한 번에 정리한 구성입니다.",
-    story2: "가방 사이즈는 소품용 S, 중형 M, 풀장비 L 중에서 고르시면 됩니다. 기본은 M입니다.",
+    story2: "가방은 한 사이즈로, 마스크·스노클·래시가드·수건이 넉넉히 들어갑니다. 핀은 65cm까지 비스듬히 수납됩니다.",
     whyCheap: "세 가지를 개별로 사는 대신 한 번에 묶어 국내 개별 구매보다 부담을 낮췄습니다.",
     checks: [
-      { k: "구성", t: "사각 메쉬 망가방 + 투톤 파라코드 스트랩 + 316 스냅볼트 2개" },
-      { k: "사이즈", t: "S(소품용) / M(중형) / L(대형 풀장비) — 기본 M" },
+      { k: "구성", t: "사각 메쉬 망가방 + 파라코드 스트랩 + 316 스냅볼트 2개" },
+      { k: "사이즈", t: "메쉬백 한 사이즈 · 핀 65cm까지 수납" },
       { k: "배송", t: "영업일 기준 7~12일" }
     ],
-    specs: { "구성": "메쉬백 + 파라코드 스트랩 + 스냅볼트 2", "메쉬백": "상단 지퍼 · 양측 D링 · 사각 박스형", "소재": "PVC 메쉬 · 550 파라코드 · 316 스테인리스" }
+    specs: { "구성": "메쉬백 + 파라코드 스트랩 + 스냅볼트 2", "메쉬백": "사각 박스형 · 앞면 D링 2개 · 하드 몰디드 바닥", "소재": "PVC 메쉬 · 550 파라코드 · 316 스테인리스" }
   },
   {
     id: "set_safety", cat: ["set", "us"], badge: "SET 03", country: "미국 직수입", pieces: 3,
@@ -942,12 +936,11 @@ const PRODUCTS = [
     krPrice: 107000, krPlace: "국내 최저 개별 합산가", price: 84900,
     img: "prod-set-safety.jpg", soldout: false,
     optionGroups: [
-      { name: "SMB 부이 색상 선택 (30m 스풀 블랙, 스냅 스텐 고정)", type: "color", compKey: "smb", items: [
+      { name: "SMB 부이 색상 (소싱처 판매색 형광 오렌지 고정 · 30m 스풀 블랙, 스냅 스텐 고정)", type: "color", compKey: "smb", items: [
         { label: "형광 오렌지", img: "prod-set-safety.jpg", compImg: "prod-smb-buoy.jpg", hex: "#f0672a" },
-        { label: "형광 핑크", img: "prod-set-safety-pink.jpg", compImg: "prod-smb-buoy-pink.jpg", hex: "#ee3d7a" }
       ]}
     ],
-    thumbs: ["prod-set-safety.jpg", "prod-set-safety-pink.jpg", "prod-smb.jpg", "prod-smb-spool.jpg", "prod-snap.jpg"],
+    thumbs: ["prod-set-safety.jpg", "prod-smb.jpg", "prod-smb-spool.jpg", "prod-snap.jpg"],
     components: [
       { compKey: "smb", img: "prod-smb-buoy.jpg", name: "SMB 1.5m", role: "수면 위치를 알리는 형광 부이" },
       { img: "prod-smb-spool.jpg", name: "알루미늄 스풀 30m", role: "장갑 낀 채로도 감기는 와이드 핸들" },
@@ -963,9 +956,9 @@ const PRODUCTS = [
     checks: [
       { k: "구성", t: "5ft(1.5m) SMB + 30m 알루미늄 스풀 + 316 볼트스냅" },
       { k: "사용", t: "구강 인플레이션 방식, 별도 호스 불필요" },
-      { k: "배송", t: "영국·미국 직수입 · 영업일 7~12일" }
+      { k: "배송", t: "미국 직수입 · 영업일 7~12일" }
     ],
-    specs: { "구성": "SMB 1.5m + 스풀 30m + 스냅볼트", "재질": "210D 나일론 · 알루미늄 · 316 스테인리스", "컬러": "형광 오렌지 · 형광 핑크" }
+    specs: { "구성": "SMB 1.5m + 스풀 30m + 스냅볼트", "재질": "210D 나일론 · 알루미늄 · 316 스테인리스", "컬러": "형광 오렌지" }
   },
   {
     id: "m206", cat: ["bada", "cn"], badge: "BEST", country: "중국 직수입",
@@ -977,19 +970,15 @@ const PRODUCTS = [
     optionGroups: [
       { name: "컬러", type: "color", items: [
         { label: "스카이 블루", img: "prod-m206.jpg", hex: "#7fb3dd" },
-        { label: "실버", img: "prod-m206-silver.jpg", hex: "#c9ccd1" },
-        { label: "레드", img: "prod-m206-red.jpg", hex: "#c8453f" }
       ]},
       { name: "구성", type: "text", items: [
         { label: "단품" },
         { label: "EVA 하드케이스 포함", note: "+9,900원", add: 9900 }
       ]}
     ],
-    thumbs: ["prod-m206.jpg", "prod-m206-side.jpg", "prod-m206-silver.jpg", "prod-m206-red.jpg"],
+    thumbs: ["prod-m206.jpg", "prod-m206-side.jpg"],
     detailImgs: [
       { src: "prod-m206-side.jpg", cap: "낮게 눌러 만든 프레임 라인", sub: "프레임과 스커트가 만나는 지점을 얇게 다듬어 물의 저항과 시야 방해를 함께 줄였습니다." },
-      { src: "prod-m206-silver.jpg", cap: "실버 프레임", sub: "아노다이징 처리한 알루미늄 프레임이 물때와 소금기에 강합니다." },
-      { src: "prod-m206-red.jpg", cap: "레드 프레임", sub: "같은 실루엣, 다른 인상. 버디와 장비를 구분하기 좋은 컬러입니다." }
     ],
     story: "알루미늄 프레임을 얇게 뽑아 시야를 가리지 않으면서도 쉽게 흐트러지지 않습니다. 얼굴에 닿는 스커트는 액상 실리콘으로 성형해 부드럽고, 렌즈는 4.0mm 강화유리라 물속에서 색이 누렇게 뜨지 않습니다.",
     story2: "두 렌즈 사이 브리지를 좁게 설계해 로우 볼륨으로 잡았습니다. 프리다이빙 마스크 클리어링을 처음 배우는 분이 첫 장비로 쓰기 좋은 구성입니다.",
@@ -997,43 +986,38 @@ const PRODUCTS = [
     checks: [
       { k: "배송", t: "해외 직수입 상품으로 영업일 기준 7~12일 내 도착" },
       { k: "통관", t: "결제 시 개인통관부호와 우편번호만 입력하면 됩니다" },
-      { k: "검수", t: "입고 전 렌즈·스커트·버클 3단계 검수 후 발송" }
+      { k: "검수", t: "입고 전 렌즈·스커트·버클 3단계 검수 후 발송" },
+      { k: "색상", t: "스카이 블루 한 색입니다. 실버·레드는 공장 색상 재고와 최소수량을 확인한 뒤 실물컷과 함께 열 예정입니다" }
     ],
-    specs: { "렌즈": "4.0mm 강화유리", "프레임": "알루미늄 합금 (아노다이징)", "스커트": "액상 실리콘", "무게": "약 215g", "구성": "단품 / EVA 하드케이스 (+9,900원)" }
+    specs: { "렌즈": "4.0mm 강화유리", "프레임": "알루미늄 합금 (아노다이징)", "스커트": "액상 실리콘", "무게": "약 215g", "컬러": "스카이 블루", "구성": "단품 / EVA 하드케이스 (+9,900원)" }
   },
   {
     id: "meshbag", cat: ["bada", "cn"], badge: "NEW", country: "중국 직수입",
     weightKg: 0.65, volKg: 1.32, boxCm: "38×26×8",
     name: "사각 다이빙 메쉬 망가방",
-    sub: "상단 지퍼 · 양쪽 D링 · 헤비듀티 사각 박스형",
-    krPrice: 39000, krPlace: "국내 시세", price: 19800,
+    sub: "사각 박스형 · 앞면 D링 2개 · 하드 몰디드 바닥",
+    krPrice: 29000, krPlace: "국내 시세", price: 19800,
     img: "prod-meshbag.jpg", soldout: false,
-    optionGroups: [
-      { name: "사이즈", type: "text", def: 1, items: [
-        { label: "S · 컴팩트 (50cm)", note: "-3,000원", add: -3000 },
-        { label: "M · 표준 (65cm)", note: "기본" },
-        { label: "L · 풀장비 (80cm)", note: "+5,000원", add: 5000 }
-      ]}
-    ],
-    thumbs: ["prod-meshbag.jpg"],
+    thumbs: ["prod-meshbag.jpg", "prod-meshbag-side.jpg", "prod-meshbag-detail.jpg"],
     detailImgs: [
-      { src: "prod-meshbag.jpg", cap: "상단 지퍼 · 양쪽 D링", sub: "조임 끈 파우치가 아니라 사각 박스형 메쉬백입니다. 상단 지퍼로 크게 열리고, 양쪽 D링에 어깨끈이나 스냅볼트를 걸 수 있습니다." }
+      { src: "prod-meshbag-detail.jpg", cap: "D링 · 메쉬 · 하드 바닥", sub: "앞면 웨빙 손잡이 아래에 D링이 두 개 달려 어깨끈이나 스냅볼트를 걸 수 있습니다. 바닥은 단단하게 성형되어 서서 자립합니다." },
+      { src: "prod-meshbag-side.jpg", cap: "사각 박스형 실루엣", sub: "상단이 넓게 열리는 사각 박스형이라 핀과 마스크를 세워 넣어도 형태가 무너지지 않습니다." }
     ],
     story: "젖은 장비를 넣은 채로 세척하고 그대로 말릴 수 있는 메쉬백입니다. 사각 박스형이라 부피가 잡혀 있어 핀과 마스크를 넣어도 형태가 무너지지 않습니다.",
-    story2: "사이즈는 소품용 S, 중형 M, 풀장비 L로 나갑니다. 보트나 숙소에서 장비를 옮기는 용도라면 M부터 시작하시는 편이 좋습니다.",
-    whyCheap: "해외 공급처와 직접 거래해 국내 판매가(39,000원)보다 부담을 낮췄습니다.",
+    story2: "한 사이즈로, 마스크·스노클·래시가드·수건이 넉넉히 들어갑니다. 핀은 65cm까지 비스듬히 수납됩니다. 롱핀(80cm 이상)은 들어가지 않습니다.",
+    whyCheap: "해외 공급처와 직접 거래해 국내 판매가(29,000원)보다 부담을 낮췄습니다.",
     checks: [
-      { k: "구조", t: "상단 지퍼 · 양측 D링 · 사각 박스형" },
+      { k: "구조", t: "사각 박스형 · 앞면 D링 2개 · 하드 몰디드 바닥" },
       { k: "소재", t: "PVC 코팅 메쉬 · 웨빙 손잡이" },
-      { k: "사이즈", t: "S 소품용 / M 중형 / L 대형 풀장비" }
+      { k: "수납", t: "한 사이즈 · 핀 65cm까지 · 약 38L" },
     ],
-    specs: { "형태": "사각 박스형", "여닫이": "상단 지퍼", "부착": "양측 D링 2개", "소재": "PVC 코팅 메쉬" }
+    specs: { "형태": "사각 박스형", "부착": "앞면 D링 2개", "바닥": "하드 몰디드 PVC", "소재": "PVC 코팅 메쉬" }
   },
   {
     id: "paracord", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
     weightKg: 0.18, volKg: 0.35, boxCm: "26×16×5",
-    name: "투톤 파라코드 어깨 스트랩 (316 스냅볼트 포함)",
-    sub: "550 파라코드 8줄 직조 · 메쉬백·BCD 겸용",
+    name: "파라코드 어깨 스트랩 (316 스냅볼트 포함)",
+    sub: "550 파라코드 코브라 매듭 · 메쉬백·BCD 겸용",
     krPrice: 29000, krPlace: "국내 시세", price: 14900,
     img: "prod-paracord.jpg", soldout: false,
     optionGroups: [
@@ -1044,17 +1028,17 @@ const PRODUCTS = [
     ],
     thumbs: ["prod-paracord.jpg", "prod-paracord-blue.jpg"],
     detailImgs: [
-      { src: "prod-paracord.jpg", cap: "8줄 파라코드 직조", sub: "무게가 어깨에 넓게 분산되도록 8줄을 직조했습니다. 양 끝에는 316 스냅볼트가 달려 있어 메쉬백 D링이나 BCD에 바로 걸 수 있습니다." }
+      { src: "prod-paracord.jpg", cap: "코브라 매듭 어깨끈", sub: "550 파라코드를 코브라(솔로몬) 매듭으로 엮어 무게가 어깨에 넓게 분산됩니다. 양 끝에는 316 스냅볼트가 달려 있습니다." }
     ],
     story: "어깨끈 하나로 장비 가방을 훨씬 편하게 들 수 있습니다. 550 파라코드는 당김에 강하고 물에 젖어도 무거워지지 않습니다.",
     story2: "메쉬백 D링, BCD, 웨이트벨트 어디에나 걸 수 있고, 필요하면 풀어서 비상용 끈으로도 쓸 수 있습니다.",
     whyCheap: "해외 공급처와 직접 거래해 국내 판매가(29,000원)보다 부담을 낮췄습니다.",
     checks: [
-      { k: "소재", t: "550 파라코드 8줄 직조" },
+      { k: "소재", t: "550 파라코드 코브라(솔로몬) 매듭" },
       { k: "부착", t: "316 스테인리스 스냅볼트 2개 포함" },
-      { k: "길이", t: "전체 길이 115cm(볼트스냅 포함) · 폭 3.2cm" }
+      { k: "길이", t: "어깨에 메는 길이 · 조절 없음 (양 끝 316 스냅볼트)" },
     ],
-    specs: { "소재": "550 파라코드", "직조": "8줄", "길이": "115cm(볼트스냅 포함) · 폭 3.2cm", "구성": "스트랩 + 316 스냅볼트 2개" }
+    specs: { "소재": "550 파라코드", "직조": "코브라(솔로몬) 매듭", "구성": "스트랩 + 316 스냅볼트 2개" }
   },
   {
     id: "strapcover", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
@@ -1120,7 +1104,7 @@ const PRODUCTS = [
     optionGroups: [
       { name: "구성", type: "text", items: [
         { label: "단품" },
-        { label: "2개 세트", note: "5,900원" }
+        { label: "2개 세트", note: "5,900원", add: 2600 }
       ]}
     ],
     thumbs: ["prod-snap.jpg"],
@@ -1144,13 +1128,14 @@ const PRODUCTS = [
     sub: "일본 GULL 정품 · 소프트 풋포켓 · 5가지 컬러",
     krPrice: 243000, krPlace: "국내 시세 최고가", price: 212000,
     img: "prod-mew.jpg", soldout: false,
+    soldCombos: [[0, 1], [4, 1]],
     optionGroups: [
       { name: "컬러", type: "color", items: [
         { label: "셸 블루", img: "prod-mew.jpg", hex: "#4a9bd1" },
         { label: "화이트", img: "prod-mew-white.jpg", hex: "#f2f2f0" },
         { label: "블랙", img: "prod-mew-black.jpg", hex: "#1b1e23" },
         { label: "루비 레드", img: "prod-mew-ruby.jpg", hex: "#c0262b" },
-        { label: "토머린 핑크", img: "prod-mew-pink.jpg", hex: "#f0a3b4" }
+        { label: "토르말린 핑크", img: "prod-mew-pink.jpg", hex: "#f0a3b4" }
       ]},
       { name: "사이즈", type: "text", items: [
         { label: "M · 25~26cm" },
@@ -1162,33 +1147,33 @@ const PRODUCTS = [
       { src: "prod-mew-white.jpg", cap: "화이트", sub: "가장 밝은 톤. 수중 촬영에서 잘 보이고, 세척 상태가 바로 눈에 들어옵니다." },
       { src: "prod-mew-black.jpg", cap: "블랙", sub: "GULL의 기준 컬러. 장비 전체를 블랙으로 맞추는 분들이 가장 많이 찾습니다." },
       { src: "prod-mew-ruby.jpg", cap: "루비 레드", sub: "2026 시즌 추가된 컬러. 버디와 장비를 확실히 구분할 수 있습니다." },
-      { src: "prod-mew-pink.jpg", cap: "토머린 핑크", sub: "XS~M 사이즈로 나오는 컬러입니다. 주문 전 사이즈를 꼭 확인해 주세요." }
+      { src: "prod-mew-pink.jpg", cap: "토르말린 핑크", sub: "XS~M 사이즈로 나오는 컬러입니다. L은 공식 재고에 없어 선택할 수 없습니다." },
     ],
     story: "GULL의 스테디셀러 풀풋핀입니다. 풋포켓을 얇고 유연한 고무로 성형해 처음 신어도 벗기 쉽고, 블레이드 끝을 둥글게 다듬어 발차기 마지막까지 물을 잡아 줍니다.",
     story2: "리브는 다운킥 기준으로 설계되어 힘을 적게 쓰고도 추진이 나옵니다. 맨발로 신거나 뮤 부츠와 함께 신을 수 있습니다.",
     whyCheap: "일본 현지에서 직접 들여와 유통 단계를 줄였습니다. 국내 판매가(216,000~243,000원)와 비교해 부담을 낮춘 가격이에요.",
     checks: [
       { k: "정품", t: "일본 GULL 정품, 박스·보증 씰 동봉" },
-      { k: "사이즈", t: "M 25~26cm / L 27~28cm (맨발 기준)" },
+      { k: "사이즈", t: "M 25~26cm / L 27~28cm (맨발 기준) · 셸블루와 토르말린 핑크는 공식 재고에 L이 없습니다" },
       { k: "운임", t: "표시 가격에 국제운임이 반영되어 있고, 국내 배송비는 무게로 따로 계산됩니다" },
       { k: "교환", t: "사이즈 교환은 수령 후 7일 이내 미사용 상태에서 가능" }
     ],
-    specs: { "브랜드": "일본 GULL 정품", "소재": "천연 고무", "사이즈": "M(25~26cm) / L(27~28cm)", "무게": "약 750g (M)", "컬러": "셸블루·화이트·블랙·루비레드·토머린핑크" }
+    specs: { "브랜드": "일본 GULL 정품", "소재": "천연 고무", "사이즈": "M(25~26cm) / L(27~28cm)", "무게": "약 750g (M)", "컬러": "셸블루·화이트·블랙·루비레드·토르말린핑크" }
   },
   {
     id: "smb", cat: ["us"], badge: "USA", country: "미국 직수입",
     weightKg: 0.8, volKg: 0.9, boxCm: "30×18×10",
     name: "SMB 1.5m + 알루미늄 스풀 30m 세트",
-    sub: "오픈워터 필수 안전 장비 · 형광 컬러 2종",
+    sub: "오픈워터 필수 안전 장비 · 형광 오렌지",
+    colorNote: "형광 핑크는 소싱처(미국 Pluzluce)가 생산하지 않아 판매하지 않습니다.",
     krPrice: 101000, krPlace: "국내 시세", price: 88200,
     img: "prod-smb.jpg", soldout: false,
     optionGroups: [
       { name: "컬러", type: "color", items: [
         { label: "형광 오렌지", img: "prod-smb.jpg", hex: "#f0672a" },
-        { label: "형광 핑크", img: "prod-smb-pink.jpg", hex: "#ee3d7a" }
       ]}
     ],
-    thumbs: ["prod-smb.jpg", "prod-smb-pink.jpg", "prod-smb-spool.jpg", "prod-smb-buoy.jpg"],
+    thumbs: ["prod-smb.jpg", "prod-smb-spool.jpg", "prod-smb-buoy.jpg"],
     detailImgs: [
       { src: "prod-smb-buoy.jpg", cap: "1.5m SMB", sub: "수면에서 위치를 알리는 형광 부이입니다. 입으로 불어 채우는 방식이라 별도 공기 공급이 필요 없습니다." },
       { src: "prod-smb-spool.jpg", cap: "30m 알루미늄 스풀", sub: "장갑을 낀 채로도 감기 쉽게 손잡이를 넓게 뽑았습니다. 사용 후에는 담수로 헹궈 말리세요." }
@@ -1199,25 +1184,25 @@ const PRODUCTS = [
     checks: [
       { k: "구성", t: "5ft(1.5m) SMB + 30m 알루미늄 스풀 + 더블 엔드 스냅" },
       { k: "사용", t: "구강 인플레이션 방식, 별도 호스 불필요" },
-      { k: "배송", t: "영업일 기준 7~12일" }
+      { k: "색상", t: "형광 오렌지 단일 · 형광 핑크는 소싱처가 생산하지 않습니다" },
+      { k: "배송", t: "미국 직수입 · 영업일 기준 7~12일" }
     ],
-    specs: { "구성": "5ft SMB + 30m 알루미늄 스풀", "재질": "210D 나일론 / 알루미늄", "컬러": "형광 오렌지 · 형광 핑크" }
+    specs: { "구성": "5ft SMB + 30m 알루미늄 스풀", "재질": "210D 나일론 / 알루미늄", "컬러": "형광 오렌지" }
   },
   {
     id: "magnet", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
     weightKg: 0.1, volKg: 0.06, boxCm: "12×8×4",
     name: "알루미늄 마그네틱 호스 홀더",
-    sub: "네오디뮴 자석 · 아노다이징 알루미늄 · 3컬러",
+    sub: "네오디뮴 자석 · 아노다이징 알루미늄 · 레드·블루",
     krPrice: 35000, krPlace: "국내 시세", price: 8800,
     img: "prod-magnet.jpg", soldout: false,
     optionGroups: [
       { name: "컬러", type: "color", items: [
         { label: "레드", img: "prod-magnet.jpg", hex: "#b3262c" },
-        { label: "블랙", img: "prod-magnet-black.jpg", hex: "#1b1e23" },
         { label: "블루", img: "prod-magnet-blue.jpg", hex: "#2b5c8a" }
       ]}
     ],
-    thumbs: ["prod-magnet.jpg", "prod-magnet-black.jpg", "prod-magnet-blue.jpg"],
+    thumbs: ["prod-magnet.jpg", "prod-magnet-blue.jpg"],
     detailImgs: [
       { src: "prod-magnet.jpg", cap: "자석 + 카라비너 구조", sub: "레귤레이터 2단에 붙여 호스를 정리합니다. 카라비너 쪽은 D링이나 BCD에 걸어 둘 수 있습니다." }
     ],
@@ -1229,7 +1214,7 @@ const PRODUCTS = [
       { k: "사용", t: "레귤레이터 2단·BCD D링에 장착" },
       { k: "주의", t: "컴퓨터나 카메라 등 민감한 장비와 붙이지 마세요" }
     ],
-    specs: { "재질": "아노다이징 알루미늄 + 네오디뮴 자석", "무게": "약 50g", "컬러": "레드 · 블랙 · 블루" }
+    specs: { "재질": "아노다이징 알루미늄 + 네오디뮴 자석", "무게": "약 50g", "컬러": "레드 · 블루" }
   },
   {
     id: "pointer", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
@@ -1240,8 +1225,7 @@ const PRODUCTS = [
     img: "prod-pointer.jpg", soldout: false,
     optionGroups: [
       { name: "컬러", type: "text", items: [
-        { label: "실버" },
-        { label: "블루" }
+        { label: "골드 · 사진과 동일" }
       ]}
     ],
     thumbs: ["prod-pointer.jpg"],
@@ -1256,23 +1240,23 @@ const PRODUCTS = [
       { k: "재질", t: "알루미늄" },
       { k: "배송", t: "영업일 기준 7~12일" }
     ],
-    specs: { "길이": "35cm", "재질": "알루미늄", "구성": "지시봉 + 손목 스트랩" }
+    specs: { "길이": "35cm", "재질": "알루미늄", "컬러": "골드", "구성": "지시봉 + 손목 스트랩" }
   },
   {
     id: "mantis5", cat: ["jp"], badge: "SOLD", country: "일본 직수입",
     weightKg: 0.4, volKg: 0.54, boxCm: "24×15×9",
     name: "GULL 만티스5 마스크",
-    sub: "클리어 실리콘 · 로우 볼륨 프레임",
+    sub: "브라스트블랙 실리콘 · 로우 볼륨 프레임",
     krPrice: 150000, krPlace: "국내 최저가", price: 149900,
     img: "prod-mantis5.jpg", soldout: true,
     optionGroups: [
-      { name: "컬러", type: "text", items: [{ label: "클리어 실리콘" }] }
+      { name: "컬러", type: "text", items: [{ label: "브라스트블랙" }] }
     ],
     thumbs: ["prod-mantis5.jpg"],
     detailImgs: [
       { src: "prod-mantis5.jpg", cap: "만티스5 실루엣", sub: "프레임을 최소화한 로우 볼륨 마스크입니다. 재입고 시 다시 안내드립니다." }
     ],
-    story: "프레임을 최소화해 시야를 넓힌 로우 볼륨 마스크입니다. 클리어 실리콘 스커트가 얼굴 톤과 자연스럽게 어울립니다.",
+    story: "프레임을 최소화해 시야를 넓힌 로우 볼륨 마스크입니다. 브라스트블랙 실리콘 스커트로 얼굴에 닿는 느낌이 부드럽습니다.",
     story2: "현재 물량이 모두 나가 일시 품절 상태입니다. 재입고 일정이 잡히면 가장 먼저 안내드릴게요.",
     whyCheap: "일본 현지에서 직접 들여오는 상품으로, 국내 판매가와 비교해 합리적인 가격에 준비하고 있습니다.",
     checks: [
@@ -1291,7 +1275,7 @@ const PRODUCTS = [
     optionGroups: [
       { name: "수량", type: "text", items: [
         { label: "1개" },
-        { label: "2개 세트", note: "+11,900원" }
+        { label: "2개 세트", note: "+11,900원", add: 11900 }
       ]}
     ],
     thumbs: ["prod-kr-antifog.jpg"],
@@ -1313,41 +1297,42 @@ const PRODUCTS = [
     optionGroups: [
       { name: "용량", type: "text", items: [
         { label: "20L · 기본" },
-        { label: "10L", note: "-4,000원", add: -4000 },
-        { label: "30L", note: "+5,000원", add: 5000 }
+        { label: "10L · 미출시", soldOut: true },
+        { label: "30L · 미출시", soldOut: true }
       ]}
     ],
     thumbs: ["prod-kr-drybag.jpg"],
-    story: "보트 위에서 장비를 젖지 않게 지키는 드라이백입니다. 두꺼운 500D 타포린에 롤탑 클로저를 달아 물이 스며들 틈을 만들지 않았고, 어깨끈 없이도 들고 다닐 수 있는 손잡이형입니다.",
+    story: "보트 위에서 장비를 젖지 않게 지키는 드라이백입니다. 두꺼운 500D 타포린에 롤탑 클로저를 달아 물이 스며들 틈을 만들지 않았고, 어깨끈이 달려 있어 메고 이동할 수 있습니다.",
     story2: "20L는 마스크·스노클·얇은 래시가드까지 넉넉히 들어가는 크기입니다.",
     checks: [
       { k: "배송", t: "국내 당일출발 · 영업일 기준 1~2일 (평일 2시 이전 결제)" },
       { k: "통관", t: "국내배송 상품으로 개인통관부호가 필요하지 않습니다" },
+      { k: "용량", t: "20L 단일 · 10L·30L은 소싱처 미생산으로 재입고 예정" },
       { k: "교환", t: "미사용 상태에 한해 수령 후 7일 이내 교환·반품 가능" }
     ],
-    specs: { "용량": "20L (10L · 30L 선택)", "소재": "500D PVC 타포린", "마감": "롤탑 클로저 · 열접합 이음새", "무게": "약 380g" }
+    specs: { "용량": "20L 단일", "소재": "500D PVC 타포린", "마감": "롤탑 클로저 · 열접합 이음새", "무게": "약 380g" }
   },
   {
     id: "kr_lanyard", cat: ["kr"], badge: "", country: "국내배송", domestic: true,
-    name: "316 스프링 코일 랜야드",
-    sub: "장비 분실 방지 · 316 스테인리스 · 볼트스냅 양단",
+    name: "스프링 코일 랜야드 (퀵릴리즈 버클)",
+    sub: "장비 분실 방지 · 스프링 코일 · 스냅 훅 1개",
     krPrice: 32000, krPlace: "국내 시세", price: 19900,
     img: "prod-kr-lanyard.jpg", soldout: false,
     optionGroups: [
       { name: "구성", type: "text", items: [
         { label: "단품" },
-        { label: "2개 세트", note: "+14,900원" }
+        { label: "2개 세트", note: "+14,900원", add: 14900 }
       ]}
     ],
     thumbs: ["prod-kr-lanyard.jpg"],
-    story: "토치·카메라·지시봉을 몸에 묶어 두는 코일 랜야드입니다. 316 스테인리스 볼트스냅이 양 끝에 달려 있어 BC나 D링에 바로 걸 수 있고, 코일이 늘어나 작업 반경은 넓게, 놓쳤을 때는 바로 돌아옵니다.",
-    story2: "염수에 강한 316 소재라 바닷물에서 써도 녹이 잘 올지 않습니다.",
+    story: "토치·카메라·지시봉을 몸에 묶어 두는 코일 랜야드입니다. 한쪽은 스냅 훅으로 BCD D링에 바로 걸고, 다른 쪽은 퀵릴리즈 버클로 장비에 연결합니다. 코일이 늘어나 작업 반경은 넓게, 놓쳤을 때는 바로 돌아옵니다.",
+    story2: "스테인리스 코일에 플라스틱 스냅 훅·버클을 쓴 가벼운 구성입니다. 염수 사용 후 담수로 헹구면 오래 씁니다.",
     checks: [
       { k: "배송", t: "국내 당일출발 · 영업일 기준 1~2일 (평일 2시 이전 결제)" },
       { k: "통관", t: "국내배송 상품으로 개인통관부호가 필요하지 않습니다" },
       { k: "교환", t: "미사용 상태에 한해 수령 후 7일 이내 교환·반품 가능" }
     ],
-    specs: { "재질": "316 스테인리스", "길이": "코일 25cm · 최대 늘어남 약 1.8m", "체결": "볼트스냅 2개" }
+    specs: { "재질": "스테인리스 코일 · 플라스틱 스냅 훅·버클", "길이": "코일 25cm · 최대 늘어남 약 1.8m", "체결": "스냅 훅 1개 + 퀵릴리즈 버클" }
   },
   {
     id: "kr_gloves", cat: ["kr"], badge: "", country: "국내배송", domestic: true,
@@ -1443,10 +1428,16 @@ const PRODUCTS = [
     id: "gull_warp", cat: ["jp"], badge: "JAPAN", country: "일본 직수입",
     weightKg: 2.5, volKg: 3.12, boxCm: "60×26×12",
     name: "GULL 와프(WARP) 핀",
-    sub: "일본 GULL 정품 · 풀풋 고무핀 · M / L",
+    sub: "일본 GULL 정품 · 풀풋 고무핀 · 하드/스탠다드 · M / L",
     krPrice: 622500, krPlace: "국내 정식 최저가", price: 395000,
     img: "prod-gull-warp.jpg", soldout: false,
     optionGroups: [
+      { name: "컬러 = 블레이드 강도 (블랙·화이트 하드 / 레드·옐로 스탠다드)", type: "color", items: [
+        { label: "블랙 · 하드", img: "prod-gull-warp.jpg", hex: "#1b1e23" },
+        { label: "화이트 · 하드", hex: "#f2f2f0" },
+        { label: "레드 · 스탠다드", hex: "#c0262b" },
+        { label: "옐로 · 스탠다드", hex: "#e8c53a" }
+      ]},
       { name: "사이즈", type: "text", items: [
         { label: "M" },
         { label: "L" }
@@ -1456,17 +1447,18 @@ const PRODUCTS = [
     detailImgs: [
       { src: "prod-gull-warp.jpg", cap: "긴 고무 블레이드", sub: "블레이드를 고무로 성형해 발차기 끝에서도 물을 놓치지 않습니다. 맨발로 신거나 뮤부츠와 함께 신을 수 있습니다." }
     ],
-    story: "GULL 고무 풀풋핀 가운데 블레이드가 가장 긴 모델입니다. 발차기 한 번에 추진이 크게 나와 조류가 있는 투어나 테크 다이빙에서 자주 선택됩니다.",
+    story: "GULL 고무 풀풋핀 가운데 블레이드가 가장 긴 모델입니다. 발차기 한 번에 추진이 크게 나와 조류가 있는 투어나 테크 다이빙에서 자주 선택됩니다. 같은 모델이라도 색에 따라 블레이드 강도가 달라, 블랙·화이트는 하드, 레드·옐로는 스탠다드입니다.",
     story2: "국내 정식 유통 최저가가 622,500원입니다. 병행 구매대행 상품은 관부가세가 따로 붙는 경우가 많은데, 여기 표시된 가격은 관부가세와 국제운임을 모두 포함한 금액입니다.",
     whyCheap: "일본 현지 실판가에 관부가세·국제운임을 더해도 국내 정식 최저가보다 36% 낮습니다.",
     checks: [
       { k: "정품", t: "일본 GULL 정품 · 일본 정규 판매처에서 구매" },
       { k: "사이즈", t: "M / L · 뮤부츠와 같은 사이즈로 고르시면 됩니다" },
+      { k: "사진", t: "사진은 블랙 실물컷입니다. 화이트·레드·옐로는 실물컷을 준비해 순차로 올립니다" },
       { k: "가격", t: "표시 가격에 관부가세·국제운임 포함 (추가 청구 없음)" },
       { k: "A/S", t: "일본 내수 정품으로 국내 A/S는 제공되지 않습니다" },
       { k: "배송", t: "영업일 기준 7~12일" }
     ],
-    specs: { "브랜드": "일본 GULL WARP", "형태": "풀풋 고무핀", "사이즈": "M / L", "소재": "천연 고무", "용도": "스쿠버·프리다이빙" }
+    specs: { "브랜드": "일본 GULL WARP", "형태": "풀풋 고무핀", "사이즈": "M / L", "컬러·강도": "블랙·화이트 하드 / 레드·옐로 스탠다드", "소재": "천연 고무", "용도": "스쿠버·프리다이빙" }
   }
 ];
 
@@ -1512,31 +1504,29 @@ const GUIDES = {
     img: "prod-snap.jpg",
     headline: "젖은 장비를 담고, 그대로 헹구고, 어깨에 걸어 옮기는 세 가지 구성입니다.",
     points: [
-      "사각 박스형 메쉬백 · 상단 지퍼 · 양쪽 D링",
-      "550 파라코드 8줄 직조 어깨끈 · 폭 3.2cm",
+      "사각 박스형 메쉬백 · 앞면 D링 2개 · 하드 몰디드 바닥",
+      "550 파라코드 코브라 매듭 어깨끈",
       "316 스테인리스 스위블 볼트스냅 2개 포함"
     ],
     size: [
-      ["메쉬백 S", "50 × 30 × 25cm · 약 380g"],
-      ["메쉬백 M", "65 × 35 × 30cm · 약 450g"],
-      ["메쉬백 L", "80 × 38 × 35cm · 약 520g"],
-      ["스트랩", "전체 길이 115cm(볼트스냅 포함) × 폭 3.2cm · 약 110g"],
+      ["메쉬백", "가로 55 × 세로 28 × 폭 25cm · 약 38L · 약 500g"],
+      ["스트랩", "어깨에 메는 길이(조절 없음) · 약 110g"],
       ["볼트스냅", "길이 90mm · 약 32g (1개)"]
     ],
     mat: [
-      ["메쉬백", "PVC 코팅 메쉬 · 웨빙 손잡이"],
-      ["지퍼 · D링", "나일론 지퍼 · 스테인리스 D링"],
-      ["스트랩", "나일론 550 파라코드 7코어 · 8줄 직조"],
+      ["메쉬백", "PVC 코팅 메쉬 · 웨빙 손잡이 · 하드 몰디드 바닥"],
+      ["D링", "스테인리스 2개 (앞면)"],
+      ["스트랩", "나일론 550 파라코드 · 코브라 매듭"],
       ["하드웨어", "316 스테인리스 (해수용)"]
     ],
     steps: [
       ["스트랩에 볼트스냅 체결", "파라코드 끝 고리에 볼트스냅의 스위블 아이를 끼우고 꼬임이 없게 정리합니다. 한쪽은 가방 앞 D링, 다른 쪽은 반대편 D링에 겁니다."],
-      ["장비 담기", "핀과 마스크처럼 부피가 큰 장비부터 세워 넣고 상단 지퍼를 끝까지 닫습니다. 사각 박스형이라 가방이 서고, 젖은 장비를 넣어도 형태가 무너지지 않습니다."],
+      ["장비 담기", "핀과 마스크처럼 부피가 큰 장비부터 세워 넣습니다. 사각 박스형이라 가방이 서고, 젖은 장비를 넣어도 형태가 무너지지 않습니다."],
       ["사용 후 세척", "장비를 넣은 채로 담수에 담갔다 흔들어 소금기를 뺍니다. 물을 비우고 그대로 걸어 말리면 메쉬 사이로 바람이 지나갑니다."]
     ],
     care: [
       "볼트스냅은 사용 후 담수로 헹구고 스프링 틈의 모래를 털어냅니다. 316이라도 소금기가 마르면 볼트가 뻑뻑해집니다.",
-      "파라코드는 젖으면 조금 늘어납니다. 마른 뒤 길이를 다시 맞춰 쓰세요.",
+      "파라코드는 젖으면 조금 늘어납니다. 마른 뒤 모양을 다시 잡아 쓰세요.",
       "메쉬는 날카로운 장비에 찢어질 수 있어 지시봉·나이프는 안쪽으로 넣습니다."
     ]
   },
@@ -1545,7 +1535,7 @@ const GUIDES = {
     img: "prod-smb-spool.jpg",
     headline: "수면에 떠오른 뒤 내 위치를 배에 알리는 세 가지입니다.",
     points: [
-      "5ft(1.5m) 구강 인플레이션 SMB · 형광 2색",
+      "5ft(1.5m) 구강 인플레이션 SMB · 형광 오렌지",
       "30m 알루미늄 핑거스풀 · 장갑 낀 채로 감기는 와이드 핸들",
       "316 볼트스냅으로 BCD D링에 바로 고정"
     ],
@@ -1578,7 +1568,7 @@ const GUIDES = {
     points: [
       "4.0mm 강화유리 렌즈 · 물속에서 색이 누렇게 뜨지 않음",
       "알루미늄 프레임을 얇게 뽑아 시야를 가리지 않음",
-      "액상 실리콘 스커트 · 스카이 블루 / 실버 / 레드"
+      "액상 실리콘 스커트 · 스카이 블루",
     ],
     size: [
       ["크기", "가로 15.8 × 세로 13.2cm"],
@@ -1610,56 +1600,54 @@ const GUIDES = {
     headline: "젖은 장비를 그대로 담아 헹구고 말리는 사각 메쉬백입니다.",
     points: [
       "사각 박스형이라 세워 두면 형태가 유지됨",
-      "상단 지퍼로 크게 열리고 양쪽 D링에 끈을 걸 수 있음",
-      "S 50cm · M 65cm · L 80cm 세 가지 길이"
+      "앞면 D링 2개에 끈을 걸 수 있음",
+      "한 사이즈 · 핀 65cm까지 수납"
     ],
     size: [
-      ["S", "50 × 30 × 25cm · 약 380g"],
-      ["M", "65 × 35 × 30cm · 약 450g"],
-      ["L", "80 × 38 × 35cm · 약 520g"],
-      ["용량", "S 약 37L · M 약 68L · L 약 106L"],
-      ["손잡이", "웨빙 2줄 · 길이 약 60cm"]
+      ["크기", "가로 55 × 세로 28 × 폭 25cm"],
+      ["용량", "약 38L"],
+      ["무게", "약 500g"],
+      ["D링", "앞면 2개 · 내경 약 25mm"]
     ],
     mat: [
       ["본체", "PVC 코팅 메쉬"],
       ["손잡이 · 보강", "나일론 웨빙"],
-      ["지퍼", "나일론 코일 지퍼"],
+      ["바닥", "하드 몰디드 PVC"],
       ["D링", "스테인리스 2개"]
     ],
     steps: [
-      ["핀부터 세워 넣기", "가장 긴 장비인 핀을 먼저 세워 넣고 마스크·스노클은 남는 자리에 넣습니다. 지퍼는 끝까지 닫아 두면 물속 이동 중에 장비가 빠지지 않습니다."],
-      ["어깨끈 연결", "양쪽 D링에 파라코드 스트랩이나 볼트스냅을 겁니다. 한쪽만 걸면 무게가 쏠려 봉제선이 먼저 약해집니다."],
+      ["핀부터 세워 넣기", "가장 긴 장비인 핀을 먼저 세워 넣고 마스크·스노클은 남는 자리에 넣습니다. 상단이 넓게 열려 있어 넣고 빼기 쉽습니다."],
+      ["어깨끈 연결", "앞면 D링 두 개에 파라코드 스트랩이나 볼트스냅을 겁니다. 한쪽만 걸면 무게가 쏠려 봉제선이 먼저 약해집니다."],
       ["헹굼과 건조", "장비를 넣은 채 담수에 담갔다 흔들고, 물을 비운 뒤 손잡이로 걸어 말립니다. 바닥에 두고 말리면 아래쪽 메쉬가 마르지 않습니다."]
     ],
     care: [
-      "염수 사용 후 반드시 담수로 헹굽니다. 지퍼 이빨에 소금기가 남으면 뻑뻑해집니다.",
-      "지퍼는 모래가 낀 상태로 열지 말고, 물로 헹군 뒤 여닫습니다.",
+      "염수 사용 후 반드시 담수로 헹굽니다. 열린 상단이라 물이 잘 빠집니다.",
+      "하드 바닥 모서리를 끌면 코팅이 벗겨지므로 들어서 옮깁니다.",
       "무거운 장비를 넣고 모서리를 끌면 메쉬가 먼저 상합니다."
     ]
   },
 
   paracord: {
     img: "prod-paracord-blue.jpg",
-    headline: "어깨에 걸었을 때 무게가 넓게 퍼지도록 8줄로 직조한 스트랩입니다.",
+    headline: "어깨에 걸었을 때 무게가 넓게 퍼지도록 코브라 매듭으로 엮은 스트랩입니다.",
     points: [
-      "전체 길이 115cm · 폭 3.2cm",
-      "550 파라코드 7코어를 8줄로 직조",
-      "316 스테인리스 스위블 볼트스냅 2개 체결"
+      "550 파라코드 코브라(솔로몬) 매듭",
+      "양 끝 316 스테인리스 스위블 볼트스냅 2개",
+      "라임 · 블루 2색",
     ],
     size: [
-      ["전체 길이", "115cm (볼트스냅 포함)"],
-      ["직조 폭", "3.2cm · 두께 약 1.1cm"],
+      ["길이", "어깨에 메는 길이(조절 없음)"],
       ["볼트스냅", "길이 90mm · 게이트 개방 약 13mm"],
       ["무게", "약 110g"]
     ],
     mat: [
-      ["직조", "나일론 550 파라코드 7코어 · 8줄"],
+      ["직조", "나일론 550 파라코드 · 코브라 매듭"],
       ["하드웨어", "316 스테인리스 스위블 볼트스냅"],
       ["마감", "끝단 열처리 · 코어 노출 없음"]
     ],
     steps: [
       ["D링에 체결", "볼트스냅의 스프링 볼트를 엄지로 밀어 열고, 메쉬백 D링이나 BCD D링에 겁니다. 손을 떼면 스프링이 돌아와 잠깁니다."],
-      ["길이 맞추기", "양쪽을 같은 길이로 걸고 어깨에 걸쳐 봅니다. 가방이 허리보다 아래로 떨어지면 한쪽 끝을 접어 볼트스냅에 한 번 더 걸어 길이를 줄입니다."],
+      ["어깨에 걸기", "길이는 고정되어 있습니다. 메쉬백 D링에 양 끝을 걸고 어깨에 걸쳐 봅니다. 가방이 허리보다 아래로 떨어지면 D링 대신 손잡이 안쪽에 거는 편이 낫습니다."],
       ["비상용으로 풀기", "직조를 풀면 7코어 파라코드 한 줄로 쓸 수 있습니다. 한 번 풀면 다시 직조해야 하므로 비상 상황에서만 사용하세요."]
     ],
     care: [
@@ -1797,7 +1785,7 @@ const GUIDES = {
     img: "prod-smb-spool.jpg",
     headline: "수면에서 내 위치를 배에 알리는 1.5m 부이와 30m 스풀 세트입니다.",
     points: [
-      "5ft(1.5m) SMB · 형광 오렌지 / 형광 핑크",
+      "5ft(1.5m) SMB · 형광 오렌지",
       "30m 알루미늄 핑거스풀 · 와이드 핸들",
       "더블엔드 스냅으로 BCD에 고정"
     ],
@@ -1826,12 +1814,12 @@ const GUIDES = {
   },
 
   magnet: {
-    img: "prod-magnet-blue.jpg",
+    img: "prod-magnet.jpg",
     headline: "호스가 몸에서 떨어져 끌리는 것을 막는 작은 자석 홀더입니다.",
     points: [
       "네오디뮴 자석 · 한 손으로 붙였다 떼기",
       "아노다이징 알루미늄 바디 55 × 16mm",
-      "레드 · 블랙 · 블루 3색"
+      "레드 · 블루 2색",
     ],
     size: [
       ["크기", "55 × 16mm"],
@@ -1862,7 +1850,7 @@ const GUIDES = {
     points: [
       "35cm 알루미늄 샤프트 · 가볍고 단단함",
       "끝을 둥글게 마감해 생물을 건드리지 않음",
-      "손목 스트랩 포함 · 실버 / 블루"
+      "손목 스트랩 포함 · 골드"
     ],
     size: [
       ["길이", "35cm"],
@@ -1892,7 +1880,7 @@ const GUIDES = {
     points: [
       "내용적 177cc · 마스크 클리어링이 쉬움",
       "좌우 시야 117° · 상하 시야 99°",
-      "클리어 실리콘 스커트 · 리프 끝을 둥글게 말아 올린 마감"
+      "브라스트블랙 실리콘 스커트 · 리프 끝을 둥글게 말아 올린 마감",
     ],
     size: [
       ["내용적", "177cc (만티스 202cc)"],
@@ -1902,7 +1890,7 @@ const GUIDES = {
     ],
     mat: [
       ["렌즈", "슈퍼 클리어 강화유리"],
-      ["스커트", "클리어 실리콘 · 카를립"],
+      ["스커트", "브라스트블랙 실리콘 · 카를립"],
       ["버클", "마스크 버클 DX · 원터치 조절"]
     ],
     steps: [
@@ -1954,10 +1942,10 @@ const GUIDES = {
     points: [
       "500D PVC 타포린 · 롤탑 완전 방수",
       "열접합 이음새 · 바늘 구멍 없이 붙임",
-      "20L 기본 · 10L / 30L 선택"
+      "20L 단일 (10L·30L 미출시)",
     ],
     size: [
-      ["용량", "20L (10L · 30L 선택)"],
+      ["용량", "20L (10L·30L 미출시)"],
       ["펼친 크기", "높이 50 × 지름 24cm"],
       ["말았을 때", "높이 약 38cm"],
       ["무게", "약 380g"]
@@ -1984,7 +1972,7 @@ const GUIDES = {
     img: "prod-kr-lanyard.jpg",
     headline: "토치나 카메라를 몸에 묶어 두는 코일 랜야드입니다.",
     points: [
-      "316 스테인리스 볼트스냅 양단",
+      "스냅 훅 1개 + 퀵릴리즈 버클",
       "코일 25cm · 최대 약 1.8m까지 늘어남",
       "놓쳐도 코일이 당겨 바로 돌아옴"
     ],
@@ -1992,22 +1980,22 @@ const GUIDES = {
       ["코일 길이", "25cm"],
       ["최대 늘어남", "약 1.8m"],
       ["무게", "약 90g"],
-      ["양 끝", "316 볼트스냅 2개"]
+      ["양 끝", "스냅 훅 1개 + 퀵릴리즈 버클"],
     ],
     mat: [
-      ["코일", "316 스테인리스 스프링"],
+      ["코일", "스테인리스 스프링 (블랙 코팅)"],
       ["커버", "나일론 편조"],
-      ["스냅", "316 스테인리스 볼트스냅"]
+      ["스냅 · 버클", "플라스틱 스냅 훅 · 퀵릴리즈 버클"],
     ],
     steps: [
-      ["한쪽 고정", "한쪽 볼트스냅을 BCD D링에 겁니다. 무게가 걸리는 쪽은 D링 가까이에 둡니다."],
-      ["장비 연결", "다른 쪽을 토치 손잡이 고리나 카메라 하우징 핸들에 겁니다. 렌즈나 버튼을 누르는 자리에는 걸지 않습니다."],
+      ["한쪽 고정", "스냅 훅을 BCD D링에 겁니다. 무게가 걸리는 쪽은 D링 가까이에 둡니다."],
+      ["장비 연결", "퀵릴리즈 버클 쪽을 토치 손잡이 고리나 카메라 하우징 핸들에 겁니다. 렌즈나 버튼을 누르는 자리에는 걸지 않습니다."],
       ["사용", "늘어난 상태로 작업하고, 놓치면 코일이 당겨 장비가 돌아옵니다. 코일을 길게 늘인 채 오래 두지 마세요."]
     ],
     care: [
       "사용 후 담수로 헹구고 스프링 틈의 소금기를 빼냅니다.",
       "코일은 늘이지 않은 상태로 보관합니다. 늘어난 채 두면 복원력이 떨어집니다.",
-      "볼트스냅이 뻑뻑하면 실리콘 그리스를 아주 얇게 바릅니다."
+      "버클·스냅 틈에 모래가 끼면 물로 헹궈 빼냅니다."
     ]
   },
 
@@ -2113,7 +2101,7 @@ const GUIDES = {
     headline: "GULL 고무 풀풋핀 가운데 블레이드가 가장 긴 모델입니다.",
     points: [
       "블레이드 34.6cm(M) · 발차기 한 번에 큰 추진",
-      "블랙은 하드 스펙 · 힘을 쓰는 다이버용",
+      "블랙·화이트는 하드, 레드·옐로는 스탠다드 강도",
       "M 25~26cm / L 27~28cm"
     ],
     size: [
@@ -2203,30 +2191,28 @@ const SIZING = {
     ]
   },
   meshbag: {
-    title: "무엇을 넣을지로 고르는 사이즈",
-    head: ["사이즈", "크기", "이 정도가 들어갑니다"],
+    title: "한 사이즈, 수납 기준",
+    head: ["항목", "기준"],
     rows: [
-      ["S", "50 × 30 × 25cm", "마스크 · 스노클 · 휴대폰 · 소품"],
-      ["M", "65 × 35 × 30cm", "마스크 · 스노클 · 핀 · 래시가드 · 수건 (1인 풀세트)"],
-      ["L", "80 × 38 × 35cm", "롱핀 · 세미드라이 · 여벌 장비까지"]
+      ["용량", "약 38L · 1인 풀세트"],
+      ["핀", "길이 65cm까지 비스듬히 수납"],
+      ["크기", "가로 55 × 세로 28 × 폭 25cm"]
     ],
     tips: [
-      "핀 길이가 60cm를 넘으면 L을 고르세요. M은 핀을 비스듬히 넣어야 지퍼가 닫힙니다.",
-      "보트에서 1인 장비를 통째로 옮기는 용도라면 M부터 시작하면 됩니다.",
-      "S는 마스크와 소품만 담는 서브백으로 쓰기 좋습니다."
+      "롱핀(80cm 이상)은 들어가지 않습니다. 롱핀은 별도 롱핀 백을 쓰세요.",
+      "마스크·스노클·래시가드·수건은 여유 있게 들어갑니다.",
+      "보트에서 1인 장비를 통째로 옮기는 용도에 맞춘 크기입니다."
     ]
   },
   kr_drybag: {
-    title: "무엇을 넣을지로 고르는 용량",
+    title: "20L 한 사이즈, 수납 기준",
     head: ["용량", "펼친 크기", "이 정도가 들어갑니다"],
     rows: [
-      ["10L", "40 × 20cm", "마스크 · 스노클 · 휴대폰 · 지갑"],
-      ["20L", "50 × 24cm", "마스크 · 스노클 · 래시가드 · 수건 · 휴대폰"],
-      ["30L", "58 × 26cm", "20L 구성 + 3mm 슈트 또는 카메라 하우징"]
+      ["20L", "50 × 24cm", "마스크 · 스노클 · 래시가드 · 수건 · 휴대폰"]
     ],
     tips: [
-      "보트에서 1인 장비를 젖지 않게 들고 다니려면 20L가 기준입니다.",
-      "3mm 슈트까지 넣는다면 30L을 고르세요. 20L에는 슈트가 접혀서만 들어갑니다.",
+      "보트에서 1인 장비를 젖지 않게 들고 다니는 기준 크기입니다.",
+      "10L·30L은 소싱처가 생산하지 않아 판매하지 않습니다.",
       "내용물은 용량의 80%까지만 채워야 상단을 말아 잠글 수 있습니다."
     ]
   },
@@ -2236,10 +2222,10 @@ const SIZING = {
     rows: [
       ["용량", "약 38L · 1인 풀세트"],
       ["핀", "길이 65cm까지 비스듬히 수납"],
-      ["비교", "기본 메쉬백 M(65×35×30)보다 10cm 짧고 높이는 2cm 낮습니다"]
+      ["비교", "기본 메쉬백(55×28×25)과 같은 가방에 컬러 웨빙을 넣은 버전입니다"],
     ],
     tips: [
-      "롱핀(80cm 이상)은 들어가지 않습니다. 롱핀은 기본 메쉬백 L을 쓰세요.",
+      "롱핀(80cm 이상)은 들어가지 않습니다. 롱핀은 별도 롱핀 백을 쓰세요.",
       "마스크·스노클·래시가드·수건은 여유 있게 들어갑니다."
     ]
   }
@@ -2405,6 +2391,9 @@ function saveLineText(p, unit) {
   if (save > 0) return `국내 시세 대비 ${won(save)}원 절약 · 배송비는 무게·부피로 자동 산정`;
   if (save === 0) return "국내 시세와 같은 가격 · 배송비는 무게·부피로 자동 산정";
   return "선택한 구성 기준 금액 · 배송비는 무게·부피로 자동 산정";
+}
+function comboSold(p, sel) {
+  return (p.soldCombos || []).some(c => c.every((v, i) => sel[i] === v));
 }
 function defaultSel(p) {
   return (p.optionGroups || []).map(g => {
@@ -2662,8 +2651,9 @@ window.openDetail = function (id) {
   $("buy-name").textContent = p.name;
   $("buy-price").textContent = won(unit) + "원";
   const bb = $("buy-now-btn");
-  bb.disabled = p.soldout;
-  bb.textContent = p.soldout ? "일시 품절 · 재입고 예정" : "장바구니 담기";
+  const comboOut = comboSold(p, DETAIL.sel);
+  bb.disabled = p.soldout || comboOut;
+  bb.textContent = p.soldout ? "일시 품절 · 재입고 예정" : (comboOut ? "선택한 색상은 이 사이즈가 품절입니다" : "장바구니 담기");
   bb.onclick = () => addCart(p.id);
 
   window.scrollTo(0, 0);
@@ -2700,6 +2690,14 @@ window.pickOpt = function (el) {
   if ($("d-cmp-price")) $("d-cmp-price").textContent = won(pb.unit) + "원";
   if ($("d-cmp-bar")) $("d-cmp-bar").style.width = Math.min(100, Math.round((pb.unit / DETAIL.p.krPrice) * 100)) + "%";
 
+  const outNow = comboSold(DETAIL.p, DETAIL.sel);
+  const bbNow = $("buy-now-btn");
+  if (bbNow && !DETAIL.p.soldout) {
+    bbNow.disabled = outNow;
+    bbNow.textContent = outNow ? "선택한 색상은 이 사이즈가 품절입니다" : "장바구니 담기";
+  }
+  if (outNow) showToast("이 색상은 해당 사이즈가 품절입니다");
+
   const g = DETAIL.p.optionGroups[gi];
   const item = g.items[ii];
   if (g.type === "color" && item && item.img) {
@@ -2727,6 +2725,12 @@ window.pickThumb = function (el) {
     }
   });
   document.querySelectorAll(".color-cell").forEach(c => c.classList.toggle("active", c.dataset.src === src));
+  const outT = comboSold(p, DETAIL.sel);
+  const bbT = $("buy-now-btn");
+  if (bbT && !p.soldout) {
+    bbT.disabled = outT;
+    bbT.textContent = outT ? "선택한 색상은 이 사이즈가 품절입니다" : "장바구니 담기";
+  }
 };
 
 window.pickColor = function (el) {
@@ -2819,6 +2823,7 @@ window.addCart = function (id) {
   const p = PRODUCTS.find(x => x.id === id);
   if (!p || p.soldout) return;
   const sel = (DETAIL && DETAIL.p && DETAIL.p.id === id) ? DETAIL.sel : defaultSel(p);
+  if (comboSold(p, sel)) { showToast("이 색상은 해당 사이즈가 품절입니다"); return; }
   const k = "bm3_cart_" + lineKey(p, sel);
   localStorage.setItem(k, String((parseInt(localStorage.getItem(k) || "0", 10)) + 1));
   localStorage.setItem("bm3_opt_" + lineKey(p, sel), optSummary(p, sel));
