@@ -869,7 +869,7 @@ const PRODUCTS = [
     krPrice: 100900, krPlace: "국내 최저 개별 합산가", price: 64900,
     img: "prod-set-basic.jpg", soldout: false,
     optionGroups: [
-      { name: "M206 마스크 색상 (스카이 블루 고정 · 케이스·스트랩커버 블랙, 스노클 민트 고정)", type: "color", compKey: "mask", items: [
+      { name: "M206 마스크 색상 (스카이 블루 고정 · 케이스·스트랩커버 블랙, 스노클 블루 고정)", type: "color", compKey: "mask", items: [
         { label: "스카이 블루", img: "prod-set-basic.jpg", compImg: "prod-m206.jpg", hex: "#7fb3dd" },
       ]}
     ],
@@ -890,7 +890,7 @@ const PRODUCTS = [
     checks: [
       { k: "구성", t: "M206 마스크 + EVA 하드케이스 + 네오프렌 스트랩 커버 + 실리콘 건식 스노클" },
       { k: "배송", t: "구성품은 한 박스로 합배송됩니다 · 영업일 7~12일" },
-      { k: "색상", t: "마스크는 스카이 블루 한 색으로 나갑니다. 실버·레드는 공장 색상 재고 확인 후 사진과 함께 열 예정입니다" },
+      { k: "색상", t: "마스크는 스카이 블루, 스노클은 블루 한 색으로 나갑니다. 다른 색은 공장 실제 색상 재고를 확인한 뒤 사진과 함께 열 예정입니다" },
       { k: "교환", t: "수령 후 7일 이내 미사용 상태에서 교환·반품 가능" }
     ],
     specs: { "구성": "마스크 + EVA 케이스 + 스트랩 커버 + 건식 스노클", "마스크": "4.0mm 강화유리 · 알루미늄 프레임", "추천": "오픈워터·프리다이빙 입문자" }
@@ -1070,17 +1070,16 @@ const PRODUCTS = [
     id: "snorkel", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
     weightKg: 0.35, volKg: 0.42, boxCm: "42×10×6",
     name: "실리콘 건식 스노클",
-    sub: "드라이탑 밸브 · 스플래시 가드 · 민트",
+    sub: "드라이탑 밸브 · 스플래시 가드 · 블루", 
     krPrice: 45000, krPlace: "국내 시세", price: 24900,
     img: "prod-snorkel.jpg", soldout: false,
     optionGroups: [
       { name: "컬러", type: "color", items: [
-        { label: "민트", img: "prod-snorkel.jpg", hex: "#3ec6c0" },
-        { label: "블랙", img: "prod-snorkel-black.jpg", hex: "#1b1e23" },
-        { label: "클리어", img: "prod-snorkel-clear.jpg", hex: "#dfe4e8" }
+        { label: "블루", img: "prod-snorkel.jpg", hex: "#3ec6c0" },
+        { label: "핑크", img: "prod-snorkel-pink.jpg", hex: "#ef7aa0" }
       ]}
     ],
-    thumbs: ["prod-snorkel.jpg", "prod-snorkel-black.jpg", "prod-snorkel-clear.jpg"],
+    thumbs: ["prod-snorkel.jpg", "prod-snorkel-pink.jpg"],
     detailImgs: [
       { src: "prod-snorkel.jpg", cap: "상단 드라이탑 밸브", sub: "물이 들어오면 상단 밸브가 닫혀 스노클 안으로 물이 차지 않습니다. 입수 후에도 바로 숨을 쉴 수 있습니다." }
     ],
@@ -1092,7 +1091,7 @@ const PRODUCTS = [
       { k: "소재", t: "실리콘 마우스피스 · PVC 튜브" },
       { k: "부착", t: "마스크 스트랩 클립형" }
     ],
-    specs: { "구조": "드라이탑", "소재": "실리콘 · PVC", "컬러": "민트 · 블랙 · 클리어" }
+    specs: { "구조": "드라이탑", "소재": "실리콘 · PVC", "컬러": "블루 · 핑크" }
   },
   {
     id: "snap", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
@@ -1693,7 +1692,7 @@ const GUIDES = {
     points: [
       "상단 드라이탑 밸브 · 물이 들어오면 닫힘",
       "실리콘 마우스피스 · 클립으로 마스크에 고정",
-      "민트 · 블랙 · 클리어 3색"
+      "블루 · 핑크 2색 (공장 실제 출고색)"
     ],
     size: [
       ["전체 길이", "약 38cm"],
