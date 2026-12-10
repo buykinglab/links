@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>수심 SUSIM</title>
+<title>수심마켓 SUSIM</title>
 <style>
   :root {
     --ink: #0b0f16;
@@ -543,10 +543,10 @@
     .d-thumb { width: 56px; height: 56px; }
     .buy-btn { padding: 0 20px; }
     .hd-in { height: 64px; padding: 0 14px; gap: 12px; }
-    .logo { gap: 9px; }
-    .logo-img { height: 40px; }
-    .logo-div { height: 20px; }
-    .logo-ko { font-size: 14px; }
+    .logo { gap: 8px; }
+    .logo-img { height: 38px; }
+    .logo-div { height: 19px; }
+    .logo-ko { font-size: 13px; }
     .hero-mark { height: 42px; margin-bottom: 18px; }
     .wm { padding: 3px 6px; }
     .wm img.wm-i { height: 17px; }
@@ -572,6 +572,10 @@
     .comp-cap { font-size: 15px; }
     .buy-info .n { display: none; }
   }
+  @media (max-width: 380px) {
+    .logo-div, .logo-ko { display: none; }
+    .logo-img { height: 40px; }
+  }
 </style>
 </head>
 <body>
@@ -582,12 +586,12 @@
 
   <header class="hd">
     <div class="hd-in">
-      <button class="logo" onclick="goHome()" aria-label="수심 SUSIM 홈">
+      <button class="logo" onclick="goHome()" aria-label="수심마켓 SUSIM 홈">
         <span class="logo-mark">
-          <img class="logo-img" src="logo-header.png" alt="수심 SUSIM" width="1474" height="598" draggable="false">
+          <img class="logo-img" src="logo-header.png" alt="수심마켓 SUSIM" width="1474" height="598" draggable="false">
         </span>
         <span class="logo-div" aria-hidden="true"></span>
-        <span class="logo-ko" aria-hidden="true">수심</span>
+        <span class="logo-ko" aria-hidden="true">수심마켓</span>
       </button>
 
       <div class="search">
@@ -617,7 +621,7 @@
     <div class="catbar-in">
       <button class="cat active" data-cat="home">전체</button>
       <button class="cat" data-cat="set">추천세트</button>
-      <button class="cat" data-cat="bada">수심 단독</button>
+      <button class="cat" data-cat="bada">수심마켓 단독</button>
       <button class="cat" data-cat="jp">일본</button>
       <button class="cat" data-cat="us">미국</button>
       <button class="cat" data-cat="cn">중국</button>
@@ -629,7 +633,7 @@
     <section class="hero">
       <div class="hero-in">
         <div class="hero-copy">
-          <img class="hero-mark" src="logo-white.png" alt="수심 SUSIM" width="1474" height="774">
+          <img class="hero-mark" src="logo-white.png" alt="수심마켓 SUSIM" width="1474" height="774">
           <p class="eyebrow">Ocean Edit · 2026 Winter</p>
           <h1>물 앞에서 가장<br><em>단정한</em> 준비</h1>
           <p class="lede">일본·중국·미국에서 직접 들여온 다이빙 장비를 국내 시세와 나란히 놓고 골랐습니다. 배대지 없이, 통관 한 번으로 끝납니다.</p>
@@ -656,7 +660,7 @@
       </div>
     </section>
 
-    <section class="trust" aria-label="수심 안내">
+    <section class="trust" aria-label="수심마켓 안내">
       <div class="trust-i">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6.2v5.4c0 4.3 2.9 7.7 7 9.4 4.1-1.7 7-5.1 7-9.4V6.2L12 3Z" stroke="currentColor" stroke-width="1.5"/><path d="m8.8 12 2.2 2.2 4.2-4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div><h4>3개국 직수입 검수</h4><p>일본·중국·미국 정품만, 입고 전 검수</p></div>
@@ -691,7 +695,7 @@
         </div>
         <div>
           <h5>Info</h5>
-          <p>상호 수심 SUSIM · 오픈 준비중 · 해외직구대행업 525105</p>
+          <p>상호 수심마켓 SUSIM · 오픈 준비중 · 해외직구대행업 525105</p>
           <p>본 상품은 구매대행·직수입 상품으로 개인통관부호 확인이 필요합니다.</p>
         </div>
         <div>
@@ -745,11 +749,11 @@
   <i>LIVE</i>
 </button>
 
-<section class="cs-panel" id="cs-panel" aria-label="수심 실시간 상담">
+<section class="cs-panel" id="cs-panel" aria-label="수심마켓 실시간 상담">
   <div class="cs-head">
     <div class="cs-av">SH</div>
     <div class="cs-who">
-      <b>수심 CS · 상훈</b>
+      <b>수심마켓 CS · 상훈</b>
       <span>실시간 채팅 · 평일 10:00–17:00</span>
     </div>
     <button class="cs-x" onclick="csToggle(false)" aria-label="닫기">×</button>
@@ -767,7 +771,7 @@
   </div>
   <div class="cs-foot">
     <span>답변은 참고용이며, 최종 확인은 상훈이 도와드립니다.</span>
-    <a id="cs-prompt" href="prompt:수심 CS 상담 이어서 부탁드려요">CS 상담 접수</a>
+    <a id="cs-prompt" href="prompt:수심마켓 CS 상담 이어서 부탁드려요">CS 상담 접수</a>
   </div>
 </section>
 
@@ -777,7 +781,7 @@
    ───────────────────────────────────────────── */
 const PRODUCTS = [
   {
-    id: "set_basic", cat: ["set", "bada"], badge: "SET 01", country: "수심 단독", pieces: 4,
+    id: "set_basic", cat: ["set", "bada"], badge: "SET 01", country: "수심마켓 단독", pieces: 4,
     name: "[입문 4종 세트] M206 마스크 + EVA 케이스 + 스트랩커버 + 건식 스노클",
     sub: "첫 장비를 한 번에, 마스크부터 스노클까지",
     krPrice: 100900, krPlace: "국내 최저 개별 합산가", price: 64900,
@@ -810,7 +814,7 @@ const PRODUCTS = [
     specs: { "구성": "마스크 + EVA 케이스 + 스트랩 커버 + 건식 스노클", "마스크": "4.0mm 강화유리 · 알루미늄 프레임", "추천": "오픈워터·프리다이빙 입문자" }
   },
   {
-    id: "set_bag", cat: ["set", "bada"], badge: "SET 02", country: "수심 단독", pieces: 3,
+    id: "set_bag", cat: ["set", "bada"], badge: "SET 02", country: "수심마켓 단독", pieces: 3,
     name: "[망가방 3종 세트] 사각 메쉬백 + 투톤 파라코드 스트랩 + 316 스냅볼트 2개",
     sub: "젖은 장비를 그대로 담고, 말리고, 들고 다니는 구성",
     krPrice: 74000, krPlace: "국내 최저 개별 합산가", price: 36900,
@@ -1454,7 +1458,7 @@ window.openDetail = function (id) {
             <div class="bar"><i style="width:100%"></i></div>
           </div>
           <div class="cmp-row">
-            <div class="cmp-top"><span class="mi">수심 직구가</span><b>${won(p.price)}원</b></div>
+            <div class="cmp-top"><span class="mi">수심마켓 직구가</span><b>${won(p.price)}원</b></div>
             <div class="bar"><i class="o" style="width:${Math.min(100, Math.round((p.price / p.krPrice) * 100))}%"></i></div>
           </div>
           <p>${esc(p.whyCheap)}</p>
@@ -1487,7 +1491,7 @@ window.openDetail = function (id) {
       <section class="d-sec" style="padding-bottom:40px;">
         <p class="sec-eyebrow">Tags</p>
         <div class="tags">
-          <span class="tag">#수심</span><span class="tag">#스쿠버다이빙</span><span class="tag">#프리다이빙</span><span class="tag">#해외직수입</span><span class="tag">#${esc(p.country.replace(" 직수입", ""))}</span>
+          <span class="tag">#수심마켓</span><span class="tag">#스쿠버다이빙</span><span class="tag">#프리다이빙</span><span class="tag">#해외직수입</span><span class="tag">#${esc(p.country.replace(" 직수입", ""))}</span>
         </div>
       </section>
     </div>`;
@@ -1609,7 +1613,7 @@ function renderCart() {
 
   if (!rows.length) {
     el.innerHTML = `<div class="empty" style="padding:50px 0;">장바구니가 비어 있어요.</div>`;
-    tot.innerHTML = `<a href="prompt:수심 장바구니 상품 기준으로 진행해 주세요." class="btn-ink" style="margin-top:10px;">주문 요청하기</a>`;
+    tot.innerHTML = `<a href="prompt:수심마켓 장바구니 상품 기준으로 진행해 주세요." class="btn-ink" style="margin-top:10px;">주문 요청하기</a>`;
     return;
   }
 
@@ -1638,7 +1642,7 @@ function renderCart() {
       <div class="grand"><span>총 결제 금액</span><span>${won(finalTot)}원</span></div>
     </div>
     <p style="margin:12px 0 0;font-size:11px;color:var(--ink-3);line-height:1.7;">표시 가격에는 해외 배대지·국제운임이 반영되어 있고, 5만 원 이상 구매 시 배송비가 면제됩니다.</p>
-    <a href="prompt:수심 장바구니 상품 기준으로 진행해 주세요." class="btn-ink" style="margin-top:20px;">주문 요청하기</a>
+    <a href="prompt:수심마켓 장바구니 상품 기준으로 진행해 주세요." class="btn-ink" style="margin-top:20px;">주문 요청하기</a>
   `;
 }
 
@@ -1657,7 +1661,7 @@ window.saveMember = function () {
 /* ─────────────────────────────────────────────
    실시간 AI CS
    ───────────────────────────────────────────── */
-const CS_GREETING = "안녕하세요, 수심(SUSIM) CS 담당 상훈입니다. 배송·통관·상품 사이즈 무엇이든 물어보세요.";
+const CS_GREETING = "안녕하세요, 수심마켓 CS 담당 상훈입니다. 배송·통관·상품 사이즈 무엇이든 물어보세요.";
 let csStarted = false;
 
 function csToggle(force) {
@@ -1680,7 +1684,7 @@ function csBot(text) {
   if (text === CS_GREETING) {
     const meta = document.createElement("div");
     meta.className = "msg-meta";
-    meta.textContent = "수심 CS · 상훈 · 지금 답변 가능";
+    meta.textContent = "수심마켓 CS · 상훈 · 지금 답변 가능";
     body.appendChild(meta);
   }
   body.scrollTop = body.scrollHeight;
@@ -1731,7 +1735,7 @@ window.csSend = function () {
   input.value = "";
   csMe(text);
   const link = $("cs-prompt");
-  if (link) link.setAttribute("href", "prompt:수심 CS 문의 — " + text.replace(/\n/g, " ").slice(0, 120) + " (답변 이어서 부탁드려요)");
+  if (link) link.setAttribute("href", "prompt:수심마켓 CS 문의 — " + text.replace(/\n/g, " ").slice(0, 120) + " (답변 이어서 부탁드려요)");
   setTimeout(() => csBot(csAnswer(text)), 300);
 };
 
