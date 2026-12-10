@@ -35,6 +35,9 @@
     overflow-x: hidden;
   }
   img { display: block; max-width: 100%; }
+  h1, h2, h3, h4, p, li, .card-name, .chip, .tag, .d-note span, .check span { word-break: keep-all; overflow-wrap: break-word; hyphens: none; }
+  h1, h2, h3 { text-wrap: balance; }
+  .sec-lede, .d-sub, .comp-sub, .hero .lede { text-wrap: pretty; }
   button { font-family: inherit; }
   .num { font-variant-numeric: tabular-nums; }
   .wrap { max-width: 1200px; margin: 0 auto; padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
@@ -228,6 +231,16 @@
     font-family: var(--cond); font-size: 9.5px; font-weight: 600; letter-spacing: .16em;
     padding: 3px 6px; color: var(--ink-2); text-transform: uppercase;
   }
+  .kr-chip {
+    position: absolute; left: 8px; bottom: 8px; z-index: 2; max-width: calc(100% - 16px);
+    background: #047857; color: #fff; font-size: 9px; font-weight: 700; line-height: 1.35;
+    letter-spacing: -.01em; padding: 3px 6px; border-radius: 3px;
+    box-shadow: 0 1px 3px rgba(4,120,87,.22);
+  }
+  .kr-chip-detail {
+    position: static; display: inline-flex; width: auto; max-width: none; margin: 0 0 12px;
+    font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; letter-spacing: -.01em;
+  }
   .sold-out {
     position: absolute; inset: 0; background: rgba(246,247,249,.72);
     display: flex; align-items: center; justify-content: center; z-index: 3;
@@ -383,7 +396,7 @@
     position: relative; background: var(--paper); aspect-ratio: 1 / 1; border-radius: 2px;
     overflow: hidden; display: flex; align-items: center; justify-content: center;
   }
-  .comp-cell-img img { width: 100%; height: 100%; object-fit: contain; padding: 8%; }
+  .comp-cell-img img { width: 100%; height: 100%; object-fit: contain; padding: 6%; }
   .comp-cell-no { font-family: var(--cond); font-size: 10px; letter-spacing: .24em; color: var(--ink-3); margin-top: 10px; }
   .comp-cell-name { font-size: 12.5px; font-weight: 600; letter-spacing: -.01em; margin-top: 2px; }
   .comp-cell-role { font-size: 11.5px; color: var(--ink-3); line-height: 1.55; margin-top: 3px; }
@@ -585,7 +598,7 @@
 <span id="top"></span>
 
 <div class="wrap">
-  <div class="notice">3개국 직수입 검수 완료 · 배대지 없는 원클릭 통관 · <b>국내 시세 대조</b></div>
+  <div class="notice">3개국 직수입 검수 완료 · <b>⚡ 국내배송 1~2일</b> · 배대지 없는 원클릭 통관</div>
 
   <header class="hd">
     <div class="hd-in">
@@ -623,6 +636,7 @@
   <nav class="catbar" id="catbar">
     <div class="catbar-in">
       <button class="cat active" data-cat="home">전체</button>
+      <button class="cat" data-cat="kr">⚡ 국내배송 (1~2일)</button>
       <button class="cat" data-cat="set">추천세트</button>
       <button class="cat" data-cat="bada">수심마켓 단독</button>
       <button class="cat" data-cat="jp">일본</button>
@@ -644,7 +658,7 @@
             <button class="btn btn-light" onclick="jumpList('home')">베스트 상품 보기</button>
             <button class="btn btn-ghost" onclick="openDetail('set_starter')">첫 바다 7종 세트</button>
           </div>
-          <p class="hero-meta">3 COUNTRIES · 14 ITEMS · SELECTED BY SUSIM</p>
+          <p class="hero-meta">3 COUNTRIES · 18 ITEMS · SELECTED BY SUSIM</p>
         </div>
         <div class="hero-visual" aria-hidden="true">
           <figure class="hv hv-main">
@@ -754,9 +768,9 @@
 
 <section class="cs-panel" id="cs-panel" aria-label="수심마켓 실시간 상담">
   <div class="cs-head">
-    <div class="cs-av">SH</div>
+    <div class="cs-av">CS</div>
     <div class="cs-who">
-      <b>수심마켓 CS · 상훈</b>
+      <b>수심마켓 CS · 실시간 상담</b>
       <span>실시간 채팅 · 평일 10:00–17:00</span>
     </div>
     <button class="cs-x" onclick="csToggle(false)" aria-label="닫기">×</button>
@@ -773,7 +787,7 @@
     <button class="cs-send-btn" onclick="csSend()" aria-label="보내기">↑</button>
   </div>
   <div class="cs-foot">
-    <span>답변은 참고용이며, 최종 확인은 상훈이 도와드립니다.</span>
+    <span>답변은 참고용이며, 최종 확인은 CS에서 도와드립니다.</span>
     <a id="cs-prompt" href="prompt:수심마켓 CS 상담 이어서 부탁드려요">CS 상담 접수</a>
   </div>
 </section>
@@ -795,7 +809,7 @@ const PRODUCTS = [
         { label: "블랙", hex: "#1b1e23" }
       ]}
     ],
-    thumbs: ["prod-set-basic.jpg", "prod-m206.jpg", "prod-snorkel.jpg", "prod-case.jpg"],
+    thumbs: ["prod-set-basic.jpg", "prod-m206.jpg", "prod-case.jpg", "prod-strapcover.jpg", "prod-snorkel.jpg"],
     components: [
       { img: "prod-m206.jpg", name: "M206 알루미늄 마스크", role: "4.0mm 강화유리 · 액상 실리콘 스커트" },
       { img: "prod-case.jpg", name: "EVA 하드케이스", role: "마스크를 눌림과 스크래치에서 보호" },
@@ -1183,7 +1197,100 @@ const PRODUCTS = [
       { k: "안내", t: "재입고 알림은 CS 상담으로 신청할 수 있습니다" }
     ],
     specs: { "상태": "일시 품절 · 재입고 예정", "브랜드": "일본 GULL" }
+  },
+  /* ── 국내배송 (통관 불필요 · 1~2일) ───────────── */
+  {
+    id: "kr_antifog", cat: ["kr"], badge: "", country: "국내배송", domestic: true,
+    name: "마스크 안티포그 스프레이 60ml",
+    sub: "김서림 방지 · 마스크·고글 겸용 · 국내 재고",
+    krPrice: 12000, krPlace: "국내 정가", price: 8900,
+    img: "prod-kr-antifog.jpg", soldout: false,
+    optionGroups: [
+      { name: "수량", type: "text", items: [
+        { label: "1개" },
+        { label: "2개 세트", note: "+6,000원" }
+      ]}
+    ],
+    thumbs: ["prod-kr-antifog.jpg"],
+    story: "입수 직전 마스크 안쪽에 한 번 뿌리면 김서림이 잡히는 스프레이입니다. 마스크뿐 아니라 고글·카메라 하우징 렌즈에도 쓸 수 있고, 60ml라 장비 케이스에 넣어 다니기 좋습니다.",
+    story2: "국내 창고에서 바로 출발해 통관 없이 1~2일 안에 받으실 수 있습니다.",
+    checks: [
+      { k: "배송", t: "국내 당일출발 · 영업일 기준 1~2일 (평일 2시 이전 결제)" },
+      { k: "통관", t: "국내배송 상품으로 개인통관부호가 필요하지 않습니다" },
+      { k: "교환", t: "미개봉 상태에 한해 수령 후 7일 이내 교환·반품 가능" }
+    ],
+    specs: { "용량": "60ml", "사용": "마스크·고글 렌즈 안쪽 1~2회 분사", "주의": "렌즈를 문지르지 말고 자연 건조" }
+  },
+  {
+    id: "kr_drybag", cat: ["kr"], badge: "", country: "국내배송", domestic: true,
+    name: "500D 드라이백 20L",
+    sub: "500D 타포린 · 롤탑 완전 방수 · 보트다이빙용",
+    krPrice: 32000, krPlace: "국내 정가", price: 24900,
+    img: "prod-kr-drybag.jpg", soldout: false,
+    optionGroups: [
+      { name: "용량", type: "text", items: [
+        { label: "20L · 기본" },
+        { label: "10L", note: "-4,000원" },
+        { label: "30L", note: "+5,000원" }
+      ]}
+    ],
+    thumbs: ["prod-kr-drybag.jpg"],
+    story: "보트 위에서 장비를 젖지 않게 지키는 드라이백입니다. 두꺼운 500D 타포린에 롤탑 클로저를 달아 물이 스며들 틈을 만들지 않았고, 어깨끈 없이도 들고 다닐 수 있는 손잡이형입니다.",
+    story2: "20L는 마스크·스노클·얇은 래시가드까지 넉넉히 들어가는 크기입니다.",
+    checks: [
+      { k: "배송", t: "국내 당일출발 · 영업일 기준 1~2일 (평일 2시 이전 결제)" },
+      { k: "통관", t: "국내배송 상품으로 개인통관부호가 필요하지 않습니다" },
+      { k: "교환", t: "미사용 상태에 한해 수령 후 7일 이내 교환·반품 가능" }
+    ],
+    specs: { "용량": "20L (10L · 30L 선택)", "소재": "500D PVC 타포린", "마감": "롤탑 클로저 · 열접합 이음새", "무게": "약 380g" }
+  },
+  {
+    id: "kr_lanyard", cat: ["kr"], badge: "", country: "국내배송", domestic: true,
+    name: "316 스프링 코일 랜야드",
+    sub: "장비 분실 방지 · 316 스테인리스 · 볼트스냅 양단",
+    krPrice: 14000, krPlace: "국내 정가", price: 9900,
+    img: "prod-kr-lanyard.jpg", soldout: false,
+    optionGroups: [
+      { name: "구성", type: "text", items: [
+        { label: "단품" },
+        { label: "2개 세트", note: "+7,000원" }
+      ]}
+    ],
+    thumbs: ["prod-kr-lanyard.jpg"],
+    story: "토치·카메라·지시봉을 몸에 묶어 두는 코일 랜야드입니다. 316 스테인리스 볼트스냅이 양 끝에 달려 있어 BC나 D링에 바로 걸 수 있고, 코일이 늘어나 작업 반경은 넓게, 놓쳤을 때는 바로 돌아옵니다.",
+    story2: "염수에 강한 316 소재라 바닷물에서 써도 녹이 잘 올지 않습니다.",
+    checks: [
+      { k: "배송", t: "국내 당일출발 · 영업일 기준 1~2일 (평일 2시 이전 결제)" },
+      { k: "통관", t: "국내배송 상품으로 개인통관부호가 필요하지 않습니다" },
+      { k: "교환", t: "미사용 상태에 한해 수령 후 7일 이내 교환·반품 가능" }
+    ],
+    specs: { "재질": "316 스테인리스", "길이": "코일 25cm · 최대 늘어남 90cm", "체결": "볼트스냅 2개" }
+  },
+  {
+    id: "kr_gloves", cat: ["kr"], badge: "", country: "국내배송", domestic: true,
+    name: "3mm 네오프렌 다이빙 글러브",
+    sub: "3mm 네오프렌 · 손바닥 그립 패드 · S~XL",
+    krPrice: 27000, krPlace: "국내 정가", price: 19900,
+    img: "prod-kr-gloves.jpg", soldout: false,
+    optionGroups: [
+      { name: "사이즈", type: "text", items: [
+        { label: "S" },
+        { label: "M · 기본" },
+        { label: "L" },
+        { label: "XL" }
+      ]}
+    ],
+    thumbs: ["prod-kr-gloves.jpg"],
+    story: "수온이 낮은 계절 다이빙에서 손끝을 지켜 주는 3mm 글러브입니다. 손바닥에는 미끄럼 방지 패드를 덧대 장비 버클을 잠그거나 라인을 당길 때 손에서 빠지지 않습니다.",
+    story2: "손목은 벨크로로 조절되고, 손가락 마디는 굽힘이 편하도록 재단했습니다.",
+    checks: [
+      { k: "배송", t: "국내 당일출발 · 영업일 기준 1~2일 (평일 2시 이전 결제)" },
+      { k: "통관", t: "국내배송 상품으로 개인통관부호가 필요하지 않습니다" },
+      { k: "교환", t: "미착용 상태에 한해 수령 후 7일 이내 교환·반품 가능" }
+    ],
+    specs: { "두께": "3mm 네오프렌", "사이즈": "S / M / L / XL", "손목": "벨크로 조절 스트랩", "용도": "스쿠버·프리다이빙·스노클링" }
   }
+
 ];
 
 /* ─────────────────────────────────────────────
@@ -1251,6 +1358,7 @@ function renderGrid() {
         <div class="card-img">
           ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
           <img src="${p.img}" alt="${esc(p.name)}" loading="lazy">
+          ${p.domestic ? `<span class="kr-chip">⚡ 국내 당일출발 · 통관부호 불필요</span>` : ""}
           ${wm()}
           ${p.soldout ? `<span class="sold-out">SOLD OUT</span>` : ""}
         </div>
@@ -1262,7 +1370,7 @@ function renderGrid() {
             <span class="price">${won(p.price)}</span><span class="price-unit">원</span>
           </div>
           <div class="orig">${esc(p.krPlace)} ${won(p.krPrice)}원</div>
-          <div class="card-meta"><span class="ck-ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>공식 검수 완료</div>
+          <div class="card-meta"><span class="ck-ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${p.domestic ? "국내 재고 · 당일 출발" : "공식 검수 완료"}</div>
         </div>
       </button>`;
   }).join("");
@@ -1408,10 +1516,11 @@ window.openDetail = function (id) {
       </div>
 
       <div class="d-info">
-        <div class="d-collection">${esc(p.country)} — SUSIM Select</div>
+        <div class="d-collection">${p.domestic ? "국내배송 — 수심마켓" : esc(p.country) + " — SUSIM Select"}</div>
+        ${p.domestic ? `<div class="kr-chip kr-chip-detail">⚡ 국내 당일출발 · 통관부호 불필요</div>` : ""}
         <h1 class="d-title">${esc(p.name)}</h1>
         <p class="d-sub">${esc(p.sub || "")}</p>
-        <div class="d-stars"><span class="s" style="display:inline-flex;"><svg viewBox="0 0 24 24" fill="none" width="13" height="13" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>공식 검수 완료</b><span>정품 · 입고 전 3단계 검수</span></div>
+        <div class="d-stars"><span class="s" style="display:inline-flex;"><svg viewBox="0 0 24 24" fill="none" width="13" height="13" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${p.domestic ? `<b>재고 보유 · 당일 출발</b><span>국내 창고에서 바로 발송</span>` : `<b>공식 검수 완료</b><span>정품 · 입고 전 3단계 검수</span>`}</div>
 
         <div class="d-price">
           <div class="orig">${esc(p.krPlace)} ${won(p.krPrice)}원</div>
@@ -1419,7 +1528,7 @@ window.openDetail = function (id) {
             ${dc > 0 ? `<span class="off">${dc}%</span>` : ""}
             <span class="price">${won(p.price)}</span><span class="price-unit">원</span>
           </div>
-          ${p.soldout ? `<div class="save-line">일시 품절 · 재입고 예정</div>` : `<div class="save-line">국내 시세 대비 ${won(save)}원 절약 · 배송비 5만 원 이상 무료</div>`}
+          ${p.soldout ? `<div class="save-line">일시 품절 · 재입고 예정</div>` : `<div class="save-line">${p.domestic ? "국내배송 1~2일 · 5만 원 이상 무료배송" : `국내 시세 대비 ${won(save)}원 절약 · 배송비 5만 원 이상 무료`}</div>`}
         </div>
 
         ${groups}
@@ -1431,8 +1540,8 @@ window.openDetail = function (id) {
         </div>
 
         <div class="d-notes">
-          <div class="d-note"><b>배송</b><span>해외 배대지·국제운임 포함 · 영업일 기준 7~12일</span></div>
-          <div class="d-note"><b>통관</b><span>개인통관고유부호만 입력하면 배대지 없이 진행됩니다</span></div>
+          <div class="d-note"><b>배송</b><span>${p.domestic ? "국내 당일출발 · 영업일 기준 1~2일 (평일 2시 이전 결제)" : "해외 배대지·국제운임 포함 · 영업일 기준 7~12일"}</span></div>
+          ${p.domestic ? "" : `<div class="d-note"><b>통관</b><span>개인통관고유부호만 입력하면 배대지 없이 진행됩니다</span></div>`}
           <div class="d-note"><b>교환</b><span>수령 후 7일 이내 미사용 상태에서 가능</span></div>
         </div>
       </div>
@@ -1452,7 +1561,7 @@ window.openDetail = function (id) {
       ${colorSection}
       ${compSection}
 
-      <section class="d-sec">
+      ${p.domestic ? "" : `<section class="d-sec">
         <p class="sec-eyebrow">Compare</p>
         <h3 class="sec-title">국내 시세와 나란히</h3>
         <div class="cmp-box">
@@ -1466,7 +1575,7 @@ window.openDetail = function (id) {
           </div>
           <p>${esc(p.whyCheap)}</p>
         </div>
-      </section>
+      </section>`}
 
       <section class="d-sec">
         <p class="sec-eyebrow">Before Order</p>
@@ -1494,7 +1603,7 @@ window.openDetail = function (id) {
       <section class="d-sec" style="padding-bottom:40px;">
         <p class="sec-eyebrow">Tags</p>
         <div class="tags">
-          <span class="tag">#수심마켓</span><span class="tag">#스쿠버다이빙</span><span class="tag">#프리다이빙</span><span class="tag">#해외직수입</span><span class="tag">#${esc(p.country.replace(" 직수입", ""))}</span>
+          <span class="tag">#수심마켓</span><span class="tag">#스쿠버다이빙</span><span class="tag">#프리다이빙</span>${p.domestic ? `<span class="tag">#국내배송</span><span class="tag">#당일출발</span>` : `<span class="tag">#해외직수입</span><span class="tag">#${esc(p.country.replace(" 직수입", ""))}</span>`}
         </div>
       </section>
     </div>`;
@@ -1632,6 +1741,7 @@ function renderCart() {
     </div>`;
   }).join("");
 
+  const allKr = rows.every(r => r.p.domestic);
   const freeShip = sum >= 50000;
   const shipFee = freeShip ? 0 : 3000;
   const coupon = sum >= 50000 ? 3000 : 0;
@@ -1640,11 +1750,11 @@ function renderCart() {
   tot.innerHTML = `
     <div class="totals">
       <div class="row"><span>상품 합계</span><span>${won(sum)}원</span></div>
-      <div class="row"><span>배송비 (해외 배대지·국제운임 기준, 5만 원 이상 무료)</span><span>${freeShip ? "무료" : "+3,000원"}</span></div>
+      <div class="row"><span>배송비 (${allKr ? "국내배송 1~2일" : "해외 배대지·국제운임 기준"}, 5만 원 이상 무료)</span><span>${freeShip ? "무료" : "+3,000원"}</span></div>
       <div class="row"><span>세트·고액 자동할인 (5만 원 이상)</span><span style="color:var(--ocean);font-weight:600;">${coupon ? "-3,000원 자동적용" : "미적용 (5만 원 미만)"}</span></div>
       <div class="grand"><span>총 결제 금액</span><span>${won(finalTot)}원</span></div>
     </div>
-    <p style="margin:12px 0 0;font-size:11px;color:var(--ink-3);line-height:1.7;">표시 가격에는 해외 배대지·국제운임이 반영되어 있고, 5만 원 이상 구매 시 배송비가 면제됩니다.</p>
+    <p style="margin:12px 0 0;font-size:11px;color:var(--ink-3);line-height:1.7;">${allKr ? "국내배송 상품은 통관 없이 1~2일 안에 도착하며, 5만 원 이상 구매 시 배송비가 면제됩니다." : "표시 가격에는 해외 배대지·국제운임이 반영되어 있고, 5만 원 이상 구매 시 배송비가 면제됩니다."}</p>
     <a href="prompt:수심마켓 장바구니 상품 기준으로 진행해 주세요." class="btn-ink" style="margin-top:20px;">주문 요청하기</a>
   `;
 }
@@ -1664,7 +1774,7 @@ window.saveMember = function () {
 /* ─────────────────────────────────────────────
    실시간 AI CS
    ───────────────────────────────────────────── */
-const CS_GREETING = "안녕하세요, 수심마켓 CS 담당 상훈입니다. 배송·통관·상품 사이즈 무엇이든 물어보세요.";
+const CS_GREETING = "안녕하세요, 수심마켓 CS 담당입니다. 배송·통관·상품 사이즈 무엇이든 편하게 물어보세요.";
 let csStarted = false;
 
 function csToggle(force) {
@@ -1687,7 +1797,7 @@ function csBot(text) {
   if (text === CS_GREETING) {
     const meta = document.createElement("div");
     meta.className = "msg-meta";
-    meta.textContent = "수심마켓 CS · 상훈 · 지금 답변 가능";
+    meta.textContent = "수심마켓 CS · 지금 답변 가능";
     body.appendChild(meta);
   }
   body.scrollTop = body.scrollHeight;
