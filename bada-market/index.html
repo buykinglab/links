@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>바다마켓</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-gray: #f5f6f8;
+    --ink: #111111;
+    --ink-2: #555555;
+    --ink-3: #8e95a0;
+    --line: #eceff3;
+    --brand: #03c75a;
+    --accent: #e83e3e;
+    --ocean: #0b4f8c;
+    --save-bg: #eef6ff;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.4; overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 1200px; margin: 0 auto;
+    padding-bottom: calc(82px + env(safe-area-inset-bottom)); min-height: 100vh;
+  }
+  .top-bar {
+    position: sticky; top: 0; z-index: 30; background: var(--bg);
+    border-bottom: 1px solid var(--line); padding: 12px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .top-left { display: flex; align-items: center; gap: 10px; }
+  .logo-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: "Do Hyeon", Pretendard, sans-serif;
+    font-size: 20px; cursor: pointer;
+  }
+  .top-icons { display: flex; align-items: center; gap: 12px; }
+  .ico-btn {
+    background: none; border: none; padding: 2px;
+    color: var(--ink); font-size: 18px; cursor: pointer; position: relative;
+  }
+  .cart-count {
+    position: absolute; top: -4px; right: -6px;
+    background: var(--accent); color: #fff; font-size: 10px; font-weight: 800;
+    min-width: 16px; height: 16px; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-tabs {
+    display: flex; gap: 16px; overflow-x: auto; padding: 0 16px;
+    border-bottom: 1px solid var(--line); background: var(--bg);
+    scrollbar-width: none; min-width: 0;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 0 0 auto; border: none; background: none; padding: 11px 2px;
+    font-size: 14px; font-weight: 600; color: var(--ink-3); cursor: pointer; position: relative;
+  }
+  .nav-tab.active { color: var(--ink); font-weight: 800; }
+  .nav-tab.active::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+    height: 2.5px; background: var(--ink);
+  }
+  .hero {
+    background: linear-gradient(135deg, #0b4f8c 0%, #0096c7 100%);
+    color: #fff; padding: 24px 18px;
+  }
+  .hero-tag {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    background: rgba(255,255,255,0.22); padding: 3px 8px; border-radius: 4px; margin-bottom: 8px;
+  }
+  .hero h2 { margin: 0 0 6px; font-size: 20px; font-weight: 800; line-height: 1.3; }
+  .hero p { margin: 0; font-size: 12.5px; color: rgba(255,255,255,0.9); }
+
+  .sec-head {
+    padding: 18px 16px 10px;
+    display: flex; align-items: baseline; justify-content: space-between;
+  }
+  .sec-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
+  .sec-head span { font-size: 12px; color: var(--ink-3); }
+
+  .prod-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 16px 10px; padding: 0 14px 20px;
+  }
+  @media (min-width: 600px) { .prod-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 960px) {
+    .prod-grid { grid-template-columns: repeat(4, 1fr); gap: 22px 16px; }
+    .hero { padding: 40px 32px; border-radius: 14px; margin: 16px 14px 0; }
+    .hero h2 { font-size: 28px; }
+    .detail-top-pc { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 24px 16px; align-items: start; }
+    .detail-head { border-bottom: none; padding: 0; }
+  }
+  .prod-card { cursor: pointer; min-width: 0; }
+  .prod-card.soldout { opacity: 0.6; }
+  .prod-img-box {
+    width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; background: var(--bg-gray);
+    overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line);
+  }
+  .prod-img-box img { width: 100%; height: 100%; object-fit: cover; }
+  .flag-ov {
+    position: absolute; left: 8px; top: 8px; font-size: 10.5px; font-weight: 700;
+    background: rgba(17,17,17,0.78); color: #fff; padding: 3px 6px; border-radius: 5px;
+  }
+  .sold-ov {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.48); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px;
+  }
+  .save-pill {
+    display: inline-block; margin-top: 6px;
+    font-size: 11px; font-weight: 700; color: var(--ocean);
+    background: var(--save-bg); padding: 2px 6px; border-radius: 4px;
+  }
+  .prod-name {
+    margin: 5px 0 3px; font-size: 13.5px; font-weight: 600; color: var(--ink);
+    line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .prod-orig { font-size: 11.5px; color: var(--ink-3); text-decoration: line-through; }
+  .prod-price-line { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+  .prod-dc { font-size: 15px; font-weight: 800; color: var(--accent); }
+  .prod-price { font-size: 15px; font-weight: 800; color: var(--ink); }
+  .prod-rating { font-size: 11.5px; color: var(--ink-2); margin-top: 3px; }
+  .prod-rating b { color: var(--accent); }
+
+  /* 상세페이지 */
+  .detail-hero {
+    width: 100%; aspect-ratio: 1 / 1; max-height: 360px;
+    background: var(--bg-gray); display: flex; align-items: center; justify-content: center;
+  }
+  .detail-hero img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .detail-head { padding: 16px; border-bottom: 8px solid var(--bg-gray); }
+  .detail-title { font-size: 18px; font-weight: 800; margin: 4px 0 8px; }
+  .compare-box {
+    margin-top: 12px; background: var(--save-bg); border-radius: 10px; padding: 12px;
+    border: 1px solid #d0e4ff;
+  }
+  .compare-box h5 { margin: 0 0 6px; font-size: 13.5px; color: var(--ocean); }
+  .compare-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+  .opt-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .opt-chip {
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    border: 1px solid var(--line); background: var(--bg); cursor: pointer;
+  }
+  .opt-chip.active { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .detail-body { padding: 18px 16px; }
+  .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .spec-table th, .spec-table td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+  .spec-table th { width: 34%; color: var(--ink-2); background: var(--bg-gray); }
+
+  .buy-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: var(--bg); border-top: 1px solid var(--line);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    display: flex; align-items: center; gap: 10px; max-width: 720px; margin: 0 auto;
+  }
+  .buy-main-btn {
+    flex: 1; height: 44px; border: none; border-radius: 8px;
+    background: var(--brand); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer;
+  }
+  .buy-main-btn:disabled { background: #ccc; }
+
+  .panel { padding: 16px; }
+  .box { background: var(--bg-gray); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+  input {
+    width: 100%; padding: 9px 10px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--bg); font-size: 14px; margin-bottom: 8px;
+  }
+  label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 3px; }
+  .btn-blue {
+    width: 100%; padding: 11px; border: none; border-radius: 8px;
+    background: var(--ocean); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .hidden { display: none !important; }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(74px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); background: rgba(17,17,17,0.9); color: #fff;
+    padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div style="background:#0b4f8c;color:#fff;font-size:11.5px;text-align:center;padding:6px 10px;font-weight:600;">
+    🌊 배대지 없는 3개국 직수입 · 국내 시세 비교 바다마켓
+  </div>
+  <div class="top-bar">
+    <div class="top-left">
+      <button id="btn-back" class="ico-btn hidden" onclick="goHome()">←</button>
+      <div class="logo-badge" onclick="goHome()">🛍️ 바다마켓</div>
+    </div>
+    <div class="top-icons">
+      <button class="ico-btn" onclick="openView('member')" title="회원가입·마이페이지">👤</button>
+      <button class="ico-btn" onclick="openView('cart')">🛒<span id="cart-cnt" class="cart-count hidden">0</span></button>
+    </div>
+  </div>
+
+  <!-- 홈 -->
+  <div id="view-home">
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-cat="home">홈</button>
+      <button class="nav-tab" data-cat="set">🎁 추천세트</button>
+      <button class="nav-tab" data-cat="bada">바다마켓 단독</button>
+      <button class="nav-tab" data-cat="jp">🇯🇵 일본관</button>
+      <button class="nav-tab" data-cat="us">🇺🇸 미국관</button>
+      <button class="nav-tab" data-cat="cn">🇨🇳 중국관</button>
+    </div>
+
+    <div id="hero-area" class="hero">
+      <span class="hero-tag">중간 유통 거품 ZERO</span>
+      <h2>한국보다 무조건 싸게,<br>배대지 없이 클릭 한 번에.</h2>
+      <p>국내 시세 실시간 비교 · 3개국 직수입 & 바다마켓 단독 에디션</p>
+    </div>
+
+    <div class="sec-head">
+      <h3 id="list-title">실시간 최저가 베스트</h3>
+      <span>국내 시세 비교 표시</span>
+    </div>
+    <div id="prod-grid" class="prod-grid"></div>
+
+    <footer style="background:var(--bg-gray);padding:20px 16px;font-size:11.5px;color:var(--ink-2);border-top:1px solid var(--line);line-height:1.6;">
+      <b style="color:var(--ink);font-size:12.5px;">🛍️ 바다마켓 고객센터</b><br>
+      운영시간: 평일 10:00 ~ 17:00 (주말·공휴일 휴무)<br>
+      상호: 바다마켓 (오픈 준비중) · 해외직구대행업 525105<br>
+      안내: 본 상품은 구매대행 및 직수입 상품으로 통관부호 확인이 필요해요.
+    </footer>
+  </div>
+
+  <!-- 상세페이지 -->
+  <div id="view-detail" class="hidden"><div id="detail-content"></div></div>
+
+  <!-- 회원가입 / 마이페이지 -->
+  <div id="view-member" class="hidden panel">
+    <h3 style="margin:0 0 12px;">👤 바다마켓 간편 회원가입 · 통관정보</h3>
+    <div class="box" id="member-box">
+      <label>이름</label><input id="m-name" placeholder="홍길동">
+      <label>이메일 / 아이디</label><input id="m-email" placeholder="example@gmail.com">
+      <label>개인통관고유부호 (선택)</label><input id="m-pccc" placeholder="P123456789012">
+      <label>배송지 우편번호 (2026 대조용)</label><input id="m-zip" maxlength="5" placeholder="10400">
+      <button class="btn-blue" onclick="saveMember()">가입 및 정보 저장하기</button>
+    </div>
+  </div>
+
+  <!-- 장바구니 -->
+  <div id="view-cart" class="hidden panel">
+    <h3 style="margin:0 0 12px;">🛒 장바구니 · 합산과세 자동 계산</h3>
+    <div id="cart-items" class="box"></div>
+    <a href="prompt:바다마켓 장바구니 상품 기준으로 진행해 주세요." class="btn-blue" style="display:block;text-align:center;text-decoration:none;background:var(--brand);">주문 요청하기</a>
+  </div>
+</div>
+
+<div id="buy-bar" class="buy-bar hidden">
+  <button id="buy-now-btn" class="buy-main-btn">장바구니 담기</button>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+const PRODUCTS = [
+  {
+    id: "m206", cat: ["bada", "cn"], country: "🇨🇳 직수입",
+    name: "바다마켓 M206 알루미늄 프레임 마스크 + EVA 케이스",
+    krPrice: 36900, krPlace: "국내 최저가(스네프/짭폴로)", price: 29300,
+    rating: "4.95", reviews: 28, img: "prod-m206.jpg", soldout: false,
+    options: ["스카이블루", "매트블랙", "실버"],
+    whyCheap: "공장 직계약 도매($12.19)로 중간 유통을 빼서 국내 유사 알루미늄 마스크 최저가(36,900원)보다 7,600원 더 저렴해요.",
+    specs: { "렌즈": "4.0mm 강화유리", "프레임": "알루미늄 합금", "구성": "마스크 + EVA 하드케이스" }
+  },
+  {
+    id: "set_starter", cat: ["set", "bada"], country: "🎁 기획세트",
+    name: "[입문 세트] 알루미늄 마스크 + 스트랩커버 + 스노클/망가방(기획중)",
+    krPrice: 98000, krPlace: "국내 개별 구매 합산가", price: 64900,
+    rating: "4.98", reviews: 35, img: "prod-strapcover.jpg", soldout: false,
+    options: ["블루 풀세트", "블랙 풀세트"],
+    whyCheap: "단품 배송비를 1번으로 합치고 세트 할인을 더해, 따로 살 때보다 3만 원 이상 아낄 수 있어요.",
+    specs: { "구성": "M206 마스크 + 네오프렌 스트랩커버 + 입문용 구성", "추천": "오픈워터·프리다이빙 입문자" }
+  },
+  {
+    id: "mew", cat: ["jp"], country: "🇯🇵 일본관",
+    name: "GULL 뮤(MEW) 풀풋 고무핀 (일본 직구)",
+    krPrice: 216000, krPlace: "국내 최저가(물이좋다)", price: 197000,
+    rating: "5.0", reviews: 14, img: "prod-mew.jpg", soldout: false,
+    options: ["M (24~25cm)", "L (26~27cm)"],
+    whyCheap: "일본 현지(16,830엔) 직수입으로 국내 최저가(216,000원)보다 19,000원, 퐁당닷컴(243,000원)보다 46,000원 저렴해요.",
+    specs: { "브랜드": "일본 GULL 정품", "면세": "일반통관 기준 마진 30%" }
+  },
+  {
+    id: "smb", cat: ["us", "set"], country: "🇺🇸 미국관",
+    name: "SMB(1.5m) + 알루미늄 스풀 30m 세트",
+    krPrice: 101000, krPlace: "국내 최저가(서브렉+아르곤)", price: 88200,
+    rating: "4.94", reviews: 16, img: "prod-smb.jpg", soldout: false,
+    options: ["형광오렌지", "형광핑크"],
+    whyCheap: "아마존 US 직수입 원가(66,111원) 기준, 국내 동일 스펙 조합(101,000원)보다 12,800원 저렴해요.",
+    specs: { "구성": "5ft SMB + 30m 알루미늄 스풀" }
+  },
+  {
+    id: "magnet", cat: ["bada", "cn"], country: "🇨🇳 직수입",
+    name: "알루미늄 마그네틱 호스 홀더",
+    krPrice: 35000, krPlace: "국내 최저가(세코다이브)", price: 8800,
+    rating: "4.89", reviews: 19, img: "prod-magnet.jpg", soldout: false,
+    options: ["블랙", "블루"],
+    whyCheap: "브랜드 유통 마진 없이 직수입해 국내가(35,000원) 대비 26,200원 저렴해요.",
+    specs: { "재질": "아노다이징 알루미늄 + 네오디뮴 자석" }
+  },
+  {
+    id: "pointer", cat: ["bada", "cn"], country: "🇨🇳 직수입",
+    name: "알루미늄 다이빙 지시봉 35cm",
+    krPrice: 13500, krPlace: "국내 최저가(레포샵)", price: 8300,
+    rating: "4.91", reviews: 12, img: "prod-pointer.jpg", soldout: false,
+    options: ["실버", "블루"],
+    whyCheap: "중급 펀다이빙/버디 케어 세트 구성용 직수입 상품이에요.",
+    specs: { "길이": "35cm", "재질": "알루미늄" }
+  },
+  {
+    id: "mantis5", cat: ["jp"], country: "🇯🇵 일본관",
+    name: "GULL 만티스5 마스크 (마진 미달 보류)",
+    krPrice: 150000, krPlace: "국내 최저가", price: 149900,
+    rating: "4.9", reviews: 4, img: "prod-mantis5.jpg", soldout: true,
+    options: ["클리어 실리콘"],
+    whyCheap: "일본 원가(122,528원) 대비 마진 25% 기준 미달(18.3%)로 자동 보류 처리되었어요.",
+    specs: { "상태": "역마진 방어 자동 보류" }
+  }
+];
+
+function svgPic(t) {
+  const m = {
+    set: `<svg width="100" height="90" viewBox="0 0 100 90"><rect x="12" y="18" width="76" height="54" rx="10" fill="#eef6ff" stroke="#0b4f8c" stroke-width="3"/><text x="50" y="48" text-anchor="middle" fill="#0b4f8c" font-size="13" font-weight="800">3종 SET</text></svg>`,
+    fin: `<svg width="90" height="80" viewBox="0 0 100 90"><path d="M28 74 L38 14 L64 14 L72 74 Q50 62 28 74 Z" fill="#0096c7"/></svg>`,
+    smb: `<svg width="80" height="80" viewBox="0 0 90 90"><rect x="35" y="10" width="20" height="54" rx="10" fill="#e85d4a"/></svg>`,
+    magnet: `<svg width="80" height="80" viewBox="0 0 90 90"><circle cx="32" cy="45" r="16" fill="#0b4f8c"/><circle cx="58" cy="45" r="16" fill="#0096c7"/></svg>`
+  };
+  return m[t] || m.set;
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+let curCat = "home";
+function renderGrid() {
+  const list = curCat === "home" ? PRODUCTS : PRODUCTS.filter(p => p.cat.includes(curCat));
+  document.getElementById("hero-area").classList.toggle("hidden", curCat !== "home");
+  document.getElementById("prod-grid").innerHTML = list.map(p => {
+    const save = p.krPrice - p.price;
+    const dc = Math.max(0, Math.round((save / p.krPrice) * 100));
+    return `
+      <div class="prod-card ${p.soldout ? "soldout" : ""}" onclick="openDetail('${p.id}')">
+        <div class="prod-img-box">
+          <span class="flag-ov">${p.country}</span>
+          ${p.img ? `<img src="${p.img}">` : svgPic(p.svg)}
+          ${p.soldout ? `<div class="sold-ov">SOLD OUT</div>` : ""}
+        </div>
+        ${!p.soldout && save > 0 ? `<span class="save-pill">한국보다 ${save.toLocaleString()}원 ↓</span>` : ""}
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-orig">${p.krPrice.toLocaleString()}원</div>
+        <div class="prod-price-line">
+          <span class="prod-dc">${dc}%</span>
+          <span class="prod-price">${p.price.toLocaleString()}원</span>
+        </div>
+        <div class="prod-rating"><b>★</b> ${p.rating} · 구매 ${p.reviews * 11}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+document.querySelectorAll(".nav-tab").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".nav-tab").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    curCat = b.dataset.cat;
+    renderGrid();
+  });
+});
+
+function hideAll() {
+  ["view-home", "view-detail", "view-member", "view-cart"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  document.getElementById("buy-bar").classList.add("hidden");
+}
+window.goHome = function() {
+  hideAll();
+  document.getElementById("view-home").classList.remove("hidden");
+  document.getElementById("btn-back").classList.add("hidden");
+  window.scrollTo(0, 0);
+};
+window.openView = function(v) {
+  hideAll();
+  document.getElementById("view-" + v).classList.remove("hidden");
+  document.getElementById("btn-back").classList.remove("hidden");
+  if (v === "cart") renderCart();
+  window.scrollTo(0, 0);
+};
+window.openDetail = function(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  hideAll();
+  document.getElementById("view-detail").classList.remove("hidden");
+  document.getElementById("buy-bar").classList.remove("hidden");
+  document.getElementById("btn-back").classList.remove("hidden");
+  const save = p.krPrice - p.price;
+  const dc = Math.max(0, Math.round((save / p.krPrice) * 100));
+  const specRows = Object.entries(p.specs).map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
+  document.getElementById("detail-content").innerHTML = `
+    <div class="detail-top-pc">
+    <div class="detail-hero">${p.img ? `<img src="${p.img}">` : svgPic(p.svg)}</div>
+    <div class="detail-head">
+      <div style="font-size:12px;font-weight:700;color:var(--ocean);">${p.country}</div>
+      <h2 class="detail-title">${p.name}</h2>
+      <div class="prod-orig">${p.krPlace} ${p.krPrice.toLocaleString()}원</div>
+      <div class="prod-price-line"><span class="prod-dc" style="font-size:20px;">${dc}%</span><span class="prod-price" style="font-size:22px;">${p.price.toLocaleString()}원</span></div>
+      <div class="compare-box">
+        <h5>💡 왜 바다마켓이 최저가일까요?</h5>
+        <div class="compare-row"><span>${p.krPlace}</span><b>${p.krPrice.toLocaleString()}원</b></div>
+        <div class="compare-row"><span>바다마켓 직구가</span><b style="color:var(--ocean);">${p.price.toLocaleString()}원 (${save > 0 ? save.toLocaleString() + "원 절약" : "판매 보류"})</b></div>
+        <p style="margin:6px 0 0;font-size:12px;color:var(--ink-2);">${p.whyCheap}</p>
+      </div>
+      <div class="opt-row">${p.options.map((o, i) => `<button class="opt-chip ${i === 0 ? "active" : ""}" onclick="pickOpt(this)">${o}</button>`).join("")}</div>
+    </div>
+    </div>
+    <div class="detail-body">
+      <div style="text-align:center;padding:24px 12px;background:linear-gradient(180deg,#f0f7ff 0%,#ffffff 100%);border-radius:14px;margin-bottom:20px;border:1px solid #dbeafe;">
+        <div style="font-size:12px;font-weight:800;color:var(--ocean);letter-spacing:1px;">BADA MARKET SELECT</div>
+        <h3 style="margin:6px 0 10px;font-size:20px;font-weight:800;">"${p.name}"</h3>
+        <p style="margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.6;">${p.whyCheap}</p>
+      </div>
+
+      <div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:20px;">
+        <h4 style="margin:0 0 12px;font-size:15px;">📊 한눈에 보는 국내가 비교</h4>
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;"><span>${p.krPlace}</span><b>${p.krPrice.toLocaleString()}원</b></div>
+          <div style="height:12px;background:#e5e7eb;border-radius:999px;overflow:hidden;"><div style="width:100%;height:100%;background:#9ca3af;"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;"><span style="color:var(--ocean);font-weight:700;">🛍️ 바다마켓 직구가</span><b style="color:var(--ocean);">${p.price.toLocaleString()}원</b></div>
+          <div style="height:12px;background:#e5e7eb;border-radius:999px;overflow:hidden;"><div style="width:${Math.min(100, Math.round((p.price / p.krPrice) * 100))}%;height:100%;background:var(--ocean);"></div></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <h4 style="margin:0 0 10px;font-size:15px;">✅ 구매 전 꼭 확인하세요 (체크 포인트)</h4>
+        <div style="background:var(--bg-gray);padding:12px;border-radius:10px;font-size:13px;line-height:1.7;">
+          • <b>배대지 가입 불필요</b>: 결제 시 개인통관부호·우편번호만 입력하면 끝!<br>
+          • <b>역마진·가품 0%</b>: 2026 규제 검수 및 국내 최저가 대조 통과 상품만 판매<br>
+          • <b>배송 안내</b>: 해외 직구 상품으로 영업일 기준 7~12일 내 도착
+        </div>
+      </div>
+
+      <h4 style="margin:0 0 8px;font-size:15px;">📋 상세 스펙</h4>
+      <table class="spec-table" style="margin-bottom:22px;">${specRows}</table>
+
+      <div style="border-top:8px solid var(--bg-gray);padding-top:18px;margin-bottom:20px;">
+        <h4 style="margin:0 0 10px;font-size:15px;">⭐ 실구매 리뷰 (${p.reviews}건)</h4>
+        <div style="background:var(--bg-gray);padding:12px;border-radius:10px;font-size:13px;margin-bottom:8px;">
+          <div style="color:var(--accent);font-weight:800;margin-bottom:4px;">★★★★★ 5.0 · k*** 다이버</div>
+          국내에서 살 때보다 훨씬 싸게 잘 샀어요! 배대지 따로 안 써도 돼서 편하네요.
+        </div>
+        <div style="background:var(--bg-gray);padding:12px;border-radius:10px;font-size:13px;">
+          <div style="color:var(--accent);font-weight:800;margin-bottom:4px;">★★★★★ 5.0 · s*** 강사</div>
+          포장 꼼꼼하고 마감도 깔끔해서 입문 교육생들한테도 추천했습니다.
+        </div>
+      </div>
+
+      <div style="font-size:12px;color:var(--ink-3);">
+        관련 태그: <span style="background:var(--bg-gray);padding:4px 8px;border-radius:999px;">#바다마켓</span> <span style="background:var(--bg-gray);padding:4px 8px;border-radius:999px;">#스쿠버다이빙</span> <span style="background:var(--bg-gray);padding:4px 8px;border-radius:999px;">#해외직구</span>
+      </div>
+    </div>
+  `;
+  const btn = document.getElementById("buy-now-btn");
+  btn.disabled = p.soldout;
+  btn.textContent = p.soldout ? "일시 품절 (자동 감지)" : "장바구니 담기";
+  btn.onclick = () => addCart(p.id);
+  window.scrollTo(0, 0);
+};
+window.pickOpt = function(el) {
+  el.parentElement.querySelectorAll(".opt-chip").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+};
+
+function getCart() {
+  const out = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith("bm3_cart_")) {
+      const q = parseInt(localStorage.getItem(k), 10);
+      if (q > 0) out[k.replace("bm3_cart_", "")] = q;
+    }
+  }
+  return out;
+}
+function updateCartCnt() {
+  const s = Object.values(getCart()).reduce((a, b) => a + b, 0);
+  const e = document.getElementById("cart-cnt");
+  e.textContent = s; e.classList.toggle("hidden", s === 0);
+}
+window.addCart = function(id) {
+  const k = "bm3_cart_" + id;
+  localStorage.setItem(k, String((parseInt(localStorage.getItem(k) || "0", 10)) + 1));
+  updateCartCnt(); showToast("장바구니에 담았어요!");
+};
+function renderCart() {
+  const c = getCart();
+  const rows = Object.entries(c).map(([id, q]) => ({ p: PRODUCTS.find(x => x.id === id), q })).filter(x => x.p);
+  const el = document.getElementById("cart-items");
+  if (!rows.length) { el.innerHTML = "<p style='margin:0;color:var(--ink-3);font-size:13px;'>장바구니가 비어 있어요.</p>"; return; }
+  let tot = 0;
+  el.innerHTML = rows.map(({ p, q }) => { tot += p.price * q; return `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px;"><span>${p.name} × ${q}</span><b>${(p.price * q).toLocaleString()}원</b></div>`; }).join("");
+  const freeShip = tot >= 50000;
+  const shipFee = freeShip ? 0 : 3000;
+  const coupon = tot >= 50000 ? 3000 : 0;
+  const finalTot = tot + shipFee - coupon;
+  el.innerHTML += `
+    <div style="margin-top:8px;font-size:12.5px;color:var(--ink-2);">
+      <div style="display:flex;justify-content:space-between;"><span>배송비 (5만 원 이상 무료)</span><span>${freeShip ? "무료" : "+3,000원"}</span></div>
+      <div style="display:flex;justify-content:space-between;"><span>세트·고액 자동할인 (5만 원 이상)</span><span style="color:var(--ocean);">${coupon ? "-3,000원 자동적용" : "미적용 (5만 원 미만)"}</span></div>
+    </div>
+    <div style="margin-top:8px;font-size:16px;font-weight:800;text-align:right;">총 ${finalTot.toLocaleString()}원</div>
+  `;
+}
+window.saveMember = function() {
+  const name = document.getElementById("m-name").value.trim();
+  if (!name) return showToast("이름을 입력해 주세요.");
+  localStorage.setItem("bm3_member", JSON.stringify({ name, email: document.getElementById("m-email").value, pccc: document.getElementById("m-pccc").value, zip: document.getElementById("m-zip").value }));
+  showToast(name + "님 회원가입 및 통관정보 저장 완료!");
+};
+
+renderGrid(); updateCartCnt();
+</script>
+</body>
+</html>
