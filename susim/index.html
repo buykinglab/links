@@ -211,16 +211,14 @@
   .wm {
     position: absolute; right: 8px; bottom: 8px; z-index: 3; pointer-events: none;
     display: flex; align-items: center; justify-content: center;
-    padding: 4px 7px; border-radius: 999px;
-    background: rgba(7,23,38,.66);
-    box-shadow: 0 1px 3px rgba(7,23,38,.18);
+    padding: 0; background: transparent;
   }
-  .wm img.wm-i { height: 20px; width: auto; max-width: none; padding: 0; object-fit: contain; display: none; }
+  .wm img.wm-i { height: 15px; width: auto; max-width: none; padding: 0; object-fit: contain; display: none; opacity: .38; filter: drop-shadow(0 0 2px rgba(255,255,255,.9)); }
   .wm.has-img img.wm-i { display: block; }
   .wm.has-img .wm-t { display: none; }
   .wm-t {
     font-family: var(--cond); font-size: 8.5px; font-weight: 600; letter-spacing: .2em;
-    color: #fff; text-transform: uppercase;
+    color: rgba(7,23,38,.42); text-transform: uppercase;
   }
   .ck-ico { display: inline-flex; vertical-align: -2px; margin-right: 4px; }
   .ck-ico svg { width: 12px; height: 12px; }
@@ -564,8 +562,8 @@
     .logo-div { height: 18px; }
     .logo-ko { font-size: 13px; }
     .hero-mark { height: 38px; margin-bottom: 18px; }
-    .wm { padding: 3px 6px; }
-    .wm img.wm-i { height: 17px; }
+    .wm { padding: 0; right: 7px; bottom: 7px; }
+    .wm img.wm-i { height: 13px; }
     .search { display: none; }
     .ico.search-ico { display: flex; }
     .catbar { top: 64px; }
@@ -1302,7 +1300,7 @@ const $ = id => document.getElementById(id);
 
 /* 사진 워터마크: logo-white.png(흰 로고)를 다크 캡슐에 얹고, 없으면 텍스트 마크 */
 function wm() {
-  return `<span class="wm"><img class="wm-i" src="logo-white.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><span class="wm-t">SUSIM</span></span>`;
+  return `<span class="wm"><img class="wm-i" src="logo-header.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><span class="wm-t">SUSIM</span></span>`;
 }
 
 function showToast(msg) {
