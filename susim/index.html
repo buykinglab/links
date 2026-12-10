@@ -390,7 +390,7 @@
   .btn-ask:hover { border-color: var(--cobalt); color: var(--cobalt); }
   .d-notes { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 16px; }
   .d-note { display: flex; gap: 9px; font-size: 11.5px; color: var(--ink-2); line-height: 1.6; margin-bottom: 7px; }
-  .d-note b { font-weight: 600; color: var(--ink); min-width: 42px; display: inline-block; }
+  .d-note b { font-weight: 600; color: var(--ink); min-width: 54px; display: inline-block; }
   .nw { white-space: nowrap; }
   .d-note span { word-break: keep-all; overflow-wrap: break-word; line-height: 1.7; }
 
@@ -881,7 +881,7 @@
       <input type="checkbox" id="kr-toggle" onchange="setKrState(this.checked)">
       <div>
         <label for="kr-toggle">국내배송 상품 노출</label>
-        <p>끄면 쇼핑몰에서 <b>⚡ 국내배송 (1~2일)</b> 탭과 국내 재고 4종이 목록·검색·장바구니 집계에서 모두 빠집니다. 운영 매니저의 같은 스위치와 연결되며, 주소 끝에 <b>?kr=0</b> 또는 <b>?kr=1</b>을 붙여도 바뀝니다.</p>
+        <p>끄면 쇼핑몰에서 <b>⚡ 국내배송 (1~2일)</b> 탭과 국내 재고 4종이 목록·검색·장바구니 집계에서 모두 빠집니다. 운영 매니저와 같은 키(<b>susim_kr_on</b>)를 쓰고, 주소 끝에 <b>?kr=0</b> 또는 <b>?kr=1</b>을 붙여도 바뀝니다. 값은 이 브라우저에만 저장됩니다.</p>
       </div>
     </div>
   </div>
@@ -2949,6 +2949,9 @@ function productCustoms(p, unit) {
    우선순위: 주소의 ?kr=0·?kr=1 → 저장값 → 기본 ON
    ───────────────────────────────────────────── */
 const KR_KEY = "susim_kr_on";
+/* 국내배송 상품 기본 노출값. 무재고 직구로 전환해 모든 손님에게 숨기려면 이 값을 false로 바꿔 배포합니다.
+   (방문자 브라우저마다 값이 따로 저장되므로, 화면의 스위치·?kr= 는 그 브라우저에만 적용됩니다.) */
+const KR_DEFAULT = true;
 function readKrFlag() {
   try {
     const q = new URLSearchParams(location.search).get("kr");
@@ -2958,7 +2961,7 @@ function readKrFlag() {
     const v = localStorage.getItem(KR_KEY);
     if (v === "0" || v === "1") return v === "1";
   } catch (e) {}
-  return true;
+  return KR_DEFAULT;
 }
 let KR_SHOWN = readKrFlag();
 function visibleProducts() { return PRODUCTS.filter(p => KR_SHOWN || !p.domestic); }
