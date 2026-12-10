@@ -2580,7 +2580,7 @@ window.openDetail = function (id) {
         </div>
 
         ${groups}
-        <div class="selected-line">선택 · <b id="sel-line">${esc(optSummary(p, DETAIL.sel))}</b></div>
+        ${(p.optionGroups && p.optionGroups.length) ? `<div class="selected-line">선택 · <b id="sel-line">${esc(optSummary(p, DETAIL.sel))}</b></div>` : ""}
 
         <div class="d-cta">
           <button class="btn-buy" id="buy-btn" ${p.soldout ? "disabled" : ""}>${p.soldout ? "일시 품절 · 재입고 예정" : "장바구니 담기"}</button>
@@ -2689,7 +2689,7 @@ window.pickOpt = function (el) {
   el.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
   el.classList.add("active");
   DETAIL.sel[gi] = ii;
-  $("sel-line").textContent = optSummary(DETAIL.p, DETAIL.sel);
+  if ($("sel-line")) $("sel-line").textContent = optSummary(DETAIL.p, DETAIL.sel);
 
   const pb = priceBits(DETAIL.p, DETAIL.sel);
   const numEl = $("d-price-num"), offEl = $("d-off"), saveEl = $("d-save-line");
@@ -2726,7 +2726,7 @@ window.pickThumb = function (el) {
     if (idx >= 0) {
       DETAIL.sel[gi] = idx;
       document.querySelectorAll(`.chips[data-group="${gi}"] .chip`).forEach((c, ci) => c.classList.toggle("active", ci === idx));
-      $("sel-line").textContent = optSummary(p, DETAIL.sel);
+      if ($("sel-line")) $("sel-line").textContent = optSummary(p, DETAIL.sel);
     }
   });
   document.querySelectorAll(".color-cell").forEach(c => c.classList.toggle("active", c.dataset.src === src));
