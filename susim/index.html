@@ -806,14 +806,15 @@ const PRODUCTS = [
     krPrice: 100900, krPlace: "국내 최저 개별 합산가", price: 64900,
     img: "prod-set-basic.jpg", soldout: false,
     optionGroups: [
-      { name: "세트 컬러", type: "color", items: [
-        { label: "블루", img: "prod-m206.jpg", hex: "#7fb3dd" },
-        { label: "블랙", img: "prod-m206-black.jpg", hex: "#1b1e23" }
+      { name: "M206 마스크 색상 선택 (케이스·스트랩커버 블랙, 스노클 민트 고정)", type: "color", compKey: "mask", items: [
+        { label: "스카이 블루", img: "prod-set-basic.jpg", compImg: "prod-m206.jpg", hex: "#7fb3dd" },
+        { label: "실버", img: "prod-set-basic-silver.jpg", compImg: "prod-m206-silver.jpg", hex: "#c9ccd1" },
+        { label: "레드", img: "prod-set-basic-red.jpg", compImg: "prod-m206-red.jpg", hex: "#c8453f" }
       ]}
     ],
-    thumbs: ["prod-set-basic.jpg", "prod-m206.jpg", "prod-case.jpg", "prod-strapcover.jpg", "prod-snorkel.jpg"],
+    thumbs: ["prod-set-basic.jpg", "prod-set-basic-silver.jpg", "prod-set-basic-red.jpg", "prod-case.jpg", "prod-strapcover.jpg", "prod-snorkel.jpg"],
     components: [
-      { img: "prod-m206.jpg", name: "M206 알루미늄 마스크", role: "4.0mm 강화유리 · 액상 실리콘 스커트" },
+      { compKey: "mask", img: "prod-m206.jpg", name: "M206 알루미늄 마스크", role: "4.0mm 강화유리 · 액상 실리콘 스커트" },
       { img: "prod-case.jpg", name: "EVA 하드케이스", role: "마스크를 눌림과 스크래치에서 보호" },
       { img: "prod-strapcover.jpg", name: "네오프렌 스트랩 커버", role: "뒷머리 눌림과 머리카락 걸림을 줄임" },
       { img: "prod-snorkel.jpg", name: "실리콘 건식 스노클", role: "입수 시 상단 밸브가 닫히는 드라이탑" }
@@ -840,16 +841,20 @@ const PRODUCTS = [
     krPrice: 74000, krPlace: "국내 최저 개별 합산가", price: 36900,
     img: "prod-set-bag.jpg", soldout: false,
     optionGroups: [
+      { name: "파라코드 스트랩 색상 선택 (메쉬백 블랙, 스냅볼트 스텐 고정)", type: "color", compKey: "strap", items: [
+        { label: "라임", img: "prod-set-bag.jpg", compImg: "prod-paracord.jpg", hex: "#9ac93a" },
+        { label: "블루", img: "prod-set-bag-blue.jpg", compImg: "prod-paracord-blue.jpg", hex: "#2f6fa8" }
+      ]},
       { name: "메쉬백 사이즈", type: "text", items: [
         { label: "S · 소품용" },
         { label: "M · 중형", note: "기본" },
         { label: "L · 대형 풀장비" }
       ]}
     ],
-    thumbs: ["prod-set-bag.jpg", "prod-meshbag.jpg", "prod-paracord.jpg", "prod-snap.jpg"],
+    thumbs: ["prod-set-bag.jpg", "prod-set-bag-blue.jpg", "prod-meshbag.jpg", "prod-paracord.jpg", "prod-paracord-blue.jpg", "prod-snap.jpg"],
     components: [
       { img: "prod-meshbag.jpg", name: "사각 메쉬 망가방", role: "상단 지퍼 · 양쪽 D링 · 사각 박스형" },
-      { img: "prod-paracord.jpg", name: "투톤 파라코드 스트랩", role: "550 파라코드 8줄 직조 어깨끈" },
+      { compKey: "strap", img: "prod-paracord.jpg", name: "투톤 파라코드 스트랩", role: "550 파라코드 8줄 직조 어깨끈" },
       { img: "prod-snap.jpg", name: "316 스냅볼트 2개", role: "염수에 강한 316 스테인리스" }
     ],
     detailImgs: [
@@ -874,14 +879,14 @@ const PRODUCTS = [
     krPrice: 107000, krPlace: "국내 최저 개별 합산가", price: 84900,
     img: "prod-set-safety.jpg", soldout: false,
     optionGroups: [
-      { name: "SMB 컬러", type: "color", items: [
-        { label: "형광 오렌지", img: "prod-set-safety.jpg", hex: "#f0672a" },
-        { label: "형광 핑크", img: "prod-set-safety-pink.jpg", hex: "#ee3d7a" }
+      { name: "SMB 부이 색상 선택 (30m 스풀 블랙, 스냅 스텐 고정)", type: "color", compKey: "smb", items: [
+        { label: "형광 오렌지", img: "prod-set-safety.jpg", compImg: "prod-smb-buoy.jpg", hex: "#f0672a" },
+        { label: "형광 핑크", img: "prod-set-safety-pink.jpg", compImg: "prod-smb-buoy-pink.jpg", hex: "#ee3d7a" }
       ]}
     ],
     thumbs: ["prod-set-safety.jpg", "prod-set-safety-pink.jpg", "prod-smb.jpg", "prod-smb-spool.jpg", "prod-snap.jpg"],
     components: [
-      { img: "prod-smb-buoy.jpg", name: "SMB 1.5m", role: "수면 위치를 알리는 형광 부이" },
+      { compKey: "smb", img: "prod-smb-buoy.jpg", name: "SMB 1.5m", role: "수면 위치를 알리는 형광 부이" },
       { img: "prod-smb-spool.jpg", name: "알루미늄 스풀 30m", role: "장갑 낀 채로도 감기는 와이드 핸들" },
       { img: "prod-snap.jpg", name: "316 볼트스냅", role: "SMB와 스풀을 장비에 고정" }
     ],
@@ -914,7 +919,7 @@ const PRODUCTS = [
       ]},
       { name: "구성", type: "text", items: [
         { label: "단품" },
-        { label: "EVA 하드케이스 포함", note: "+9,900원" }
+        { label: "EVA 하드케이스 포함", note: "+9,900원", add: 9900 }
       ]}
     ],
     thumbs: ["prod-m206.jpg", "prod-m206-side.jpg", "prod-m206-silver.jpg", "prod-m206-red.jpg"],
@@ -941,10 +946,10 @@ const PRODUCTS = [
     krPrice: 39000, krPlace: "국내 시세", price: 19800,
     img: "prod-meshbag.jpg", soldout: false,
     optionGroups: [
-      { name: "사이즈", type: "text", items: [
-        { label: "S · 소품용" },
-        { label: "M · 중형", note: "기본" },
-        { label: "L · 대형 풀장비" }
+      { name: "사이즈", type: "text", def: 1, items: [
+        { label: "S · 컴팩트 (50cm)", note: "-3,000원", add: -3000 },
+        { label: "M · 표준 (65cm)", note: "기본" },
+        { label: "L · 풀장비 (80cm)", note: "+5,000원", add: 5000 }
       ]}
     ],
     thumbs: ["prod-meshbag.jpg"],
@@ -1245,8 +1250,8 @@ const PRODUCTS = [
     optionGroups: [
       { name: "용량", type: "text", items: [
         { label: "20L · 기본" },
-        { label: "10L", note: "-4,000원" },
-        { label: "30L", note: "+5,000원" }
+        { label: "10L", note: "-4,000원", add: -4000 },
+        { label: "30L", note: "+5,000원", add: 5000 }
       ]}
     ],
     thumbs: ["prod-kr-drybag.jpg"],
@@ -1526,6 +1531,31 @@ window.back = function () {
    ───────────────────────────────────────────── */
 let DETAIL = { p: null, sel: [] };
 
+/* 옵션 가격: items[].add 가 붙은 옵션만 금액에 더하거나 뺀다 */
+function optAdd(p, sel) {
+  let add = 0;
+  (p.optionGroups || []).forEach((g, gi) => {
+    const it = g.items[sel[gi]];
+    if (it && Number(it.add)) add += Number(it.add);
+  });
+  return add;
+}
+function unitPrice(p, sel) { return Math.max(0, Number(p.price) + optAdd(p, sel)); }
+function priceBits(p, sel) {
+  const unit = unitPrice(p, sel);
+  const save = p.krPrice - unit;
+  const dc = Math.max(0, Math.round((save / p.krPrice) * 100));
+  return { unit, save, dc };
+}
+function saveLineText(p, unit) {
+  if (p.soldout) return "일시 품절 · 재입고 예정";
+  if (p.domestic) return "국내배송 1~2일 · 5만 원 이상 무료배송";
+  return `국내 시세 대비 ${won(p.krPrice - unit)}원 절약 · 배송비는 무게·부피로 자동 산정`;
+}
+function defaultSel(p) {
+  return (p.optionGroups || []).map(g => (typeof g.def === "number" ? g.def : 0));
+}
+
 function optSummary(p, sel) {
   return (p.optionGroups || []).map((g, gi) => {
     const it = g.items[sel[gi]];
@@ -1542,10 +1572,9 @@ window.openDetail = function (id) {
   document.body.classList.add("has-buybar");
 
   DETAIL.p = p;
-  DETAIL.sel = (p.optionGroups || []).map(() => 0);
+  DETAIL.sel = defaultSel(p);
 
-  const save = p.krPrice - p.price;
-  const dc = Math.max(0, Math.round((save / p.krPrice) * 100));
+  const { unit, dc } = priceBits(p, DETAIL.sel);
   const heroSrc = p.img;
   const thumbs = (p.thumbs && p.thumbs.length ? p.thumbs : [p.img]).filter(Boolean);
 
@@ -1554,7 +1583,7 @@ window.openDetail = function (id) {
       <div class="opt-label">${esc(g.name)} <span>${g.items.length}가지</span></div>
       <div class="chips" data-group="${gi}">
         ${g.items.map((it, ii) => `
-          <button class="chip ${ii === 0 ? "active" : ""}" data-g="${gi}" data-i="${ii}" onclick="pickOpt(this)">
+          <button class="chip ${ii === DETAIL.sel[gi] ? "active" : ""}" data-g="${gi}" data-i="${ii}" onclick="pickOpt(this)">
             ${g.type === "color" && it.hex ? `<i style="background:${it.hex}"></i>` : ""}
             ${esc(it.label)}${it.note ? ` <em>${esc(it.note)}</em>` : ""}
           </button>`).join("")}
@@ -1586,7 +1615,7 @@ window.openDetail = function (id) {
       <div class="comp-grid">
         ${p.components.map((c, i) => `
           <div class="comp-cell">
-            <div class="comp-cell-img"><img src="${c.img}" alt="${esc(c.name)}" loading="lazy">${wm()}</div>
+            <div class="comp-cell-img"><img data-comp="${esc(c.compKey || "")}" src="${c.img}" alt="${esc(c.name)}" loading="lazy">${wm()}</div>
             <div class="comp-cell-no">${String(i + 1).padStart(2, "0")}</div>
             <div class="comp-cell-name">${esc(c.name)}</div>
             <div class="comp-cell-role">${esc(c.role)}</div>
@@ -1636,10 +1665,10 @@ window.openDetail = function (id) {
         <div class="d-price">
           <div class="orig">${esc(p.krPlace)} ${won(p.krPrice)}원</div>
           <div class="d-price-row">
-            ${dc > 0 ? `<span class="off">${dc}%</span>` : ""}
-            <span class="price">${won(p.price)}</span><span class="price-unit">원</span>
+            <span class="off" id="d-off"${dc > 0 ? "" : ' style="display:none"'}>${dc}%</span>
+            <span class="price" id="d-price-num">${won(unit)}</span><span class="price-unit">원</span>
           </div>
-          ${p.soldout ? `<div class="save-line">일시 품절 · 재입고 예정</div>` : `<div class="save-line">${p.domestic ? "국내배송 1~2일 · 5만 원 이상 무료배송" : `국내 시세 대비 ${won(save)}원 절약 · 배송비는 무게·부피로 자동 산정`}</div>`}
+          <div class="save-line" id="d-save-line">${esc(saveLineText(p, unit))}</div>
         </div>
 
         ${groups}
@@ -1681,8 +1710,8 @@ window.openDetail = function (id) {
             <div class="bar"><i style="width:100%"></i></div>
           </div>
           <div class="cmp-row">
-            <div class="cmp-top"><span class="mi">수심마켓 직구가</span><b>${won(p.price)}원</b></div>
-            <div class="bar"><i class="o" style="width:${Math.min(100, Math.round((p.price / p.krPrice) * 100))}%"></i></div>
+            <div class="cmp-top"><span class="mi">수심마켓 직구가</span><b id="d-cmp-price">${won(unit)}원</b></div>
+            <div class="bar"><i class="o" id="d-cmp-bar" style="width:${Math.min(100, Math.round((unit / p.krPrice) * 100))}%"></i></div>
           </div>
           <p>${esc(p.whyCheap)}</p>
         </div>
@@ -1723,7 +1752,7 @@ window.openDetail = function (id) {
   if (btn && !p.soldout) btn.onclick = () => addCart(p.id);
 
   $("buy-name").textContent = p.name;
-  $("buy-price").textContent = won(p.price) + "원";
+  $("buy-price").textContent = won(unit) + "원";
   const bb = $("buy-now-btn");
   bb.disabled = p.soldout;
   bb.textContent = p.soldout ? "일시 품절 · 재입고 예정" : "장바구니 담기";
@@ -1752,11 +1781,24 @@ window.pickOpt = function (el) {
   DETAIL.sel[gi] = ii;
   $("sel-line").textContent = optSummary(DETAIL.p, DETAIL.sel);
 
+  const pb = priceBits(DETAIL.p, DETAIL.sel);
+  const numEl = $("d-price-num"), offEl = $("d-off"), saveEl = $("d-save-line");
+  if (numEl) numEl.textContent = won(pb.unit);
+  if (offEl) { offEl.textContent = pb.dc + "%"; offEl.style.display = pb.dc > 0 ? "" : "none"; }
+  if (saveEl) saveEl.textContent = saveLineText(DETAIL.p, pb.unit);
+  if ($("buy-price")) $("buy-price").textContent = won(pb.unit) + "원";
+  if ($("d-cmp-price")) $("d-cmp-price").textContent = won(pb.unit) + "원";
+  if ($("d-cmp-bar")) $("d-cmp-bar").style.width = Math.min(100, Math.round((pb.unit / DETAIL.p.krPrice) * 100)) + "%";
+
   const g = DETAIL.p.optionGroups[gi];
   const item = g.items[ii];
   if (g.type === "color" && item && item.img) {
     setHero(item.img);
     document.querySelectorAll(".color-cell").forEach(c => c.classList.toggle("active", c.dataset.src === item.img));
+    if (g.compKey && item.compImg) {
+      const comp = document.querySelector('.comp-cell-img img[data-comp="' + g.compKey + '"]');
+      if (comp && comp.getAttribute("src") !== item.compImg) comp.setAttribute("src", item.compImg);
+    }
   }
 };
 
@@ -1825,29 +1867,57 @@ function updateCartCnt() {
   e.textContent = s;
   e.classList.toggle("hidden", s === 0);
 }
+/* 옵션 가격이 붙는 상품은 선택 조합마다 장바구니 줄을 따로 둔다 */
+function hasPricedOptions(p) {
+  return (p.optionGroups || []).some(g => g.items.some(it => Number(it.add)));
+}
+function lineKey(p, sel) {
+  return hasPricedOptions(p) ? p.id + "~" + sel.join("-") : p.id;
+}
+function productOfKey(key) {
+  const direct = PRODUCTS.find(x => x.id === key);
+  if (direct) return direct;
+  const base = key.split("~")[0];
+  return PRODUCTS.find(x => x.id === base);
+}
+function unitPriceOfKey(p, key) {
+  const raw = localStorage.getItem("bm3_sel_" + key);
+  if (raw) {
+    try {
+      const sel = JSON.parse(raw);
+      if (Array.isArray(sel)) return unitPrice(p, sel);
+    } catch (e) {}
+  }
+  return Number(p.price);
+}
+
 window.addCart = function (id) {
   const p = PRODUCTS.find(x => x.id === id);
   if (!p || p.soldout) return;
-  const k = "bm3_cart_" + id;
+  const sel = (DETAIL && DETAIL.p && DETAIL.p.id === id) ? DETAIL.sel : defaultSel(p);
+  const k = "bm3_cart_" + lineKey(p, sel);
   localStorage.setItem(k, String((parseInt(localStorage.getItem(k) || "0", 10)) + 1));
-  if (DETAIL && DETAIL.p && DETAIL.p.id === id) {
-    localStorage.setItem("bm3_opt_" + id, optSummary(p, DETAIL.sel));
-  }
+  localStorage.setItem("bm3_opt_" + lineKey(p, sel), optSummary(p, sel));
+  localStorage.setItem("bm3_sel_" + lineKey(p, sel), JSON.stringify(sel));
   updateCartCnt();
-  const opt = localStorage.getItem("bm3_opt_" + id);
+  const opt = optSummary(p, sel);
   showToast(opt ? "장바구니에 담았어요 · " + opt : "장바구니에 담았어요");
 };
 
-window.removeCart = function (id) {
-  localStorage.removeItem("bm3_cart_" + id);
-  localStorage.removeItem("bm3_opt_" + id);
+window.removeCart = function (key) {
+  localStorage.removeItem("bm3_cart_" + key);
+  localStorage.removeItem("bm3_opt_" + key);
+  localStorage.removeItem("bm3_sel_" + key);
   updateCartCnt();
   renderCart();
 };
 
 function renderCart() {
   const c = getCart();
-  const rows = Object.entries(c).map(([id, q]) => ({ p: PRODUCTS.find(x => x.id === id), q })).filter(x => x.p);
+  const rows = Object.entries(c).map(([key, q]) => {
+    const p = productOfKey(key);
+    return p ? { key, p, q, unit: unitPriceOfKey(p, key) } : null;
+  }).filter(Boolean);
   const el = $("cart-items");
   const tot = $("cart-totals");
   const lede = $("cart-lede");
@@ -1863,14 +1933,14 @@ function renderCart() {
   }
 
   let sum = 0;
-  el.innerHTML = rows.map(({ p, q }) => {
-    sum += p.price * q;
-    const opt = localStorage.getItem("bm3_opt_" + p.id);
+  el.innerHTML = rows.map(({ key, p, q, unit }) => {
+    sum += unit * q;
+    const opt = localStorage.getItem("bm3_opt_" + key);
     return `<div class="cart-item">
       <div class="th"><img src="${p.img}" alt=""></div>
       <div class="nm">${esc(p.name)}<small>${opt ? esc(opt) + " · " : ""}수량 ${q}</small></div>
-      <div class="pr">${won(p.price * q)}원</div>
-      <button class="rm" onclick="removeCart('${p.id}')" aria-label="삭제">×</button>
+      <div class="pr">${won(unit * q)}원</div>
+      <button class="rm" onclick="removeCart('${key}')" aria-label="삭제">×</button>
     </div>`;
   }).join("");
 
@@ -1878,8 +1948,8 @@ function renderCart() {
   const krRows = rows.filter(r => r.p.domestic);
   const inRows = rows.filter(r => !r.p.domestic);
 
-  const krSum = krRows.reduce((a, r) => a + r.p.price * r.q, 0);
-  const inSum = inRows.reduce((a, r) => a + r.p.price * r.q, 0);
+  const krSum = krRows.reduce((a, r) => a + r.unit * r.q, 0);
+  const inSum = inRows.reduce((a, r) => a + r.unit * r.q, 0);
   const krFree = krSum >= 50000;
   const krShip = krRows.length ? (krFree ? 0 : 3000) : 0;
 
