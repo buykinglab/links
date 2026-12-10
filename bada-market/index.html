@@ -1449,11 +1449,23 @@ function jumpList(cat) {
   curCat = cat;
   document.querySelectorAll(".cat").forEach(x => x.classList.toggle("active", x.dataset.cat === cat));
   renderGrid();
-  const top = $("catbar").getBoundingClientRect().top + window.scrollY - 58;
-  window.scrollTo({ top: top, behavior: "smooth" });
+  if (syncHero()) {
+    const top = $("catbar").getBoundingClientRect().top + window.scrollY - 58;
+    window.scrollTo({ top: top, behavior: "smooth" });
+  } else {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+/* 카테고리를 고르거나 검색어가 있으면 히어로·안내 배너를 감춰 상품 목록이 바로 보이게 한다 */
+function syncHero() {
+  const show = curCat === "home" && !curQuery;
+  document.querySelectorAll(".hero, .trust").forEach(el => { el.style.display = show ? "" : "none"; });
+  return show;
 }
 
 function renderGrid() {
+  syncHero();
   let list = curCat === "home" ? PRODUCTS : PRODUCTS.filter(p => p.cat.includes(curCat));
   if (curQuery) {
     list = list.filter(p => (p.name + " " + p.country + " " + (p.sub || "")).toLowerCase().includes(curQuery));
@@ -1496,6 +1508,7 @@ document.querySelectorAll(".cat").forEach(b => {
     b.classList.add("active");
     curCat = b.dataset.cat;
     renderGrid();
+    if (curCat !== "home" || curQuery) window.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
 
