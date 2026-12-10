@@ -1804,6 +1804,12 @@ function getCart() {
 const KR_FREE_LIMIT = 50000;
 const INT_SHIP_BASE = 5500;   // 1kg까지
 const INT_SHIP_STEP = 1200;   // 0.5kg마다 추가
+function shipOrigin(p) {
+  if (p.domestic) return "국내";
+  if ((p.cat || []).includes("jp") || (p.country || "").includes("일본")) return "일본";
+  if ((p.cat || []).includes("us") || (p.country || "").includes("미국")) return "미국";
+  return "중국";
+}
 function shipKg(p) { return Math.max(Number(p.weightKg) || 0, Number(p.volKg) || 0); }
 function intlShipFee(kg) {
   if (!(kg > 0)) return 0;
@@ -1875,19 +1881,25 @@ function renderCart() {
   const krFree = krSum >= 50000;
   const krShip = krRows.length ? (krFree ? 0 : 3000) : 0;
 
-  const inKg = inRows.reduce((a, r) => a + shipKg(r.p) * r.q, 0);
-  const inShip = inRows.length ? intlShipFee(inKg) : 0;
+  const byOrigin = { "중국": [], "일본": [], "미국": [] };
+  inRows.forEach(r => { byOrigin[shipOrigin(r.p)].push(r); });
+  const intlEntries = Object.entries(byOrigin).filter(([, list]) => list.length > 0).map(([org, list]) => {
+    const kg = list.reduce((a, r) => a + shipKg(r.p) * r.q, 0);
+    const fee = intlShipFee(kg);
+    return { org, kg, fee };
+  });
+  const inShip = intlEntries.reduce((a, e) => a + e.fee, 0);
 
   const finalTot = sum + krShip + inShip;
 
   const shipRows = [
     krRows.length ? `<div class="row"><span>배송비 · 국내배송 <em style="font-style:normal;color:var(--ink-3);">(${krFree ? "5만 원 이상 무료" : "5만 원 미만"})</em></span><span>${krFree ? "무료" : "+" + won(krShip) + "원"}</span></div>` : "",
-    inRows.length ? `<div class="row"><span>배송비 · 해외직구 <em style="font-style:normal;color:var(--ink-3);">(${inKg.toFixed(1)}kg 배대지 산정)</em></span><span style="color:var(--rose);font-weight:600;">+${won(inShip)}원</span></div>` : ""
+    ...intlEntries.map(e => `<div class="row"><span>배송비 · ${e.org} 배대지 <em style="font-style:normal;color:var(--ink-3);">(${e.kg.toFixed(1)}kg 합산)</em></span><span style="color:var(--rose);font-weight:600;">+${won(e.fee)}원</span></div>`)
   ].join("");
 
   const shipNote = [
     krRows.length ? "국내배송은 5만 원 이상이면 배송비가 면제됩니다." : "",
-    inRows.length ? "해외직구 배송비는 담긴 상품의 실무게와 부피무게(가로×세로×높이÷6,000) 중 큰 값을 합산해 1kg까지 5,500원, 이후 0.5kg마다 1,200원으로 계산합니다. 직구 상품은 결제 금액과 관계없이 무료배송이 적용되지 않습니다." : ""
+    inRows.length ? "해외직구 배송비는 나라별(중국·일본·미국) 배대지에서 각각 출고되므로 국가별로 실무게·부피무게(가로×세로×높이÷6,000) 중 큰 값을 합산해 1kg까지 5,500원, 이후 0.5kg마다 1,200원으로 따로 산정합니다. 직구 상품은 결제 금액과 관계없이 무료배송이 적용되지 않습니다." : ""
   ].filter(Boolean).join(" ");
 
   tot.innerHTML = `
