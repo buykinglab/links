@@ -2395,6 +2395,18 @@ function saveLineText(p, unit) {
 function comboSold(p, sel) {
   return (p.soldCombos || []).some(c => c.every((v, i) => sel[i] === v));
 }
+/* 상세 하단·스티키 주문 버튼을 품절 상태(상품 품절·색상×사이즈 품절)에 맞춘다 */
+function syncBuy(p) {
+  const out = p.soldout || comboSold(p, DETAIL.sel);
+  const label = p.soldout ? "일시 품절 · 재입고 예정"
+    : (comboSold(p, DETAIL.sel) ? "선택한 색상은 이 사이즈가 품절입니다" : "장바구니 담기");
+  ["buy-now-btn", "buy-btn"].forEach(id => {
+    const b = $(id);
+    if (!b) return;
+    b.disabled = out;
+    b.textContent = label;
+  });
+}
 function defaultSel(p) {
   return (p.optionGroups || []).map(g => {
     const want = typeof g.def === "number" ? g.def : 0;
@@ -2650,10 +2662,8 @@ window.openDetail = function (id) {
 
   $("buy-name").textContent = p.name;
   $("buy-price").textContent = won(unit) + "원";
+  syncBuy(p);
   const bb = $("buy-now-btn");
-  const comboOut = comboSold(p, DETAIL.sel);
-  bb.disabled = p.soldout || comboOut;
-  bb.textContent = p.soldout ? "일시 품절 · 재입고 예정" : (comboOut ? "선택한 색상은 이 사이즈가 품절입니다" : "장바구니 담기");
   bb.onclick = () => addCart(p.id);
 
   window.scrollTo(0, 0);
@@ -2690,13 +2700,8 @@ window.pickOpt = function (el) {
   if ($("d-cmp-price")) $("d-cmp-price").textContent = won(pb.unit) + "원";
   if ($("d-cmp-bar")) $("d-cmp-bar").style.width = Math.min(100, Math.round((pb.unit / DETAIL.p.krPrice) * 100)) + "%";
 
-  const outNow = comboSold(DETAIL.p, DETAIL.sel);
-  const bbNow = $("buy-now-btn");
-  if (bbNow && !DETAIL.p.soldout) {
-    bbNow.disabled = outNow;
-    bbNow.textContent = outNow ? "선택한 색상은 이 사이즈가 품절입니다" : "장바구니 담기";
-  }
-  if (outNow) showToast("이 색상은 해당 사이즈가 품절입니다");
+  syncBuy(DETAIL.p);
+  if (comboSold(DETAIL.p, DETAIL.sel)) showToast("이 색상은 해당 사이즈가 품절입니다");
 
   const g = DETAIL.p.optionGroups[gi];
   const item = g.items[ii];
@@ -2725,12 +2730,7 @@ window.pickThumb = function (el) {
     }
   });
   document.querySelectorAll(".color-cell").forEach(c => c.classList.toggle("active", c.dataset.src === src));
-  const outT = comboSold(p, DETAIL.sel);
-  const bbT = $("buy-now-btn");
-  if (bbT && !p.soldout) {
-    bbT.disabled = outT;
-    bbT.textContent = outT ? "선택한 색상은 이 사이즈가 품절입니다" : "장바구니 담기";
-  }
+  syncBuy(p);
 };
 
 window.pickColor = function (el) {
