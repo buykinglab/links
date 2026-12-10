@@ -60,8 +60,11 @@
   .logo { display: flex; align-items: center; gap: 11px; cursor: pointer; background: none; border: none; padding: 0; }
   .logo-mark { display: flex; align-items: center; flex: 0 0 auto; overflow: visible; }
   .logo-img { height: 48px; width: auto; max-width: none; display: block; }
-  .logo-div { width: 1px; height: 24px; background: var(--line-2); flex: 0 0 auto; }
-  .logo-ko { font-size: 16px; font-weight: 800; letter-spacing: -.05em; color: var(--ink); line-height: 1; }
+  .logo-div { width: 1px; height: 20px; margin-top: 6px; background: var(--line-2); flex: 0 0 auto; align-self: flex-start; }
+  .logo-ko {
+    display: block; align-self: flex-start; margin-top: 6px;
+    font-size: 16px; font-weight: 800; letter-spacing: -.05em; color: var(--ink); line-height: 1;
+  }
   .search {
     flex: 1; max-width: 340px; display: flex; align-items: center; gap: 8px;
     background: var(--paper); border: 1px solid transparent; border-radius: 2px;
@@ -545,8 +548,8 @@
     .hd-in { height: 64px; padding: 0 14px; gap: 12px; }
     .logo { gap: 8px; }
     .logo-img { height: 38px; }
-    .logo-div { height: 19px; }
-    .logo-ko { font-size: 13px; }
+    .logo-div { height: 16px; margin-top: 4px; }
+    .logo-ko { font-size: 13px; margin-top: 4px; }
     .hero-mark { height: 42px; margin-bottom: 18px; }
     .wm { padding: 3px 6px; }
     .wm img.wm-i { height: 17px; }
