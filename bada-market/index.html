@@ -457,6 +457,30 @@
   .st-care li { font-size: 12.3px; line-height: 1.85; color: var(--ink-2); }
   .st-note { margin: 16px 0 0; font-size: 11px; color: var(--ink-3); line-height: 1.7; }
 
+  /* ── 상세: 옵션 품절 표시 · 사진 갤러리 · 사이즈표 ── */
+  .chip.is-sold { color: var(--ink-3); border-style: dashed; }
+  .chip.is-sold .lbl { text-decoration: line-through; }
+  .sold-tag { font-style: normal; font-size: 9px; letter-spacing: .04em; color: var(--rose); border: 1px solid currentColor; border-radius: 2px; padding: 1px 4px; margin-left: 3px; font-weight: 700; }
+  .color-cell.is-sold .box img { opacity: .45; }
+  .color-cell.is-sold span { color: var(--ink-3); text-decoration: line-through; }
+  .color-cell .sold-badge { position: absolute; top: 6px; left: 6px; z-index: 2; background: rgba(11,15,22,.78); color: #fff; font-size: 9.5px; font-weight: 700; letter-spacing: .04em; padding: 2px 5px; border-radius: 2px; }
+  .st-gal { margin-top: 16px; border: 1px solid var(--line); border-radius: 2px; padding: 20px 18px 18px; background: #fff; }
+  .st-gal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  @media (min-width: 760px) { .st-gal-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; } }
+  .st-gal-i { position: relative; padding: 0; border: 0; background: var(--paper); border-radius: 2px; overflow: hidden; aspect-ratio: 1 / 1; cursor: pointer; min-width: 0; }
+  .st-gal-i img { width: 100%; height: 100%; object-fit: contain; padding: 6%; }
+  .st-size { margin-top: 12px; border: 1px solid var(--line); border-radius: 2px; padding: 20px 18px 14px; background: #fff; overflow-x: auto; }
+  .st-table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  .st-table th, .st-table td { padding: 9px 6px; border-bottom: 1px solid var(--line); font-size: 11.8px; text-align: left; line-height: 1.5; }
+  .st-table th { color: var(--ink-3); font-weight: 600; font-size: 10.8px; white-space: nowrap; }
+  .st-table td { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .st-table td:first-child { font-weight: 700; white-space: nowrap; }
+  .st-size-tip { margin: 12px 0 0; padding-left: 15px; }
+  .st-size-tip li { font-size: 12px; line-height: 1.8; color: var(--ink-2); }
+  .shot-lb { position: fixed; inset: 0; z-index: 90; background: rgba(7,11,18,.95); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+  .shot-lb img { max-width: 100%; max-height: 78vh; object-fit: contain; background: #fff; border-radius: 2px; }
+  .shot-lb p { margin: 14px 0 0; color: rgba(255,255,255,.72); font-size: 11.5px; text-align: center; }
+
   .rev { border-top: 1px solid var(--line); padding: 18px 0; }
   .rev-top { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
   .rev-top .s { color: var(--rose); font-size: 10.5px; letter-spacing: .08em; }
@@ -1360,13 +1384,13 @@ const PRODUCTS = [
     optionGroups: [
       { name: "웨빙 컬러", type: "color", items: [
         { label: "블랙", img: "prod-color-meshbag.jpg", hex: "#1b1b1b" },
-        { label: "네온그린", img: "prod-meshbag-green.jpg", hex: "#9bf03a", note: "샘플 제작 중" },
-        { label: "핫핑크", img: "prod-meshbag-pink.jpg", hex: "#ff4f87", note: "샘플 제작 중" },
-        { label: "오렌지", img: "prod-meshbag-orange.jpg", hex: "#ff7a18", note: "샘플 제작 중" },
-        { label: "네이비", img: "prod-meshbag-navy.jpg", hex: "#243a5e", note: "샘플 제작 중" }
+        { label: "네온그린", img: "prod-meshbag-green.jpg", hex: "#9bf03a", soldOut: true },
+        { label: "핫핑크", img: "prod-meshbag-pink.jpg", hex: "#ff4f87", soldOut: true },
+        { label: "오렌지", img: "prod-meshbag-orange.jpg", hex: "#ff7a18", soldOut: true },
+        { label: "네이비", img: "prod-meshbag-navy.jpg", hex: "#243a5e", soldOut: true }
       ]}
     ],
-    colorNote: "네온그린·핫핑크·오렌지·네이비는 시안 이미지입니다. 실물 샘플 촬영 후 교체됩니다.",
+    colorNote: "블랙만 바로 출고됩니다. 네온그린·핫핑크·오렌지·네이비는 시안 단계로 현재 품절이며, 샘플이 들어오면 다시 열립니다.",
     thumbs: ["prod-color-meshbag.jpg", "prod-meshbag-green.jpg", "prod-meshbag-pink.jpg", "prod-meshbag-orange.jpg", "prod-meshbag-navy.jpg"],
     detailImgs: [
       { src: "prod-color-meshbag.jpg", cap: "하드 몰디드 바닥 · D링 2개", sub: "바닥을 단단하게 성형해 젖은 장비를 넣어도 가방이 가라앉지 않습니다. 앞면 D링 두 개에 어깨끈이나 스냅볼트를 걸 수 있습니다." }
@@ -1376,7 +1400,7 @@ const PRODUCTS = [
     whyCheap: "국내에서 같은 형태가 29,000원에 팔립니다. 동일 사양을 브랜드 이름 없이 공장에서 직접 받아, 색상 전개 비용을 더하고도 1,100원 낮췄습니다.",
     checks: [
       { k: "구조", t: "상단 지퍼 · 앞면 D링 2개 · 하드 몰디드 바닥" },
-      { k: "색상", t: "블랙(즉시 출고) / 네온그린·핫핑크·오렌지·네이비(샘플 제작 중)" },
+      { k: "색상", t: "블랙(즉시 출고) / 네온그린·핫핑크·오렌지·네이비(품절 · 샘플 제작 중)" },
       { k: "사진", t: "지금 사진은 공급처 구조 확인용 컷입니다. 5색 샘플 촬영이 끝나면 실제 판매 컷으로 교체합니다" },
       { k: "배송", t: "해외 직수입 상품으로 영업일 기준 7~12일" },
       { k: "교환", t: "수령 후 7일 이내 미사용 상태에서 교환·반품 가능" }
@@ -2118,6 +2142,110 @@ const GUIDES = {
 };
 
 /* ─────────────────────────────────────────────
+   사이즈 체크 (사이즈로 고르는 상품만)
+   ───────────────────────────────────────────── */
+const SIZING = {
+  mew: {
+    title: "발 실측으로 고르는 사이즈",
+    head: ["핀", "맨발", "3mm 뮤부츠", "5mm 뮤부츠"],
+    rows: [
+      ["M", "25~26cm", "24~25cm", "23~24cm"],
+      ["L", "27~28cm", "25~26cm", "24~25cm"]
+    ],
+    tips: [
+      "부츠를 신으면 풋포켓이 좁아집니다. 맨발 M(25~26cm)은 3mm 뮤부츠 24~25cm 발에 맞습니다.",
+      "발볼이 넓거나 발등이 높으면 한 사이즈 위를 고르세요.",
+      "신었을 때 발가락 끝에 5mm 정도 여유가 있고 뒤꿈치가 들리지 않으면 맞는 크기입니다."
+    ]
+  },
+  gull_warp: {
+    title: "발 실측으로 고르는 사이즈",
+    head: ["핀", "맨발", "3mm 뮤부츠", "5mm 뮤부츠"],
+    rows: [
+      ["M", "25~26cm", "24~25cm", "23~24cm"],
+      ["L", "27~28cm", "25~26cm", "24~25cm"]
+    ],
+    tips: [
+      "와프는 블레이드가 길어 발에 걸리는 힘이 큽니다. 부츠를 신으면 한 사이즈 작게 고르세요.",
+      "블랙은 하드 스펙이라 다리 힘이 약하면 발등이 아플 수 있습니다. 오래 차는 투어라면 맨발 기준으로 여유 있게 고릅니다.",
+      "발가락이 구부러지면 한 사이즈 위, 뒤꿈치가 들리면 한 사이즈 아래입니다."
+    ]
+  },
+  gull_boots: {
+    title: "발길이(mm)로 고르는 사이즈",
+    head: ["부츠", "실제 발길이", "이럴 때"],
+    rows: [
+      ["230", "225~232mm", "평소 운동화 225~230"],
+      ["240", "233~240mm", "평소 운동화 235~240"],
+      ["250", "243~250mm", "평소 운동화 245~250"],
+      ["260", "252~258mm", "평소 운동화 255~260"],
+      ["270", "262~268mm", "평소 운동화 265~270"]
+    ],
+    tips: [
+      "이 부츠는 작게 나옵니다. 평소 250mm라면 260mm를 고르는 편이 안전합니다.",
+      "발볼이 넓거나 발등이 높으면 한 사이즈 더 올립니다.",
+      "5mm 부츠 양말이나 두꺼운 양말을 신는다면 반 사이즈 위를 고르세요."
+    ]
+  },
+  kr_gloves: {
+    title: "손 두 곳을 재서 고르는 사이즈",
+    head: ["사이즈", "손바닥 둘레", "중지~손목 길이"],
+    rows: [
+      ["S", "18~19cm", "약 17cm"],
+      ["M", "20~21cm", "약 18cm"],
+      ["L", "22~23cm", "약 19cm"],
+      ["XL", "24~25cm", "약 20cm"]
+    ],
+    tips: [
+      "손바닥 둘레는 손등 뼈가 가장 넓은 곳을 줄자로 한 바퀴 감아 잰 값입니다.",
+      "중지 끝에서 손목이 접히는 선까지 길이를 재서 표와 맞춥니다.",
+      "두 값이 사이에 걸치면 큰 쪽을 고르세요. 손가락이 조이면 수온이 낮을 때 더 시립니다."
+    ]
+  },
+  meshbag: {
+    title: "무엇을 넣을지로 고르는 사이즈",
+    head: ["사이즈", "크기", "이 정도가 들어갑니다"],
+    rows: [
+      ["S", "50 × 30 × 25cm", "마스크 · 스노클 · 휴대폰 · 소품"],
+      ["M", "65 × 35 × 30cm", "마스크 · 스노클 · 핀 · 래시가드 · 수건 (1인 풀세트)"],
+      ["L", "80 × 38 × 35cm", "롱핀 · 세미드라이 · 여벌 장비까지"]
+    ],
+    tips: [
+      "핀 길이가 60cm를 넘으면 L을 고르세요. M은 핀을 비스듬히 넣어야 지퍼가 닫힙니다.",
+      "보트에서 1인 장비를 통째로 옮기는 용도라면 M부터 시작하면 됩니다.",
+      "S는 마스크와 소품만 담는 서브백으로 쓰기 좋습니다."
+    ]
+  },
+  kr_drybag: {
+    title: "무엇을 넣을지로 고르는 용량",
+    head: ["용량", "펼친 크기", "이 정도가 들어갑니다"],
+    rows: [
+      ["10L", "40 × 20cm", "마스크 · 스노클 · 휴대폰 · 지갑"],
+      ["20L", "50 × 24cm", "마스크 · 스노클 · 래시가드 · 수건 · 휴대폰"],
+      ["30L", "58 × 26cm", "20L 구성 + 3mm 슈트 또는 카메라 하우징"]
+    ],
+    tips: [
+      "보트에서 1인 장비를 젖지 않게 들고 다니려면 20L가 기준입니다.",
+      "3mm 슈트까지 넣는다면 30L을 고르세요. 20L에는 슈트가 접혀서만 들어갑니다.",
+      "내용물은 용량의 80%까지만 채워야 상단을 말아 잠글 수 있습니다."
+    ]
+  },
+  color_meshbag: {
+    title: "한 사이즈, 수납 기준",
+    head: ["항목", "기준"],
+    rows: [
+      ["용량", "약 38L · 1인 풀세트"],
+      ["핀", "길이 65cm까지 비스듬히 수납"],
+      ["비교", "기본 메쉬백 M(65×35×30)보다 10cm 짧고 높이는 2cm 낮습니다"]
+    ],
+    tips: [
+      "롱핀(80cm 이상)은 들어가지 않습니다. 롱핀은 기본 메쉬백 L을 쓰세요.",
+      "마스크·스노클·래시가드·수건은 여유 있게 들어갑니다."
+    ]
+  }
+};
+
+/* ─────────────────────────────────────────────
    유틸
    ───────────────────────────────────────────── */
 const won = n => Number(n).toLocaleString("ko-KR");
@@ -2279,7 +2407,15 @@ function saveLineText(p, unit) {
   return "선택한 구성 기준 금액 · 배송비는 무게·부피로 자동 산정";
 }
 function defaultSel(p) {
-  return (p.optionGroups || []).map(g => (typeof g.def === "number" ? g.def : 0));
+  return (p.optionGroups || []).map(g => {
+    const want = typeof g.def === "number" ? g.def : 0;
+    const it = g.items[want];
+    if (it && it.soldOut) {
+      const alt = g.items.findIndex(x => !x.soldOut);
+      return alt >= 0 ? alt : want;
+    }
+    return want;
+  });
 }
 
 function optSummary(p, sel) {
@@ -2309,9 +2445,9 @@ window.openDetail = function (id) {
       <div class="opt-label">${esc(g.name)} <span>${g.items.length}가지</span></div>
       <div class="chips" data-group="${gi}">
         ${g.items.map((it, ii) => `
-          <button class="chip ${ii === DETAIL.sel[gi] ? "active" : ""}" data-g="${gi}" data-i="${ii}" onclick="pickOpt(this)">
+          <button class="chip ${ii === DETAIL.sel[gi] ? "active" : ""} ${it.soldOut ? "is-sold" : ""}" data-g="${gi}" data-i="${ii}" onclick="pickOpt(this)">
             ${g.type === "color" && it.hex ? `<i style="background:${it.hex}"></i>` : ""}
-            ${esc(it.label)}${it.note ? ` <em>${esc(it.note)}</em>` : ""}
+            <span class="lbl">${esc(it.label)}</span>${it.soldOut ? ` <span class="sold-tag">품절</span>` : (it.note ? ` <em>${esc(it.note)}</em>` : "")}
           </button>`).join("")}
       </div>
     </div>`).join("");
@@ -2326,8 +2462,8 @@ window.openDetail = function (id) {
       ${p.colorNote ? `<p class="sec-lede" style="margin-top:8px;color:var(--ink-3);">${esc(p.colorNote)}</p>` : ""}
       <div class="color-grid">
         ${colorImgs.map((c, ci) => `
-          <button class="color-cell ${ci === 0 ? "active" : ""}" data-src="${c.img}" onclick="pickColor(this)">
-            <div class="box" style="position:relative;"><img src="${c.img}" alt="${esc(c.label)}" loading="lazy">${wm()}</div>
+          <button class="color-cell ${ci === 0 ? "active" : ""} ${c.soldOut ? "is-sold" : ""}" data-src="${c.img}" data-sold="${c.soldOut ? "1" : "0"}" onclick="pickColor(this)">
+            <div class="box" style="position:relative;">${c.soldOut ? `<span class="sold-badge">품절</span>` : ""}<img src="${c.img}" alt="${esc(c.label)}" loading="lazy">${wm()}</div>
             <span>${esc(c.label)}</span>
           </button>`).join("")}
       </div>
@@ -2368,6 +2504,8 @@ window.openDetail = function (id) {
     </section>` : "";
 
   const gd = GUIDES[p.id];
+  const sz = SIZING[p.id];
+  const galImgs = [...new Set([p.img, ...(p.thumbs || []), ...((p.detailImgs || []).map(d => d.src)), ...((p.optionGroups || []).flatMap(g => (g.items || []).filter(it => it.img).map(it => it.img)))])].filter(Boolean);
   const storySection = gd ? `
     <section class="d-sec">
       <p class="sec-eyebrow">Size · Material · How to</p>
@@ -2389,6 +2527,20 @@ window.openDetail = function (id) {
           ${gd.mat.map(r => `<div class="st-row"><span class="k">${esc(r[0])}</span><span class="v">${esc(r[1])}</span></div>`).join("")}
         </div>
       </div>
+      ${galImgs.length > 1 ? `<div class="st-gal">
+        <div class="st-card-h"><b>📷 상품 사진 ${galImgs.length}장</b><span>Photos · 눌러서 크게 보기</span></div>
+        <div class="st-gal-grid">
+          ${galImgs.map((src, i) => `<button class="st-gal-i" onclick="openShot('${src}', '${esc(p.name)}')" aria-label="${esc(p.name)} 사진 ${i + 1}"><img src="${src}" alt="${esc(p.name)} 사진 ${i + 1}" loading="lazy">${wm()}</button>`).join("")}
+        </div>
+      </div>` : ""}
+      ${sz ? `<div class="st-size">
+        <div class="st-card-h"><b>📐 ${esc(sz.title)}</b><span>Sizing</span></div>
+        <table class="st-table">
+          <thead><tr>${sz.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+          <tbody>${sz.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table>
+        <ul class="st-size-tip">${sz.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      </div>` : ""}
       <ol class="st-steps">
         ${gd.steps.map((s, i) => `<li class="st-step"><div class="no">STEP ${i + 1}</div><div><h5>${esc(s[0])}</h5><p>${esc(s[1])}</p></div></li>`).join("")}
       </ol>
@@ -2532,6 +2684,8 @@ function setHero(src) {
 
 window.pickOpt = function (el) {
   const gi = Number(el.dataset.g), ii = Number(el.dataset.i);
+  const optItem = DETAIL.p.optionGroups[gi].items[ii];
+  if (optItem && optItem.soldOut) { showToast("품절된 옵션입니다"); return; }
   el.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
   el.classList.add("active");
   DETAIL.sel[gi] = ii;
@@ -2576,7 +2730,21 @@ window.pickThumb = function (el) {
 };
 
 window.pickColor = function (el) {
+  if (el.dataset.sold === "1") { showToast("품절된 색상입니다"); return; }
   pickThumb({ dataset: { src: el.dataset.src } });
+};
+
+/* 상세 사진 크게 보기 */
+window.openShot = function (src, cap) {
+  const o = document.createElement("div");
+  o.className = "shot-lb";
+  const img = document.createElement("img");
+  img.src = src; img.alt = cap || "";
+  const p = document.createElement("p");
+  p.textContent = "눌러서 닫기";
+  o.appendChild(img); o.appendChild(p);
+  o.onclick = () => o.remove();
+  document.body.appendChild(o);
 };
 
 window.askProduct = function () {
