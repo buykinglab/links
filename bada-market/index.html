@@ -194,10 +194,13 @@
   .list-head .eyebrow { color: var(--ink-3); margin: 0 0 8px; }
   .list-head h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.04em; }
   .list-head span { font-size: 11.5px; color: var(--ink-3); }
-  .prod-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 12px; }
+  .prod-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 12px; align-items: start; }
   @media (min-width: 600px) { .prod-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px 14px; } }
   @media (min-width: 960px) { .prod-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 46px 18px; } }
-  .card { min-width: 0; cursor: pointer; background: none; border: 0; padding: 0; text-align: left; }
+  .card {
+    display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+    min-width: 0; cursor: pointer; background: none; border: 0; padding: 0; text-align: left;
+  }
   .card-img {
     position: relative; width: 100%; aspect-ratio: 1 / 1; background: var(--paper);
     border-radius: var(--r); overflow: hidden;
@@ -654,7 +657,7 @@
           <p class="lede">일본·중국·미국에서 직접 들여온 다이빙 장비를 국내 시세와 나란히 놓고 골랐습니다. 배대지 없이, 통관 한 번으로 끝납니다.</p>
           <div class="hero-cta">
             <button class="btn btn-light" onclick="jumpList('home')">베스트 상품 보기</button>
-            <button class="btn btn-ghost" onclick="openDetail('set_starter')">첫 바다 7종 세트</button>
+            <button class="btn btn-ghost" onclick="openDetail('set_basic')">입문 4종 세트</button>
           </div>
           <p class="hero-meta">3 COUNTRIES · 21 ITEMS · SELECTED BY SUSIM</p>
         </div>
