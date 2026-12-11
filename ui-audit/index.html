@@ -68,19 +68,20 @@
         try {
           (setup[view] || (() => {}))(win);
         } catch (e) { console.log("setup fail", e); }
-        setTimeout(() => {
+        const applyScroll = () => {
           try {
             if (view === "grid") {
               const g = win.document.getElementById("prod-grid");
-              if (g) win.scrollTo(0, g.getBoundingClientRect().top + win.scrollY - 40);
+              if (g) win.scrollTo(0, g.getBoundingClientRect().top + win.scrollY - 40 + (y0 + i * H));
             } else if (view === "footer") {
               const ft = win.document.querySelector("footer");
-              if (ft) win.scrollTo(0, ft.getBoundingClientRect().top + win.scrollY - 40);
+              if (ft) win.scrollTo(0, ft.getBoundingClientRect().top + win.scrollY - 40 + (y0 + i * H));
             } else {
               win.scrollTo(0, y0 + i * H);
             }
           } catch (e) {}
-        }, 400);
+        };
+        [250, 700, 1200, 1800].forEach((t) => setTimeout(applyScroll, t));
       });
       panel.appendChild(tag);
       panel.appendChild(f);
