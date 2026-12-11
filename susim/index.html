@@ -917,6 +917,207 @@
     .logo-div, .logo-ko { display: none; }
     .logo-img { height: 32px; }
   }
+
+  /* ══════════════════════════════════════════════════════════════
+     가독성 상향 (2026-12-11 사장님 지시)
+     · 9~12px 작은 글씨를 13~15px대로, 라벨·금액은 15~18px로 키운다
+     · 연한 회색(--ink-3)을 진하게, 본문 행간을 1.6~1.8로 넓힌다
+     · 아래 값이 위쪽 기본값을 덮어쓴다
+     ══════════════════════════════════════════════════════════════ */
+  :root { --ink-3: #59636f; --ink-2: #333c48; }
+  html, body { font-size: 15.5px; line-height: 1.62; }
+
+  /* 상단 · 목록 */
+  .notice { font-size: 12px; letter-spacing: .05em; line-height: 1.5; }
+  .search input { font-size: 13.5px; }
+  .cat { font-size: 14px; }
+  .m-search input { font-size: 14px; }
+  .hero .lede { font-size: 15px; line-height: 1.85; color: rgba(255,255,255,.84); }
+  .hero-meta { font-size: 11.5px; }
+  .hero .eyebrow { font-size: 11.5px; }
+  .trust-i h4 { font-size: 14px; }
+  .trust-i p { font-size: 13px; line-height: 1.7; }
+  .list-head span { font-size: 13px; }
+  .card-line { font-size: 11.5px; letter-spacing: .16em; }
+  .card-name { font-size: 15px; line-height: 1.5; }
+  .off { font-size: 14px; }
+  .price { font-size: 17.5px; }
+  .price-unit { font-size: 13px; }
+  .orig { font-size: 13px; color: var(--ink-2); }
+  .card-meta { font-size: 13px; line-height: 1.6; }
+  .badge { font-size: 11px; }
+  .kr-chip { font-size: 11px; }
+  .empty { font-size: 15px; }
+
+  /* 상세 상단 */
+  .d-nav { font-size: 12.5px; }
+  .d-collection { font-size: 11.5px; }
+  .d-sub { font-size: 14.5px; line-height: 1.6; }
+  .d-stars { font-size: 13px; }
+  .d-stars .s { font-size: 12.5px; }
+  .d-price .orig { font-size: 13.5px; }
+  .save-line { font-size: 13.5px; line-height: 1.5; }
+  .opt-label { font-size: 11.5px; }
+  .opt-label span { font-size: 12.5px; }
+  .chip { font-size: 14.5px; padding: 11px 16px; }
+  .chip em { font-size: 12.5px; }
+  .sold-tag { font-size: 10.5px; }
+  .selected-line { font-size: 14.5px; }
+  .d-note { font-size: 14px; line-height: 1.7; }
+  .d-note b { font-size: 13.5px; min-width: 62px; }
+  .btn-buy { font-size: 16px; }
+  .btn-ask { font-size: 14px; }
+
+  /* 상세 본문 */
+  .sec-eyebrow { font-size: 11.5px; }
+  .sec-lede { font-size: 15px; line-height: 1.9; }
+  .why-block .sec-lede { color: rgba(255,255,255,.88); }
+  .color-cell span { font-size: 13.5px; }
+  .comp-no { font-size: 11.5px; }
+  .comp-cap { font-size: 17px; }
+  .comp-sub { font-size: 14.5px; line-height: 1.85; }
+  .comp-cell-no { font-size: 11.5px; }
+  .comp-cell-name { font-size: 14px; }
+  .comp-cell-role { font-size: 13px; line-height: 1.65; }
+  .cmp-top { font-size: 14px; }
+  .cmp-box p { font-size: 14px; }
+  .check { font-size: 14.5px; line-height: 1.75; }
+  .check .k { font-size: 13.5px; flex-basis: 96px; }
+  .spec th, .spec td { font-size: 14.5px; }
+  .st-points li { font-size: 14.5px; line-height: 1.8; }
+  .st-points .n { font-size: 12px; }
+  .st-card-h span { font-size: 11.5px; }
+  .st-card-h b { font-size: 15px; }
+  .st-row { font-size: 14px; line-height: 1.65; }
+  .st-row .k { font-size: 13px; }
+  .st-step .no { font-size: 12px; }
+  .st-step h5 { font-size: 15px; }
+  .st-step p { font-size: 14.5px; line-height: 1.9; }
+  .st-care h5 { font-size: 14px; }
+  .st-care li { font-size: 14px; line-height: 1.85; }
+  .st-note { font-size: 12.5px; line-height: 1.7; }
+  .st-table th, .st-table td { font-size: 14.5px; padding: 12px 8px; line-height: 1.55; }
+  .st-table th { font-size: 13px; }
+  .st-table td.fit { color: var(--cobalt); font-weight: 800; }
+  .st-table td.na { color: #98a1ac; font-weight: 500; }
+  .st-table tr.hl td { background: var(--cobalt-soft); }
+  .st-size-tip li { font-size: 14px; line-height: 1.8; }
+  .st-size { padding: 22px 18px 16px; }
+  .rev p { font-size: 14.5px; }
+  .rev-top .who { font-size: 12.5px; }
+  .tag { font-size: 12.5px; }
+  .shot-lb p { font-size: 13px; }
+
+  /* 장바구니 */
+  .panel h2 { font-size: 22px; }
+  .panel .p-lede { font-size: 14.5px; line-height: 1.75; }
+  .field label { font-size: 13px; }
+  .field input { font-size: 15px; }
+  .btn-ink { font-size: 15.5px; }
+  .cart-item { padding: 18px 0; gap: 16px; }
+  .cart-item .th { width: 72px; height: 72px; }
+  .cart-item .nm { font-size: 15px; line-height: 1.55; }
+  .cart-item .nm small { font-size: 13px; margin-top: 4px; line-height: 1.6; }
+  .cart-item .pr { font-size: 15.5px; }
+  .cart-item .rm { font-size: 18px; }
+  .totals { font-size: 14.5px; }
+  .totals .row { padding: 7px 0; }
+  .totals .grand { font-size: 21px; }
+  .totals .grand span:first-child { font-size: 15px; }
+  .cf-head { padding: 11px 14px; }
+  .cf-head b { font-size: 14px; }
+  .cf-head span { font-size: 12.5px; white-space: normal; }
+  .cf-body { padding: 14px; }
+  .cf-line { font-size: 13.5px; line-height: 1.6; }
+  .cf-line b { font-size: 13.5px; }
+  .cf-line em { font-size: 12.5px; }
+  .cf-pill { font-size: 11.5px; padding: 2.5px 8px; }
+  .cf-bar { height: 6px; }
+  .cf-row { font-size: 14px; padding: 4px 0; line-height: 1.55; }
+  .cf-total { font-size: 14.5px; }
+  .cf-total small { font-size: 12.5px; }
+  .cf-note { font-size: 13px; line-height: 1.75; color: var(--ink-2); }
+  .cf-hide-note { font-size: 13px; line-height: 1.75; }
+  .gain-chip { font-size: 12.5px; padding: 2.5px 8px; }
+  .gain-note { font-size: 13px; line-height: 1.7; }
+  .card-cf { font-size: 11px; }
+  .kr-sw label { font-size: 13.5px; }
+  .kr-sw p { font-size: 12.5px; line-height: 1.7; }
+  .buy-info .n { font-size: 13px; }
+  .buy-info .p { font-size: 17px; }
+  .buy-btn { font-size: 15px; }
+  .toast { font-size: 14px; }
+
+  /* CS · 푸터 · 약관 */
+  .cs-fab b { font-size: 14px; }
+  .cs-fab i { font-size: 9.5px; }
+  .cs-who b { font-size: 14px; }
+  .cs-who span { font-size: 12px; }
+  .bubble { font-size: 14px; line-height: 1.75; }
+  .msg-meta { font-size: 11.5px; }
+  .cs-q { font-size: 13px; }
+  .cs-input input { font-size: 14px; }
+  .cs-foot { font-size: 12px; }
+  .foot h5 { font-size: 11.5px; }
+  .foot p { font-size: 13px; }
+  .foot .fine { font-size: 12px; }
+  .foot-legal p { font-size: 12px; }
+  .ft-link { font-size: 13px; }
+  .lg-box .lg-sub { font-size: 12.5px; }
+  .lg-box h4 { font-size: 13.5px; }
+  .lg-box p, .lg-box li { font-size: 13px; line-height: 1.85; }
+  .lg-box button { font-size: 13.5px; }
+
+  /* ── GULL 핀 · 부츠 사이즈 매칭 박스 ─────────── */
+  .fit-box {
+    margin-top: 18px; border: 2px solid var(--cobalt); border-radius: 3px;
+    background: var(--cobalt-soft); padding: 18px 16px 16px;
+  }
+  .fit-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .fit-k { font-size: 14px; font-weight: 800; color: var(--cobalt-2); letter-spacing: -.01em; }
+  .fit-now { font-size: 30px; font-weight: 800; color: var(--cobalt); line-height: 1; letter-spacing: -.03em; }
+  .fit-src { margin-left: auto; font-size: 12px; color: var(--ink-2); font-weight: 600; }
+  .fit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  @media (max-width: 520px) { .fit-grid { grid-template-columns: 1fr; } }
+  .fit-cell { background: #fff; border: 1px solid #c6d7f5; border-radius: 2px; padding: 11px 11px 10px; }
+  .fit-cell.key { border-color: var(--cobalt); box-shadow: inset 0 0 0 1px var(--cobalt); }
+  .fit-cell span { display: block; font-size: 13px; color: var(--ink-2); font-weight: 700; line-height: 1.4; }
+  .fit-cell b { display: block; margin-top: 5px; font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .fit-cell.key b { color: var(--cobalt); }
+  .fit-cell em { display: block; margin-top: 4px; font-style: normal; font-size: 12px; font-weight: 700; color: var(--cobalt); line-height: 1.45; }
+  .fit-line { margin: 14px 0 0; font-size: 15px; line-height: 1.65; color: var(--ink); font-weight: 600; }
+  .fit-line b { color: var(--cobalt); font-weight: 800; }
+  .fit-pick { margin-top: 15px; padding-top: 13px; border-top: 1px dashed #b3c9ea; }
+  .fit-pick-l { display: block; font-size: 13.5px; font-weight: 800; color: var(--ink-2); margin-bottom: 9px; }
+  .fit-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fit-btns button {
+    border: 1px solid #b3c9ea; background: #fff; color: var(--ink); font-family: inherit;
+    font-size: 14px; font-weight: 700; padding: 8px 12px; border-radius: 2px; cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .fit-btns button.on { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+  .fit-res { display: none; margin: 11px 0 0; font-size: 15px; line-height: 1.7; color: var(--ink); font-weight: 600; }
+  .fit-res.show { display: block; }
+  .fit-res b { color: var(--cobalt); font-weight: 800; }
+  .fit-res .bad { color: #b02525; }
+  .fit-note { margin: 13px 0 0; font-size: 13px; line-height: 1.75; color: var(--ink-2); }
+
+  @media (max-width: 720px) {
+    html, body { font-size: 15px; }
+    .notice { font-size: 11.5px; letter-spacing: 0; white-space: normal; line-height: 1.5; }
+    .hero .lede { font-size: 14px; }
+    .trust-i h4 { font-size: 13.5px; }
+    .trust-i p { font-size: 13px; }
+    .list-head h2 { font-size: 19px; }
+    .sec-title { font-size: 19px; }
+    .comp-cap { font-size: 16px; }
+    .d-title { font-size: 22px; }
+    .cart-item .nm { font-size: 14.5px; }
+    .buy-btn { font-size: 14.5px; }
+    .fit-head { gap: 8px; }
+    .fit-now { font-size: 27px; }
+    .fit-src { margin-left: 0; }
+  }
 </style>
 </head>
 <body>
@@ -1055,7 +1256,7 @@
           <button type="button" onclick="openLegal('terms')">이용약관</button>
           <button type="button" onclick="openLegal('privacy')">개인정보처리방침</button>
         </div>
-        <p style="font-size:10px;color:rgba(255,255,255,.3);margin-top:4px">공정위 사업자정보 확인은 사업자등록번호를 받은 뒤 `wrkr_no`에 번호를 넣어 열립니다.</p>
+        <p style="font-size:11.5px;color:rgba(255,255,255,.45);margin-top:4px">공정위 사업자정보 확인은 사업자등록번호를 받은 뒤 `wrkr_no`에 번호를 넣어 열립니다.</p>
       </div>
     </footer>
   </main>
@@ -1289,7 +1490,7 @@
           <button type="button" onclick="openLegal('terms')">이용약관</button>
           <button type="button" onclick="openLegal('privacy')">개인정보처리방침</button>
         </div>
-        <p style="font-size:10px;color:rgba(255,255,255,.3);margin-top:4px">공정위 사업자정보 확인은 사업자등록번호를 받은 뒤 `wrkr_no`에 번호를 넣어 열립니다.</p>
+        <p style="font-size:11.5px;color:rgba(255,255,255,.45);margin-top:4px">공정위 사업자정보 확인은 사업자등록번호를 받은 뒤 `wrkr_no`에 번호를 넣어 열립니다.</p>
       </div>
     </footer>
   </div>
@@ -1446,10 +1647,10 @@ const PRODUCTS = [
       { src: "prod-smb-spool.jpg", cap: "30m 알루미늄 스풀", sub: "라인이 엉키지 않게 감기고, 끝에는 더블엔드 스냅이 달려 있습니다." }
     ],
     story: "수면에 떠오른 뒤 위치를 알리는 장비는 보트 다이빙에서 선택이 아닙니다. 형광 컬러 SMB와 30m 스풀, 고정용 스냅볼트를 한 세트로 묶었습니다.",
-    story2: "SMB는 입으로 불어 채우는 방식이라 별도 공기 공급이 필요 없습니다.",
+    story2: "단품으로 따로 담으면 SMB 49,900원 + 스풀 40,900원 = 90,800원입니다. 세트는 84,900원으로 5,900원 저렴하고 316 볼트스냅까지 들어 있습니다.",
     whyCheap: "미국 직수입으로 같은 구성의 국내 구매보다 부담을 낮췄습니다.",
     checks: [
-      { k: "구성", t: "5ft(1.5m) SMB + 30m 알루미늄 스풀 + 316 볼트스냅" },
+      { k: "구성", t: "5ft(1.5m) SMB + 30m 알루미늄 스풀 + 316 볼트스냅 · 단품 합산 90,800원보다 5,900원 저렴" },
       { k: "사용", t: "구강 인플레이션 방식, 별도 호스 불필요" },
       { k: "배송", t: "미국 직수입 · 영업일 7~12일" }
     ],
@@ -1648,7 +1849,7 @@ const PRODUCTS = [
     whyCheap: "일본 현지에서 직접 들여와 유통 단계를 줄였습니다. 국내 판매가(216,000~243,000원)와 비교해 부담을 낮춘 가격이에요.",
     checks: [
       { k: "정품", t: "일본 GULL 정품, 박스·보증 씰 동봉" },
-      { k: "사이즈", t: "M 25~26cm / L 27~28cm (맨발 기준) · 셸블루와 토르말린 핑크는 공식 재고에 L이 없습니다" },
+      { k: "사이즈", t: "M 25~26cm / L 27~28cm (맨발 기준) · 3mm 뮤부츠를 신으면 한 사이즈 크게 · 셸블루와 토르말린 핑크는 공식 재고에 L이 없습니다" },
       { k: "운임", t: "표시 가격에 국제운임이 반영되어 있고, 국내 배송비는 무게로 따로 계산됩니다" },
       { k: "교환", t: "사이즈 교환은 수령 후 7일 이내 미사용 상태에서 가능" }
     ],
@@ -1656,32 +1857,60 @@ const PRODUCTS = [
   },
   {
     id: "smb", cat: ["us"], badge: "USA", country: "미국 직수입",
-    weightKg: 0.8, volKg: 0.9, boxCm: "30×18×10",
-    name: "SMB 1.5m + 알루미늄 스풀 30m 세트",
-    sub: "오픈워터 필수 안전 장비 · 형광 오렌지",
+    weightKg: 0.3, volKg: 0.43, boxCm: "25×13×8",
+    name: "SMB 1.5m(5ft) 수면부이",
+    sub: "오픈워터 필수 안전 장비 · 형광 오렌지 · 구강 인플레이션",
     colorNote: "형광 핑크는 소싱처(미국 Pluzluce)가 생산하지 않아 판매하지 않습니다.",
-    krPrice: 101000, krPlace: "국내 시세", price: 88200,
-    img: "prod-smb.jpg", soldout: false,
+    krPrice: 65000, krPlace: "국내 최저가", price: 49900,
+    img: "prod-smb-buoy.jpg", soldout: false,
     optionGroups: [
       { name: "컬러", type: "color", items: [
-        { label: "형광 오렌지", img: "prod-smb.jpg", hex: "#f0672a" },
+        { label: "형광 오렌지", img: "prod-smb-buoy.jpg", hex: "#f0672a" },
       ]}
     ],
-    thumbs: ["prod-smb.jpg", "prod-smb-spool.jpg", "prod-smb-buoy.jpg"],
+    thumbs: ["prod-smb-buoy.jpg", "prod-smb.jpg"],
     detailImgs: [
-      { src: "prod-smb-buoy.jpg", cap: "1.5m SMB", sub: "수면에서 위치를 알리는 형광 부이입니다. 입으로 불어 채우는 방식이라 별도 공기 공급이 필요 없습니다." },
-      { src: "prod-smb-spool.jpg", cap: "30m 알루미늄 스풀", sub: "장갑을 낀 채로도 감기 쉽게 손잡이를 넓게 뽑았습니다. 사용 후에는 담수로 헹궈 말리세요." }
+      { src: "prod-smb-buoy.jpg", cap: "1.5m(5ft) 형광 부이", sub: "수면에서 위치를 알리는 형광 부이입니다. 입으로 불어 채우는 방식이라 별도 공기 공급이 필요 없습니다." },
+      { src: "prod-smb.jpg", cap: "스풀·스냅과 함께", sub: "스풀과 볼트스냅은 각각 단품으로 따로 담을 수 있습니다. 세 가지를 한 번에 담으면 [안전 3종 세트]가 더 저렴합니다." }
     ],
-    story: "보트 다이빙에서 수면에 떠오른 뒤 위치를 알리는 장비입니다. 형광 컬러는 먼 거리에서도 잘 보이고, 30m 알루미늄 스풀은 장갑을 낀 채로도 감기 쉽게 손잡이를 넓게 뽑았습니다.",
-    story2: "SMB는 입으로 불어 채우는 방식이라 별도 공기 공급 없이 쓸 수 있습니다. 오픈워터 교육 과정에서 가장 먼저 사게 되는 장비이기도 합니다.",
-    whyCheap: "미국 직수입으로 국내 동일 스펙 조합(101,000원)보다 12,800원 저렴해요.",
+    story: "보트 다이빙에서 수면에 떠오른 뒤 내 위치를 배에 알리는 장비입니다. 5ft(1.5m) 길이에 형광 오렌지 색이라 먼 거리에서도 잘 보이고, 입으로 불어 채우는 방식이라 별도 공기 공급 없이 쓸 수 있습니다.",
+    story2: "오픈워터 교육 과정에서 가장 먼저 사게 되는 장비입니다. 스풀 없이 부이만 필요한 분, 이미 스풀이 있는 분을 위해 단품으로 따로 열었습니다.",
+    whyCheap: "미국 직수입으로 국내 최저가(라이칸 SMB 65,000원)보다 15,100원 저렴합니다.",
     checks: [
-      { k: "구성", t: "5ft(1.5m) SMB + 30m 알루미늄 스풀 + 더블 엔드 스냅" },
+      { k: "구성", t: "5ft(1.5m) SMB 단품 (스풀·스냅 별매)" },
       { k: "사용", t: "구강 인플레이션 방식, 별도 호스 불필요" },
       { k: "색상", t: "형광 오렌지 단일 · 형광 핑크는 소싱처가 생산하지 않습니다" },
       { k: "배송", t: "미국 직수입 · 영업일 기준 7~12일" }
     ],
-    specs: { "구성": "5ft SMB + 30m 알루미늄 스풀", "재질": "210D 나일론 / 알루미늄", "컬러": "형광 오렌지" }
+    specs: { "구성": "5ft(1.5m) SMB 단품", "재질": "210D 나일론 · 열접합 이음새", "부풀린 크기": "길이 1.5m · 지름 약 15cm", "접었을 때": "25 × 10cm · 약 180g", "컬러": "형광 오렌지" }
+  },
+  {
+    id: "smb_spool", cat: ["us"], badge: "USA", country: "미국 직수입",
+    weightKg: 0.35, volKg: 0.36, boxCm: "18×15×8",
+    name: "알루미늄 핑거스풀 30m + 316 더블엔더 스냅",
+    sub: "장갑 낀 채로도 감기는 와이드 핸들 · 고가시성 라인",
+    krPrice: 59000, krPlace: "국내 시세 최고가", price: 40900,
+    img: "prod-smb-spool.jpg", soldout: false,
+    optionGroups: [
+      { name: "구성", type: "text", items: [
+        { label: "블랙 스풀 + 316 더블엔더 스냅" }
+      ]}
+    ],
+    thumbs: ["prod-smb-spool.jpg", "prod-smb.jpg"],
+    detailImgs: [
+      { src: "prod-smb-spool.jpg", cap: "30m 알루미늄 핑거스풀", sub: "장갑을 낀 채로도 감기 쉽게 손잡이를 넓게 뽑았습니다. 라인 30m가 감겨 있고 끝에는 316 더블엔더 스냅이 달려 있습니다." },
+      { src: "prod-smb.jpg", cap: "SMB와 함께 쓰는 구성", sub: "SMB를 세울 때 라인을 풀고, 상승 뒤에는 스풀에 다시 감습니다. SMB는 단품으로 따로 담을 수 있습니다." }
+    ],
+    story: "SMB를 세우거나 라인을 정리할 때 쓰는 30m 알루미늄 핑거스풀입니다. 손가락에 끼워 쓰는 넓은 중앙 홀과 매끈한 가장자리라 장갑을 낀 채로도 라인이 잘 풀리고 잘 감깁니다.",
+    story2: "끝에는 316 스테인리스 더블엔더 스냅이 달려 있어 BCD D링이나 SMB에 바로 걸 수 있습니다. 스풀만 필요한 분, 기존 SMB에 라인을 새로 챙기는 분을 위해 단품으로 열었습니다.",
+    whyCheap: "미국 직수입으로 국내 시세 최고가(다이브원 30m 스풀 59,000원 · 스냅링 포함)보다 18,100원 저렴합니다. 국내 최저가(아르곤 36,000원 · 스냅 별도)보다는 4,900원 높지만, 316 스냅이 포함된 가격입니다.",
+    checks: [
+      { k: "구성", t: "30m 알루미늄 핑거스풀 + 316 더블엔더 스냅 (SMB 별매)" },
+      { k: "라인", t: "나일론 2mm · 30m · 끝에 스위블 연결" },
+      { k: "소재", t: "아노다이징 알루미늄 스풀 · 316 스테인리스 스냅" },
+      { k: "배송", t: "미국 직수입 · 영업일 기준 7~12일" }
+    ],
+    specs: { "구성": "30m 스풀 + 316 더블엔더 스냅", "재질": "아노다이징 알루미늄 · 나일론 라인 · 316 스테인리스", "크기": "지름 9 × 폭 5cm", "무게": "약 300g (스냅 포함 340g)" }
   },
   {
     id: "magnet", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
@@ -1907,11 +2136,11 @@ const PRODUCTS = [
       { src: "prod-gull-boots.jpg", cap: "다이아몬드 러버솔", sub: "젖은 보트 갑판에서 발이 밀리지 않도록 바닥면을 다이아몬드 패턴으로 성형했습니다. 발목까지 덮는 길이라 수온이 낮은 계절에도 버팁니다." }
     ],
     story: "GULL 뮤·슈퍼뮤·와프·바라쿠다 핀에 맞춰 나오는 3mm 부츠입니다. 핀 풋포켓 안에서 발을 헐렁하지 않게 잡아 주고, 발목까지 덮어 찬물에서도 발끝이 덜 시립니다.",
-    story2: "뮤부츠는 실제 발보다 작게 나온다는 후기가 많습니다. 평소 250mm라면 260mm를 고르시는 편이 안전합니다.",
+    story2: "부츠는 발 실측 길이와 같은 cm를 고르는 것이 GULL 기준입니다. 발볼이 넓거나 두꺼운 양말을 신으면 한 사이즈 위(250mm 발에 260mm)를 권합니다.",
     whyCheap: "일본 현지 실판가로 들여와 국내 최저가(108,000원)보다 12% 낮췄습니다. 표시 가격에 국제운임이 포함되고, 관부가세는 결제 시 한도 초과분만 예상액으로 함께 선결제됩니다.",
     checks: [
       { k: "정품", t: "일본 GULL 정품 · 국내 재고 없이 일본에서 직수입" },
-      { k: "사이즈", t: "230~270mm 5사이즈 · 작게 나오므로 반 사이즈 위 권장" },
+      { k: "사이즈", t: "230~270mm 5사이즈 · 발 실측과 같은 cm 권장, 발볼 넓으면 한 사이즈 위" },
       { k: "호환", t: "GULL 뮤·슈퍼뮤·와프·바라쿠다 핀 전용 (타사 핀 비호환)" },
       { k: "A/S", t: "일본 내수 정품으로 국내 A/S는 제공되지 않습니다" },
       { k: "배송", t: "영업일 기준 7~12일" }
@@ -1946,7 +2175,7 @@ const PRODUCTS = [
     whyCheap: "일본 현지 실판가에 국제운임과 예상 관부가세(선결제)를 더해도 국내 정식 최저가보다 36% 낮습니다.",
     checks: [
       { k: "정품", t: "일본 GULL 정품 · 일본 정규 판매처에서 구매" },
-      { k: "사이즈", t: "M / L · 뮤부츠와 같은 사이즈로 고르시면 됩니다" },
+      { k: "사이즈", t: "M(맨발 25~26cm) / L(맨발 27~28cm) · 3mm 뮤부츠를 신으면 한 사이즈 크게" },
       { k: "사진", t: "사진은 블랙 실물컷입니다. 화이트·레드·옐로는 실물컷을 준비해 순차로 올립니다" },
       { k: "가격", t: "표시 가격에 국제운임 포함 · 관부가세는 결제 시 예상액 선결제 (통관 단계 추가 청구 없음)" },
       { k: "A/S", t: "일본 내수 정품으로 국내 A/S는 제공되지 않습니다" },
@@ -1972,7 +2201,8 @@ const KR_LOW = {
   snorkel:      { price: 45000,  src: "국내 실리콘 건식 스노클 최저가(2026-12-10 조사 · 링크 미보존)", url: "", asOf: "2026-12-10" },
   snap:         { price: 6000,   src: "국내 316 스냅볼트 2개 최저가(2026-12-10 조사 · 링크 미보존)", url: "", asOf: "2026-12-10" },
   mew:          { price: 178400, src: "GULL 뮤 핀 · 웨이브몰·다이브컴퍼니(무료배송, 리뷰 193)", url: "", asOf: "2026-12-10" },
-  smb:          { price: 101000, src: "서브렉 라이칸 SMB Diver Below 65,000 + 아르곤 핑거릴 30m 36,000 조합", url: "https://www.subrec.co.kr/", asOf: "2026-12-10" },
+  smb:          { price: 65000,  src: "서브렉 라이칸 SMB Diver Below 65,000 (무료배송)", url: "https://www.subrec.co.kr/", asOf: "2026-12-10" },
+  smb_spool:    { price: 36000,  src: "아르곤 핑거릴 30m 36,000 (스냅 별도) · 다이브원 30m 스풀 59,000(스냅링 포함)", url: "https://www.subrec.co.kr/", asOf: "2026-12-10" },
   magnet:       { price: 35000,  src: "세코다이브 마그네틱 호스 홀더 · 에스투알(배송 4,000원 별도)", url: "https://s2r.co.kr/product/seakodive-magnetic-hose-holder/749/", asOf: "2026-12-10" },
   pointer:      { price: 13500,  src: "레포샵 탐침봉 카테고리 최저가", url: "https://www.leposhop.com/shop/list.php?ca_id=503010", asOf: "2026-12-10" },
   mantis5:      { price: 150000, src: "GULL 만티스5 · 물노리·레스큐탑(배송 별도)", url: "https://www.moolnori.com/goods/goods_view.php?goodsNo=1000000174", asOf: "2026-12-10" },
@@ -2282,7 +2512,7 @@ const GUIDES = {
       ["M 블레이드", "27.5cm · 한 짝 750g"],
       ["L", "길이 58 × 폭 21 × 높이 8.4cm"],
       ["L 블레이드", "29cm · 한 짝 850g"],
-      ["사이즈 기준", "맨발 M 25~26 / L 27~28 · 뮤부츠 착용 시 한 사이즈 작게"]
+      ["사이즈 기준", "맨발 M 25~26 / L 27~28cm · 3mm 뮤부츠를 신으면 한 사이즈 크게(L)"]
     ],
     mat: [
       ["블레이드 · 풋포켓", "천연 고무 (KINUGAWA 러버)"],
@@ -2290,7 +2520,7 @@ const GUIDES = {
       ["마감", "라운드 블레이드 끝단"]
     ],
     steps: [
-      ["부츠와 함께 신을 때", "뮤부츠를 신으면 풋포켓이 꽉 끼므로 맨발 기준보다 한 사이즈 작은 핀을 고릅니다. 맨발 M(25~26cm)은 3mm 뮤부츠 24~25cm 발에 맞습니다."],
+      ["부츠와 함께 신을 때", "뮤부츠를 신으면 발이 두꺼워져 풋포켓이 좁아지므로, 같은 발이라면 맨발 기준보다 한 사이즈 큰 핀을 고릅니다. 맨발 M(25~26cm)인 발은 3mm 뮤부츠를 신으면 L(3mm 부츠 25~26cm)입니다."],
       ["착용", "발을 풋포켓 끝까지 넣고 뒤꿈치가 바닥에 닿았는지 확인합니다. 발가락이 구부러지면 한 사이즈 큰 핀이 맞습니다."],
       ["발차기", "무릎을 편 상태에서 아래로 누르는 다운킥 위주로 차면 물을 마지막까지 잡습니다. 상향 킥은 힘을 빼고 따라갑니다."]
     ],
@@ -2302,34 +2532,64 @@ const GUIDES = {
   },
 
   smb: {
-    img: "prod-smb-spool.jpg",
-    headline: "수면에서 내 위치를 배에 알리는 1.5m 부이와 30m 스풀 세트입니다.",
+    img: "prod-smb-buoy.jpg",
+    headline: "수면에서 내 위치를 배에 알리는 1.5m(5ft) 형광 부이입니다.",
     points: [
       "5ft(1.5m) SMB · 형광 오렌지",
-      "30m 알루미늄 핑거스풀 · 와이드 핸들",
-      "더블엔드 스냅으로 BCD에 고정"
+      "입으로 불어 채우는 구강 인플레이션 방식",
+      "접으면 25 × 10cm · 180g"
     ],
     size: [
-      ["SMB", "부풀린 길이 1.5m(5ft) · 지름 약 15cm"],
-      ["SMB 접었을 때", "25 × 10cm · 약 180g"],
-      ["스풀", "지름 9 × 폭 5cm · 라인 30m · 약 300g"],
-      ["세트 무게", "약 510g"]
+      ["부풀린 길이", "1.5m(5ft) · 지름 약 15cm"],
+      ["접었을 때", "25 × 10cm · 약 180g"],
+      ["고정", "하단 D링 · 볼트스냅으로 BCD에 연결"],
+      ["구성", "SMB 단품 (스풀·스냅 별매)"]
     ],
     mat: [
-      ["SMB", "210D 나일론 · 열접합 이음새"],
-      ["스풀", "아노다이징 알루미늄"],
-      ["라인", "나일론 2mm · 30m"],
-      ["스냅", "316 스테인리스 더블엔드"]
+      ["본체", "210D 나일론 · 열접합 이음새"],
+      ["입구", "구강 인플레이션 밸브 + 오버프레셔 배출"],
+      ["색상", "형광 오렌지"]
     ],
     steps: [
-      ["스풀 고정", "스냅으로 스풀을 BCD 오른쪽 D링에 걸고, SMB는 오른쪽 앞 주머니에 넣습니다. 라인이 풀려 있지 않은지 손으로 한 번 확인합니다."],
-      ["안전정지에서 채우기", "5m 안전정지에서 마우스피스를 물고 입으로 불어 세운 뒤 남은 공기는 BCD 인플레이터로 채웁니다. 라인을 팽팽하게 잡아 곧게 세웁니다."],
+      ["BCD에 고정", "볼트스냅으로 SMB 하단 D링을 BCD 오른쪽 D링에 걸고, 접은 부이는 오른쪽 앞 주머니에 넣습니다."],
+      ["안전정지에서 채우기", "5m 안전정지에서 마우스피스를 물고 입으로 불어 세운 뒤 남은 공기는 BCD 인플레이터로 채웁니다. 스풀 라인을 팽팽하게 잡아 곧게 세웁니다."],
+      ["상승 정리", "라인을 감으며 천천히 상승하고, 수면에서 공기를 빼 접어 정리합니다."]
+    ],
+    care: [
+      "사용 후 안쪽까지 담수로 헹구고 완전히 말립니다. 젖은 채 접어 두면 곰팡이가 낍니다.",
+      "열과 직사광선을 피해 보관합니다. 나일론은 오래 볕에 두면 약해집니다.",
+      "밸브에 모래가 끼면 물로 헹군 뒤 말립니다."
+    ]
+  },
+
+  smb_spool: {
+    img: "prod-smb-spool.jpg",
+    headline: "SMB를 세우고 라인을 정리하는 30m 알루미늄 핑거스풀입니다.",
+    points: [
+      "30m 나일론 라인 · 스위블 연결",
+      "장갑 낀 채로 감기는 와이드 핸들",
+      "316 더블엔더 스냅 포함"
+    ],
+    size: [
+      ["스풀", "지름 9 × 폭 5cm"],
+      ["라인", "나일론 2mm · 30m"],
+      ["무게", "약 300g (스냅 포함 340g)"],
+      ["구성", "스풀 + 316 더블엔더 스냅 (SMB 별매)"]
+    ],
+    mat: [
+      ["스풀", "아노다이징 알루미늄"],
+      ["라인", "나일론 2mm · 끝에 스위블"],
+      ["스냅", "316 스테인리스 더블엔더"]
+    ],
+    steps: [
+      ["BCD에 걸기", "더블엔더 스냅으로 스풀을 BCD 오른쪽 D링에 겁니다. 라인이 풀려 있지 않은지 손으로 한 번 확인합니다."],
+      ["라인 풀기", "SMB를 세울 때 스풀을 손가락에 끼우고 라인을 풉니다. 장갑을 낀 채로도 중앙 홀이 넓어 잘 풀립니다."],
       ["상승 정리", "라인을 감으며 천천히 상승하고, 수면에서 스풀을 감아 정리합니다. 배에서 회수할 때 라인을 당기면 손이 베일 수 있습니다."]
     ],
     care: [
-      "사용 후 SMB 안쪽까지 담수로 헹구고 완전히 말립니다.",
-      "스풀 라인은 팽팽하게 감아 두고, 염수 세척 후 마른 천으로 물기를 닦습니다.",
-      "라인이 마모되면 교체하세요. 마모된 라인은 장력에 끊어집니다."
+      "사용 후 담수로 헹구고 알루미늄 표면을 마른 천으로 닦습니다.",
+      "라인은 팽팽하게 감아 두고, 마모되면 교체합니다. 마모된 라인은 장력에 끊어집니다.",
+      "스냅 스프링에 모래가 끼면 물로 헹궈 말립니다."
     ]
   },
 
@@ -2605,7 +2865,7 @@ const GUIDES = {
       ["밑창", "러버 5mm"]
     ],
     steps: [
-      ["사이즈 고르기", "이 부츠는 작게 나옵니다. 평소 250mm라면 260mm를 고르는 편이 안전합니다."],
+      ["사이즈 고르기", "발 실측 길이와 같은 cm를 고릅니다. 243~250mm면 250mm, 252~258mm면 260mm입니다. 발볼이 넓으면 한 사이즈 위를 고르세요."],
       ["신기", "발등 저지 부분을 잡고 발을 넣은 뒤 뒤꿈치를 바닥에 두 번 두드려 자리를 잡습니다."],
       ["핀 착용", "핀 풋포켓에 넣고 발가락 끝이 걸리지 않는지 확인합니다. 부츠와 핀 사이에 틈이 크면 핀이 헐렁해집니다."]
     ],
@@ -2638,7 +2898,7 @@ const GUIDES = {
     ],
     steps: [
       ["경도 선택", "블랙은 하드 스펙으로 힘이 실리는 대신 다리 부담이 큽니다. 오래 차는 투어라면 스탠다드 색을 고릅니다."],
-      ["착용", "발을 끝까지 넣고 뒤꿈치가 닿는지 확인합니다. 뮤부츠와 함께 신으면 한 사이즈 작게 고릅니다."],
+      ["착용", "발을 끝까지 넣고 뒤꿈치가 닿는지 확인합니다. 뮤부츠와 함께 신으면 같은 발이라도 한 사이즈 크게 고릅니다."],
       ["발차기", "무릎을 펴고 크게 차되 상향 킥은 힘을 뺍니다. 긴 블레이드는 끝에서 물을 놓치지 않아 조류에서 유리합니다."]
     ],
     care: [
@@ -2654,45 +2914,55 @@ const GUIDES = {
    ───────────────────────────────────────────── */
 const SIZING = {
   mew: {
-    title: "발 실측으로 고르는 사이즈",
-    head: ["핀", "맨발", "3mm 뮤부츠", "5mm 뮤부츠"],
+    title: "발 실측으로 고르는 핀 사이즈 (GULL 공식 기준)",
+    head: ["발 실측(맨발)", "맨발로 신을 때", "3mm 뮤부츠 + 핀", "5mm 부츠 + 핀"],
+    hl: 1,
     rows: [
-      ["M", "25~26cm", "24~25cm", "23~24cm"],
-      ["L", "27~28cm", "25~26cm", "24~25cm"]
+      ["240~250mm", "—", "M", "L"],
+      ["250~260mm", "M", "L", "—"],
+      ["260~270mm", "상담", "—", "—"],
+      ["270~280mm", "L", "—", "—"]
     ],
     tips: [
-      "부츠를 신으면 풋포켓이 좁아집니다. 맨발 M(25~26cm)은 3mm 뮤부츠 24~25cm 발에 맞습니다.",
-      "발볼이 넓거나 발등이 높으면 한 사이즈 위를 고르세요.",
-      "신었을 때 발가락 끝에 5mm 정도 여유가 있고 뒤꿈치가 들리지 않으면 맞는 크기입니다."
+      "GULL 공식 부츠 대응표(gull.kinugawa-net.co.jp)를 발 실측 기준으로 뒤집은 표입니다. M은 맨발 250~260mm · 3mm 뮤부츠 240~250mm · 5mm 부츠 230~240mm, L은 맨발 270~280mm · 3mm 뮤부츠 250~260mm · 5mm 부츠 240~250mm에 맞습니다.",
+      "부츠를 신으면 핀은 한 사이즈 커집니다. 같은 발 255mm라도 맨발은 M, 3mm 뮤부츠를 신으면 L입니다.",
+      "— 는 공식 표에 맞는 사이즈가 없거나(XS·S·MS·XL) 저희가 들여오지 않는 경우입니다. 260~270mm는 GULL 표에서 M(26cm)과 L(27cm) 사이가 비어 있어, 265mm 전후는 상품 문의로 남겨 주세요.",
+      "발볼이 넓거나 발등이 높으면 한 사이즈 크게, 신었을 때 발가락 끝에 5mm 여유가 남으면 맞는 크기입니다."
     ]
   },
   gull_warp: {
-    title: "발 실측으로 고르는 사이즈",
-    head: ["핀", "맨발", "3mm 뮤부츠", "5mm 뮤부츠"],
+    title: "발 실측으로 고르는 핀 사이즈 (GULL 공식 기준)",
+    head: ["발 실측(맨발)", "맨발로 신을 때", "3mm 뮤부츠 + 핀", "5mm 부츠 + 핀"],
+    hl: 1,
     rows: [
-      ["M", "25~26cm", "24~25cm", "23~24cm"],
-      ["L", "27~28cm", "25~26cm", "24~25cm"]
+      ["240~250mm", "—", "M", "L"],
+      ["250~260mm", "M", "L", "—"],
+      ["260~270mm", "상담", "—", "—"],
+      ["270~280mm", "L", "—", "—"]
     ],
     tips: [
-      "와프는 블레이드가 길어 발에 걸리는 힘이 큽니다. 부츠를 신으면 한 사이즈 작게 고르세요.",
-      "블랙은 하드 스펙이라 다리 힘이 약하면 발등이 아플 수 있습니다. 오래 차는 투어라면 맨발 기준으로 여유 있게 고릅니다.",
-      "발가락이 구부러지면 한 사이즈 위, 뒤꿈치가 들리면 한 사이즈 아래입니다."
+      "와프와 뮤는 GULL 공식 부츠 대응표가 같습니다. M은 맨발 250~260mm · 3mm 뮤부츠 240~250mm · 5mm 부츠 230~240mm, L은 맨발 270~280mm · 3mm 뮤부츠 250~260mm · 5mm 부츠 240~250mm에 맞습니다.",
+      "부츠를 신으면 핀은 한 사이즈 커집니다. 같은 발 255mm라도 맨발은 M, 3mm 뮤부츠를 신으면 L입니다.",
+      "와프는 블레이드가 길어 발에 걸리는 힘이 큽니다. 부츠와 함께 신을 때는 위 표의 3mm 뮤부츠 칸을 보세요.",
+      "블랙은 하드 스펙이라 다리 힘이 약하면 발등이 아플 수 있습니다. 오래 차는 투어라면 스탠다드(레드·옐로)를 고릅니다."
     ]
   },
   gull_boots: {
-    title: "발길이(mm)로 고르는 사이즈",
-    head: ["부츠", "실제 발길이", "이럴 때"],
+    title: "부츠 사이즈별로 맞는 핀 (GULL 공식 기준)",
+    head: ["부츠", "이 부츠에 맞는 발", "이 부츠에 맞는 핀"],
     rows: [
-      ["230", "225~232mm", "평소 운동화 225~230"],
-      ["240", "233~240mm", "평소 운동화 235~240"],
-      ["250", "243~250mm", "평소 운동화 245~250"],
-      ["260", "252~258mm", "평소 운동화 255~260"],
-      ["270", "262~268mm", "평소 운동화 265~270"]
+      ["230mm", "225~232mm", "— (S·MS 필요)"],
+      ["240mm", "233~240mm", "M"],
+      ["250mm", "243~250mm", "M · L"],
+      ["260mm", "252~258mm", "L"],
+      ["270mm", "262~268mm", "— (XL 필요)"]
     ],
+    hl: 2,
     tips: [
-      "이 부츠는 작게 나옵니다. 평소 250mm라면 260mm를 고르는 편이 안전합니다.",
-      "발볼이 넓거나 발등이 높으면 한 사이즈 더 올립니다.",
-      "5mm 부츠 양말이나 두꺼운 양말을 신는다면 반 사이즈 위를 고르세요."
+      "부츠 사이즈와 핀 사이즈는 다릅니다. GULL 공식 부츠 대응표(3mm 뮤부츠) 기준으로 250mm 부츠에는 M·L 핀이 모두 맞고, 260mm 부츠에는 L이 맞습니다.",
+      "부츠는 발 실측 길이와 같은 cm를 고르는 것이 GULL 기준입니다. 243~250mm면 250mm, 252~258mm면 260mm입니다.",
+      "250mm 부츠에서 M은 딱 맞게, L은 여유 있게 맞습니다. 발등이 높거나 두꺼운 양말을 신으면 L을 고르세요.",
+      "저희는 핀을 M·L만 들여옵니다. 230mm 부츠(S·MS)와 270mm 부츠(XL)에 맞는 핀은 취급하지 않습니다."
     ]
   },
   kr_gloves: {
@@ -2749,6 +3019,149 @@ const SIZING = {
       "마스크·스노클·래시가드·수건은 여유 있게 들어갑니다."
     ]
   }
+};
+
+
+/* ─────────────────────────────────────────────
+   GULL 핀 ↔ 뮤부츠 사이즈 매칭 (2026-12-11 사장님 지시)
+   · 출처: GULL 공식 부츠 대응표 (gull.kinugawa-net.co.jp MEW / WARP)
+     MEW  M: 맨발 25~26 · 3mm 24~25 · 5mm 23~24cm / L: 맨발 27~28 · 3mm 25~26 · 5mm 24~25cm
+     WARP 부츠 대응표는 MEW와 동일 (S 23~24 / M 25~26 / L 27~28 / XL 28~29cm)
+   · 3mm 뮤부츠 대응: 부츠 24cm → MS·M / 25cm → M·L / 26cm → L / 27cm → XL
+   · 화면에서는 mm로 계산한다.
+   ───────────────────────────────────────────── */
+const GULL_FINS = {
+  mew: [
+    { s: "XS", bare: [220, 230], b3: null,       b5: null },
+    { s: "S",  bare: [230, 240], b3: [220, 230], b5: null },
+    { s: "MS", bare: [240, 250], b3: [230, 240], b5: [220, 230] },
+    { s: "M",  bare: [250, 260], b3: [240, 250], b5: [230, 240] },
+    { s: "L",  bare: [270, 280], b3: [250, 260], b5: [240, 250] },
+    { s: "XL", bare: [280, 290], b3: [270, 280], b5: [250, 260] }
+  ],
+  gull_warp: [
+    { s: "S",  bare: [230, 240], b3: [220, 230], b5: null },
+    { s: "M",  bare: [250, 260], b3: [240, 250], b5: [230, 240] },
+    { s: "L",  bare: [270, 280], b3: [250, 260], b5: [240, 250] },
+    { s: "XL", bare: [280, 290], b3: [270, 280], b5: [250, 260] }
+  ]
+};
+const GULL_STOCK = { mew: ["M", "L"], gull_warp: ["M", "L"] };
+const GULL_BOOT_FIT = { "230mm": ["S", "MS"], "240mm": ["MS", "M"], "250mm": ["M", "L"], "260mm": ["L"], "270mm": ["XL"] };
+const GULL_BOOT_FOOT = { "230mm": "225~232mm", "240mm": "233~240mm", "250mm": "243~250mm", "260mm": "252~258mm", "270mm": "262~268mm" };
+const FIT_FEET = [240, 245, 250, 255, 260, 265, 270, 275, 280];
+let FIT_MM = null;
+
+/* 옵션 그룹에서 지금 고른 사이즈 라벨만 뽑는다 ("M · 25~26cm" → "M") */
+function sizePickOf(p, sel) {
+  const groups = p.optionGroups || [];
+  let gi = groups.findIndex(g => /사이즈/.test(g.name || ""));
+  if (gi < 0) gi = 0;
+  const g = groups[gi];
+  const it = g && g.items ? g.items[(sel || [])[gi]] : null;
+  return { gi, label: it ? String(it.label).split("·")[0].trim() : "" };
+}
+
+/* 발 실측(mm) + 신발 종류 → 맞는 핀 사이즈. 취급하지 않는 사이즈면 official에 공식 사이즈가 담긴다 */
+function finForFoot(model, mm, mode) {
+  const rows = GULL_FINS[model] || [];
+  const stock = GULL_STOCK[model] || [];
+  const within = rows.filter(r => r[mode] && mm >= r[mode][0] && mm <= r[mode][1]);
+  const ok = within.filter(r => stock.indexOf(r.s) >= 0);
+  if (ok.length) return { s: (mode === "bare" ? ok[0] : ok[ok.length - 1]).s, official: within.map(r => r.s) };
+  return { s: null, official: within.map(r => r.s) };
+}
+
+function finResultHTML(p, mm, cur) {
+  const one = mode => {
+    const f = finForFoot(p.id, mm, mode);
+    if (f.s) return `<b>${f.s}</b>`;
+    if (f.official.length) return `<span class="bad">${f.official.join("·")} 필요 (미취급)</span>`;
+    return `<span class="bad">공식 표에 없는 구간</span>`;
+  };
+  const b3 = finForFoot(p.id, mm, "b3");
+  const warn = (b3.s && cur && b3.s !== cur)
+    ? ` <span class="bad">→ 3mm 뮤부츠를 신으시면 지금 고르신 ${esc(cur)}이 아니라 ${b3.s}입니다.</span>`
+    : "";
+  return `발 <b>${mm}mm</b> 기준 — 맨발 ${one("bare")} · 3mm 뮤부츠 ${one("b3")} · 5mm 부츠 ${one("b5")}${warn}`;
+}
+
+function finFitBoxHTML(p, cur) {
+  const rows = GULL_FINS[p.id] || [];
+  const row = rows.find(r => r.s === cur);
+  if (!row) return "";
+  const rng = a => (a ? `${a[0]}~${a[1]}mm` : "—");
+  const mid = Math.round((row.bare[0] + row.bare[1]) / 2);
+  const f3 = finForFoot(p.id, mid, "b3");
+  let line;
+  if (f3.s) {
+    line = `발 실측 <b>${row.bare[0]}~${row.bare[1]}mm</b>는 맨발 <b>${cur}</b> — 같은 발에 3mm 뮤부츠를 신으면 <b>${f3.s}</b>`;
+  } else if (f3.official.length) {
+    line = `발 실측 <b>${row.bare[0]}~${row.bare[1]}mm</b>는 맨발 <b>${cur}</b> — 3mm 뮤부츠를 신으면 <b>${f3.official.join("·")}</b>가 필요해 저희가 취급하지 않습니다`;
+  } else {
+    line = `발 실측 <b>${row.bare[0]}~${row.bare[1]}mm</b>는 맨발 <b>${cur}</b>`;
+  }
+  const bootLine = row.b3 ? `3mm 뮤부츠를 신는 분은 발 <b>${rng(row.b3)}</b>까지 이 핀을 고르세요.` : "";
+  return `<div class="fit-box" id="fit-box">
+    <div class="fit-head">
+      <span class="fit-k">지금 선택하신 사이즈 기준</span>
+      <b class="fit-now">${esc(cur)}</b>
+      <span class="fit-src">GULL 공식 부츠 대응표</span>
+    </div>
+    <div class="fit-grid">
+      <div class="fit-cell"><span>맨발로 신을 때</span><b>${rng(row.bare)}</b></div>
+      <div class="fit-cell key"><span>3mm 뮤부츠 + 이 핀</span><b>${rng(row.b3)}</b><em>부츠를 신으면 핀은 한 사이즈 크게</em></div>
+      <div class="fit-cell"><span>5mm 부츠 + 이 핀</span><b>${rng(row.b5)}</b>${row.b5 ? "" : "<em>5mm는 미취급</em>"}</div>
+    </div>
+    <p class="fit-line">${line}. ${bootLine}</p>
+    <div class="fit-pick">
+      <span class="fit-pick-l">내 발 실측(mm)을 고르면 바로 맞춰 드립니다</span>
+      <div class="fit-btns">${FIT_FEET.map(mm => `<button data-mm="${mm}" class="${FIT_MM === mm ? "on" : ""}" onclick="pickFoot(${mm})">${mm}</button>`).join("")}</div>
+      <p class="fit-res${FIT_MM ? " show" : ""}" id="fit-res">${FIT_MM ? finResultHTML(p, FIT_MM, cur) : ""}</p>
+    </div>
+    <p class="fit-note">GULL 공식 부츠 대응표(3mm 뮤부츠 기준)를 그대로 옮긴 값입니다. 5mm 부츠와 XS·S·MS·XL은 저희가 들여오지 않습니다. 260~270mm는 공식 표에서 M(26cm)과 L(27cm) 사이가 비어 있어 상품 문의로 확인해 주세요.</p>
+  </div>`;
+}
+
+function bootFitBoxHTML(p, cur) {
+  const fins = GULL_BOOT_FIT[cur] || [];
+  const ok = fins.filter(f => (GULL_STOCK[p.id] || ["M", "L"]).indexOf(f) >= 0);
+  let finTxt, note;
+  if (!fins.length) { finTxt = "—"; note = ""; }
+  else if (!ok.length) { finTxt = "—"; note = `${fins.join("·")} 핀이 필요해 저희가 취급하지 않습니다`; }
+  else if (ok.length === 2) { finTxt = ok.join(" · "); note = "M은 딱 맞게, L은 여유 있게 맞습니다"; }
+  else { finTxt = ok[0]; note = `${ok[0]} 핀이 맞습니다`; }
+  return `<div class="fit-box" id="fit-box">
+    <div class="fit-head">
+      <span class="fit-k">지금 선택하신 부츠 기준</span>
+      <b class="fit-now">${esc(cur)}</b>
+      <span class="fit-src">GULL 공식 부츠 대응표</span>
+    </div>
+    <div class="fit-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <div class="fit-cell"><span>이 부츠에 맞는 발</span><b>${GULL_BOOT_FOOT[cur] || "—"}</b></div>
+      <div class="fit-cell key"><span>이 부츠에 맞는 핀</span><b>${finTxt}</b>${note ? `<em>${note}</em>` : ""}</div>
+    </div>
+    <p class="fit-line">부츠와 핀은 <b>다른 사이즈</b>입니다. 같은 250mm라도 부츠는 250mm, 핀은 <b>M 또는 L</b>입니다.</p>
+    <p class="fit-note">GULL 공식 부츠 대응표(3mm 뮤부츠) 기준입니다. 부츠는 발 실측 길이와 같은 cm를 고르고, 발볼이 넓으면 한 사이즈 위를 고르세요. 230mm(S·MS)와 270mm(XL) 부츠에 맞는 핀은 취급하지 않습니다.</p>
+  </div>`;
+}
+
+function fitBoxHTML(p, sel) {
+  const cur = sizePickOf(p, sel).label;
+  if (GULL_FINS[p.id]) return finFitBoxHTML(p, cur);
+  if (GULL_BOOT_FIT[cur]) return bootFitBoxHTML(p, cur);
+  return "";
+}
+
+/* 발 실측 버튼 */
+window.pickFoot = function (mm) {
+  FIT_MM = Number(mm);
+  const p = DETAIL.p;
+  document.querySelectorAll(".fit-btns button").forEach(b => b.classList.toggle("on", Number(b.dataset.mm) === FIT_MM));
+  const res = $("fit-res");
+  if (!res || !p || !GULL_FINS[p.id]) return;
+  res.innerHTML = finResultHTML(p, FIT_MM, sizePickOf(p, DETAIL.sel).label);
+  res.classList.add("show");
 };
 
 /* ─────────────────────────────────────────────
@@ -3328,6 +3741,7 @@ window.openDetail = function (id) {
 
   DETAIL.p = p;
   DETAIL.sel = defaultSel(p);
+  FIT_MM = null;
 
   const { unit, dc } = priceBits(p, DETAIL.sel);
   const cf = productCustoms(p, unit);
@@ -3431,7 +3845,11 @@ window.openDetail = function (id) {
         <div class="st-card-h"><b>📐 ${esc(sz.title)}</b><span>Sizing</span></div>
         <table class="st-table">
           <thead><tr>${sz.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
-          <tbody>${sz.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+          <tbody>${sz.rows.map((r, ri) => `<tr${sz.hl === ri ? ' class="hl"' : ""}>${r.map(c => {
+            const t = String(c);
+            const cls = t === "—" ? ' class="na"' : (/^[A-Z]{1,2}$/.test(t) ? ' class="fit"' : "");
+            return `<td${cls}>${esc(t)}</td>`;
+          }).join("")}</tr>`).join("")}</tbody>
         </table>
         <ul class="st-size-tip">${sz.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
       </div>` : ""}
@@ -3446,7 +3864,7 @@ window.openDetail = function (id) {
     + (p.domestic ? "" : `<tr><th>배송 무게</th><td>실무게 ${p.weightKg}kg · 부피무게 ${p.volKg}kg (${esc(p.boxCm)}cm ÷ 6,000) · 적용 ${shipKg(p).toFixed(2)}kg</td></tr>`);
 
   $("detail-content").innerHTML = `
-    <div class="d-nav"><button onclick="goHome()" style="background:none;border:0;padding:0;color:var(--cobalt);font-size:11px;cursor:pointer;">← 목록으로</button> &nbsp;/&nbsp; ${esc(p.country)}</div>
+    <div class="d-nav"><button onclick="goHome()" style="background:none;border:0;padding:0;color:var(--cobalt);font-size:12.5px;cursor:pointer;">← 목록으로</button> &nbsp;/&nbsp; ${esc(p.country)}</div>
 
     <div class="d-top">
       <div class="d-gallery">
@@ -3473,6 +3891,7 @@ window.openDetail = function (id) {
         </div>
 
         ${groups}
+        ${fitBoxHTML(p, DETAIL.sel)}
         ${(p.optionGroups && p.optionGroups.length) ? `<div class="selected-line">선택 · <b id="sel-line">${esc(optSummary(p, DETAIL.sel))}</b></div>` : ""}
 
         <div class="d-cta">
@@ -3540,8 +3959,8 @@ window.openDetail = function (id) {
         <p class="sec-eyebrow">Review</p>
         <h3 class="sec-title">실구매 후기</h3>
         <div style="background:var(--paper);padding:34px 20px;text-align:center;border-radius:2px;">
-          <p style="margin:0 0 6px;font-size:13px;font-weight:600;">실구매 후기 준비중</p>
-          <p style="margin:0;font-size:12px;color:var(--ink-3);line-height:1.7;">구매하신 분들의 후기를 순차적으로 정리해 올리고 있습니다.<br>상품에 대한 문의는 오른쪽 아래 CS 버튼으로 남겨주세요.</p>
+          <p style="margin:0 0 8px;font-size:15px;font-weight:700;">실구매 후기 준비중</p>
+          <p style="margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.75;">구매하신 분들의 후기를 순차적으로 정리해 올리고 있습니다.<br>상품에 대한 문의는 오른쪽 아래 CS 버튼으로 남겨주세요.</p>
         </div>
       </section>
 
@@ -3586,6 +4005,19 @@ window.pickOpt = function (el) {
   el.classList.add("active");
   DETAIL.sel[gi] = ii;
   if ($("sel-line")) $("sel-line").textContent = optSummary(DETAIL.p, DETAIL.sel);
+
+  /* 사이즈 안내 박스를 지금 선택에 맞춰 다시 그린다 */
+  const fitEl = $("fit-box");
+  if (fitEl) {
+    const html = fitBoxHTML(DETAIL.p, DETAIL.sel);
+    if (html) {
+      fitEl.outerHTML = html;
+      if (FIT_MM) {
+        const res = $("fit-res");
+        if (res) { res.innerHTML = finResultHTML(DETAIL.p, FIT_MM, sizePickOf(DETAIL.p, DETAIL.sel).label); res.classList.add("show"); }
+      }
+    }
+  }
 
   const pb = priceBits(DETAIL.p, DETAIL.sel);
   const numEl = $("d-price-num"), offEl = $("d-off"), saveEl = $("d-save-line");
@@ -4011,7 +4443,7 @@ function renderCart() {
     </div>
     ${customsHTML}
     ${hiddenKrHTML}
-    <p style="margin:12px 0 0;font-size:11px;color:var(--ink-3);line-height:1.7;">${shipNote}</p>
+    <p style="margin:12px 0 0;font-size:13px;color:var(--ink-2);line-height:1.75;">${shipNote}</p>
     <a id="cart-order" href="prompt:수심마켓 장바구니 상품 기준으로 주문 진행해 주세요. 예상 관부가세는 결제 시 선결제로 합산됩니다." class="btn-ink" style="margin-top:20px;">주문 요청하기</a>
   `;
   const orderEl = $("cart-order");
