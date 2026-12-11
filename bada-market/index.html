@@ -3735,8 +3735,15 @@ function saveLineText(p, unit) {
 function comboSold(p, sel) {
   return (p.soldCombos || []).some(c => c.every((v, i) => sel[i] === v));
 }
-/* 상세 하단·스티키 주문 버튼을 품절 상태(상품 품절·색상×사이즈 품절)에 맞춘다 */
-function syncBuy(p) {
+/* 선택한 옵션 기준 관부가세 안내 — 옵션 추가금이 붙는 상품은 가격을 바꾸면 이 줄도 다시 그린다 */
+function dutyNoteHTML(p, unit) {
+  const cf = productCustoms(p, unit);
+  if (!cf) return "";
+  return `${customsBadgeHTML(cf)}<br>${cf.over
+    ? `예상 ${won(cf.total)}원(관세 8% ${won(cf.duty)} + 부가세 10% ${won(cf.vat)})이 결제 시 상품·배송비와 함께 선결제되어 통관 단계에서 추가 청구되지 않습니다.`
+    : `물품가 약 ${usdRound(cf.goodsWon)} · 면세 한도 $${cf.limitUsd}(${won(cf.limitWon)}원) 이내라 붙는 관부가세가 없습니다.`}`;
+}
+/* 상세 하단·스티키 주문 버튼을 품절 상태(상품 품절·색상×사이즈 품절)에 맞춘다 */function syncBuy(p) {
   const out = p.soldout || comboSold(p, DETAIL.sel);
   const label = p.soldout ? "일시 품절 · 재입고 예정"
     : (comboSold(p, DETAIL.sel) ? "선택한 색상은 이 사이즈가 품절입니다" : "장바구니 담기");
@@ -3944,9 +3951,7 @@ window.openDetail = function (id) {
             ? "해외직구 · 영업일 기준 7~12일<br>알리 직발송 무료배송 (배대지 비용 없음)"
             : `해외직구 · 영업일 기준 7~12일<br>무게·부피별 배대지 배송비 자동 산정 (<span class="nw">적용 ${shipKg(p).toFixed(2)}kg</span>)`)}</span></div>
           ${p.domestic ? "" : `<div class="d-note"><b>통관</b><span>개인통관고유부호만 입력<br>별도 배대지 가입이 필요 없습니다</span></div>`}
-          ${cf ? `<div class="d-note"><b>관부가세</b><span>${customsBadgeHTML(cf)}<br>${cf.over
-            ? `예상 ${won(cf.total)}원(관세 8% ${won(cf.duty)} + 부가세 10% ${won(cf.vat)})이 결제 시 상품·배송비와 함께 선결제되어 통관 단계에서 추가 청구되지 않습니다.`
-            : `물품가 약 ${usdRound(cf.goodsWon)} · 면세 한도 $${cf.limitUsd}(${won(cf.limitWon)}원) 이내라 붙는 관부가세가 없습니다.`}</span></div>` : ""}
+          ${cf ? `<div class="d-note"><b>관부가세</b><span id="d-duty">${dutyNoteHTML(p, unit)}</span></div>` : ""}
           <div class="d-note"><b>교환</b><span>수령 후 7일 이내 미사용 시 가능</span></div>
         </div>
       </div>
@@ -4069,6 +4074,8 @@ window.pickOpt = function (el) {
   if ($("buy-price")) $("buy-price").textContent = won(pb.unit) + "원";
   if ($("d-cmp-price")) $("d-cmp-price").textContent = won(pb.unit) + "원";
   if ($("d-cmp-bar")) $("d-cmp-bar").style.width = Math.min(100, Math.round((pb.unit / DETAIL.p.krPrice) * 100)) + "%";
+  const dutyEl = $("d-duty");
+  if (dutyEl) dutyEl.innerHTML = dutyNoteHTML(DETAIL.p, pb.unit);
 
   syncBuy(DETAIL.p);
   if (comboSold(DETAIL.p, DETAIL.sel)) showToast("이 색상은 해당 사이즈가 품절입니다");
