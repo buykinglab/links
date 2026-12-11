@@ -224,6 +224,24 @@
     padding:2px 7px; border-radius:6px; margin-right:auto;
   }
   .ap.done .amt{background:#fff}
+  .ap-copyall{flex:none; margin-left:auto; white-space:nowrap}
+  .card-head .ap-copyall + .badge{margin-left:8px}
+
+  /* 결재 승인 → 채팅 실행 지시 (미니앱 prompt: 브리지) */
+  .ap-run{margin-top:10px; padding-top:9px; border-top:1px dashed var(--line-2); display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  .ap-run-k{width:100%; font-size:10.5px; font-weight:700; color:var(--cobalt); letter-spacing:-.01em}
+  .ap-run-go{
+    display:inline-flex; align-items:center; gap:5px; background:var(--cobalt); color:#fff;
+    border-radius:8px; padding:6px 11px; font-size:11.5px; font-weight:700; text-decoration:none;
+  }
+  .ap-run-go:hover{background:var(--cobalt-2)}
+  .ap-run .btn-s{background:#fff}
+  .ap-run-note{width:100%; font-size:10.5px; color:var(--ink-3); line-height:1.55}
+  .ap-copybox{
+    width:100%; margin-top:6px; border:1px solid var(--line-2); border-radius:8px; padding:8px 9px;
+    font-family:var(--font); font-size:11px; line-height:1.55; color:var(--ink-2);
+    background:var(--surface-2); resize:vertical; min-height:72px;
+  }
 
   .log{position:relative; padding-left:18px}
   .log::before{content:''; position:absolute; left:4px; top:6px; bottom:8px; width:1px; background:var(--line)}
@@ -319,7 +337,7 @@
     width:56px; height:56px; flex:none; border-radius:11px; border:1px solid var(--line);
     background:#fff; object-fit:cover;
   }
-  .prod-name{font-size:13px; font-weight:700; letter-spacing:-.015em; line-height:1.4}
+  .prod-name{font-size:13px; font-weight:700; letter-spacing:-.015em; line-height:1.4; min-height:2.8em}
   .prod-meta{display:flex; flex-wrap:wrap; gap:4px; margin-top:4px}
   .chip{
     font-family:var(--mono); font-size:9.5px; letter-spacing:.03em; color:var(--ink-3);
@@ -348,7 +366,7 @@
     background:rgba(255,255,255,.9); box-shadow:0 0 0 1px rgba(15,23,42,.10);
   }
   .note{font-size:10.5px; line-height:1.5; color:var(--ink-3); margin-top:9px}
-  .prod-foot{display:flex; align-items:center; gap:6px; margin-top:11px; padding-top:10px; border-top:1px solid var(--line)}
+  .prod-foot{display:flex; align-items:center; gap:6px; margin-top:auto; padding-top:10px; border-top:1px solid var(--line)}
   .prod-foot .tiny{margin-right:auto}
   .prod.is-sold .thumb{filter:grayscale(1); opacity:.55}
   .prod.is-sold .prod-name{color:var(--ink-3)}
@@ -427,10 +445,11 @@
     color:var(--cobalt); border:1px solid var(--cobalt-line); border-radius:4px; padding:0 4px; flex:none;
   }
   .doing{
-    display:flex; align-items:center; gap:6px; margin-top:auto; padding-top:10px;
-    font-size:11px; color:var(--ink-2); border-top:1px solid var(--line); margin-top:11px;
+    display:flex; align-items:flex-start; gap:6px; margin-top:auto; padding-top:10px;
+    font-size:11px; color:var(--ink-2); border-top:1px solid var(--line); line-height:1.5;
   }
-  .doing b{font-weight:600}
+  .doing .dot{margin-top:5px}
+  .doing b{font-weight:600; min-width:0}
 
   /* ============ team jobs (예약 작업 현황) ============ */
   .jobs{display:flex; flex-direction:column}
@@ -633,6 +652,7 @@
           <div class="card-head">
             <span class="ico" data-ico="clipboard"></span>
             <div><h2>사장님 결재함</h2><p>돈이 나가거나 가격이 바뀌는 일만 모았습니다</p></div>
+            <button class="btn-s ap-copyall" data-copyrun="all">승인 지시문 복사</button>
             <span class="right badge b-wait" id="ap-count">—</span>
           </div>
           <div id="approvals"></div>
@@ -1102,11 +1122,14 @@
   }
   var APPROVALS = [
     { id:'ap-sample', title:'샘플 발주 — M206·스노클·EVA 케이스', amt:'금액 협의',
-      d:'ZMZ DIVE 한 곳에서 3종 동시 견적 · 같은 공장이라 운임이 묶입니다 · 한·중 FTA 원산지증명 발급 여부까지 확인' },
+      d:'ZMZ DIVE 한 곳에서 3종 동시 견적 · 같은 공장이라 운임이 묶입니다 · 한·중 FTA 원산지증명 발급 여부까지 확인',
+      exec:'수심마켓 운영 매니저에서 결재 승인했습니다: 샘플 발주 — M206 마스크·건식 스노클·EVA 케이스(ZMZ DIVE 3종 동시 견적, 한·중 FTA 원산지증명 포함). 승인된 대로 견적 요청 메일을 보내고 회신 조건을 정리해 주세요.' },
     { id:'ap-mew', title:'GULL 뮤 판매가 결정', amt:'212,000 → ?',
-      d:'국내 최저 216,000원. 197,000원(국내 대비 8.8%↓ · 마진 30.0%) 또는 232,000원(국내보다 7.4% 비쌈 · 마진 40.6%) 중 하나를 골라야 합니다.' },
+      d:'국내 최저 216,000원. 197,000원(국내 대비 8.8%↓ · 마진 30.0%) 또는 232,000원(국내보다 7.4% 비쌈 · 마진 40.6%) 중 하나를 골라야 합니다.',
+      exec:'수심마켓 운영 매니저에서 GULL 뮤 판매가 결재를 승인했습니다. 197,000원(마진 30%) 안으로 반영하고 국내 최저가·이득 표시를 다시 계산해 주세요. 다른 안을 원하시면 채팅에서 말씀해 주세요.' },
     { id:'ap-safety', title:'안전 3종 세트 원가 확정', amt:'56.7% ↔ 11%',
-      d:'도매 견적이 나오면 84,900원에서 마진 56.7%. 아마존 소매가로 사면 11%라, 발주 전에 견적이 먼저입니다.' }
+      d:'도매 견적이 나오면 84,900원에서 마진 56.7%. 아마존 소매가로 사면 11%라, 발주 전에 견적이 먼저입니다.',
+      exec:'수심마켓 운영 매니저에서 안전 3종 세트 원가 확정을 승인했습니다. SMB·스풀 공장에 도매 견적을 요청하고, 회신이 오면 84,900원 기준 마진을 다시 계산해 주세요.' }
   ];
 
   var TODOS = [
@@ -1151,30 +1174,36 @@
   ];
 
   /* ---------- 팀별 예약 작업 (scheduled actions) ---------- */
-  /* 한 팀 = 예약 작업 하나. 02 가격·재고관리팀은 매일 09:30 기존 작업이 맡는다. */
+  /* 한 팀 = 예약 작업 하나. 2026-12-11 전환: 7개 팀 전원이 매일 돌며 하루를 교대로 나눠 받는다(24시간).
+     06 물류팀만 02:00·14:00 두 번(times). */
   var JOBS = [
-    { no:'01', team:'MD·상품기획', title:'국내 벤치마킹·도매·세트 기획', days:[2,4], hh:10, mm:30,
-      dir:'work/susim-team-기획/', sched:'화·목 10:30' },
+    { no:'01', team:'MD·상품기획', title:'국내 벤치마킹·도매·세트 기획', days:[0,1,2,3,4,5,6], hh:11, mm:0,
+      dir:'work/susim-team-기획/', sched:'매일 11:00' },
     { no:'02', team:'가격·재고관리', title:'매일 소싱 후보 3종·시세 마진 점검', days:[0,1,2,3,4,5,6], hh:9, mm:30,
       dir:'work/susim-sourcing-history.md', sched:'매일 09:30' },
-    { no:'03', team:'디자인·UI/QA', title:'주간 화면 QA', days:[1,4], hh:14, mm:0,
-      dir:'work/susim-team-디자인qa/', sched:'월·목 14:00' },
-    { no:'04', team:'마케팅·CS', title:'인스타 카피·CS 답변 초안', days:[3], hh:14, mm:0,
-      dir:'work/susim-team-마케팅cs/', sched:'수 14:00' },
-    { no:'05', team:'퍼포먼스·광고', title:'키워드·예산 설계', days:[5], hh:10, mm:30,
-      dir:'work/susim-team-광고/', sched:'금 10:30' },
-    { no:'06', team:'발주·물류통관', title:'발주·배대지·통관 점검', days:[1], hh:11, mm:30,
-      dir:'work/susim-team-물류통관/', sched:'월 11:30' },
-    { no:'07', team:'총무·인사·법무', title:'규제·세무·인사 점검', days:[5], hh:16, mm:0,
-      dir:'work/susim-team-총무법무/', sched:'금 16:00' }
+    { no:'03', team:'디자인·UI/QA', title:'매일 화면 QA', days:[0,1,2,3,4,5,6], hh:5, mm:0,
+      dir:'work/susim-team-디자인qa/', sched:'매일 05:00' },
+    { no:'04', team:'마케팅·CS', title:'인스타 카피·CS 답변 초안', days:[0,1,2,3,4,5,6], hh:15, mm:0,
+      dir:'work/susim-team-마케팅cs/', sched:'매일 15:00' },
+    { no:'05', team:'퍼포먼스·광고', title:'키워드·예산 설계', days:[0,1,2,3,4,5,6], hh:18, mm:0,
+      dir:'work/susim-team-광고/', sched:'매일 18:00' },
+    { no:'06', team:'발주·물류통관', title:'발주·배대지·통관 점검', days:[0,1,2,3,4,5,6], hh:2, mm:0, times:[[2,0],[14,0]],
+      dir:'work/susim-team-물류통관/', sched:'매일 02:00·14:00' },
+    { no:'07', team:'총무·인사·법무', title:'규제·세무·인사 점검', days:[0,1,2,3,4,5,6], hh:21, mm:30,
+      dir:'work/susim-team-총무법무/', sched:'매일 21:30' }
   ];
+
+  function jobTimes(j){ return j.times || [[j.hh, j.mm]]; }
 
   function jobNext(j){
     var now = new Date();
+    var times = jobTimes(j);
     for (var i = 0; i < 8; i++){
-      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, j.hh, j.mm, 0, 0);
-      if (d.getTime() <= now.getTime()) continue;
-      if (j.days.indexOf(d.getDay()) >= 0) return d;
+      for (var k = 0; k < times.length; k++){
+        var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, times[k][0], times[k][1], 0, 0);
+        if (d.getTime() <= now.getTime()) continue;
+        if (j.days.indexOf(d.getDay()) >= 0) return d;
+      }
     }
     return null;
   }
@@ -1295,6 +1324,36 @@
   }
 
   /* ---------- approvals ---------- */
+  /* 클립보드: 미니앱·웹뷰에서 막힐 수 있어 선택 가능한 텍스트상자로도 내려준다 */
+  function copyRun(text, btn){
+    var flash = function(msg){
+      if (!btn) return;
+      if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+      btn.textContent = msg;
+      setTimeout(function(){ btn.textContent = btn.dataset.label; }, 1500);
+    };
+    var manual = function(){
+      var prev = document.querySelector('.ap-copybox');
+      if (prev) prev.remove();
+      var ta = document.createElement('textarea');
+      ta.className = 'ap-copybox'; ta.value = text; ta.readOnly = true;
+      var host = btn.closest('.ap-run') || btn.parentNode;
+      host.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      flash(ok ? '복사했습니다' : '아래 상자에서 길게 눌러 복사');
+      if (ok) setTimeout(function(){ ta.remove(); }, 1200);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ flash('복사했습니다'); }, manual);
+        return;
+      }
+    } catch (e) {}
+    manual();
+  }
+
   function paintApprovals(){
     var pending = 0;
     var html = APPROVALS.map(function(a){
@@ -1308,10 +1367,19 @@
         ? '<button class="btn-s" data-ap="' + a.id + '" data-v="reset">되돌리기</button>'
         : '<button class="btn-s pri" data-ap="' + a.id + '" data-v="ok">승인</button>' +
           '<button class="btn-s" data-ap="' + a.id + '" data-v="hold">보류</button>';
+      var run = st === 'ok'
+        ? '<div class="ap-run">' +
+            '<span class="ap-run-k">승인 완료 · 채팅으로 실행 지시</span>' +
+            '<a class="ap-run-go" href="prompt:' + encodeURIComponent(a.exec) + '">상혼에게 실행 지시 보내기 →</a>' +
+            '<button class="btn-s" data-copyrun="' + a.id + '">지시문 복사</button>' +
+            '<span class="ap-run-note">버튼을 누르면 채팅에 지시문이 뜨고, 보내기를 누르면 바로 실행됩니다.</span>' +
+          '</div>'
+        : '';
       return '<div class="ap' + cls + '">' +
         '<div class="ap-top"><h4>' + a.title + '</h4>' + badge + '</div>' +
         '<p class="ap-d">' + a.d + '</p>' +
         '<div class="ap-foot"><span class="amt">' + a.amt + '</span>' + foot + '</div>' +
+        run +
       '</div>';
     }).join('');
 
@@ -1388,7 +1456,7 @@
   }
 
   function weeklyCount(){
-    return JOBS.reduce(function(a, j){ return a + j.days.length; }, 0);
+    return JOBS.reduce(function(a, j){ return a + j.days.length * jobTimes(j).length; }, 0);
   }
 
   function paintJobsToday(){
@@ -1396,8 +1464,12 @@
     if (!el) return;
     var now = new Date();
     var today = now.getDay();
-    var t = JOBS.filter(function(j){ return j.days.indexOf(today) >= 0; })
-      .sort(function(a, b){ return (a.hh * 60 + a.mm) - (b.hh * 60 + b.mm); });
+    var t = [];
+    JOBS.forEach(function(j){
+      if (j.days.indexOf(today) < 0) return;
+      jobTimes(j).forEach(function(tm){ t.push({ j:j, hh:tm[0], mm:tm[1] }); });
+    });
+    t.sort(function(a, b){ return (a.hh * 60 + a.mm) - (b.hh * 60 + b.mm); });
     if (!t.length){
       var nx = JOBS.map(function(j){ return { j:j, d:jobNext(j) }; })
         .sort(function(a, b){ return a.d - b.d; })[0];
@@ -1405,10 +1477,11 @@
         esc(nx.j.team) + ' ' + jobWhen(nx.d) + '</p>';
       return;
     }
-    el.innerHTML = t.map(function(j){
+    el.innerHTML = t.map(function(slot){
+      var j = slot.j;
       var s = jobState(j);
-      var done = !!(s && s.d === ymd(now));
-      var hh = pad2(j.hh) + ':' + pad2(j.mm);
+      var hh = pad2(slot.hh) + ':' + pad2(slot.mm);
+      var done = !!(s && s.d === ymd(now) && (s.t || '00:00') >= hh);
       return '<div class="tm-row"><span class="dot ' + (done ? 'done' : 'working') + '"></span>' +
         '<span class="nm">' + hh + ' ' + esc(j.team) + '</span>' +
         '<span class="ac">' + (done ? esc(s.n || '완료') : esc(j.title)) + '</span></div>';
@@ -1650,7 +1723,23 @@
       if (el.dataset.v === 'reset') LS.del(key);
       else LS.set(key, el.dataset.v);
       paintApprovals(); paintKpis();
-      toast(el.dataset.v === 'ok' ? '승인으로 저장했습니다' : el.dataset.v === 'hold' ? '보류로 표시했습니다' : '대기로 되돌렸습니다');
+      toast(el.dataset.v === 'ok' ? '승인으로 저장했습니다 — 아래 지시문으로 바로 실행할 수 있습니다' : el.dataset.v === 'hold' ? '보류로 표시했습니다' : '대기로 되돌렸습니다');
+      if (el.dataset.v === 'ok'){
+        var runEl = document.querySelector('.ap-run [data-copyrun]');
+        if (runEl && runEl.scrollIntoView) runEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+      return;
+    }
+
+    el = e.target.closest('[data-copyrun]');
+    if (el){
+      var who = el.dataset.copyrun;
+      var text = who === 'all'
+        ? APPROVALS.filter(function(a){ return LS.get('bm.ap.' + a.id) === 'ok'; })
+            .map(function(a){ return '· ' + a.title + ' — ' + a.exec; }).join('\n')
+        : (function(){ var a = APPROVALS.filter(function(x){ return x.id === who; })[0]; return a ? a.exec : ''; })();
+      if (!text){ toast('승인한 결재가 아직 없습니다'); return; }
+      copyRun(text, el);
       return;
     }
 
