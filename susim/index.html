@@ -771,6 +771,9 @@
   /* 국내 최저가 대비 이득 칩 — 장바구니 줄·요약 */
   .gain-chip { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: -.01em; color: #2f6d18; background: #eff9e6; border: 1px solid #d5eec1; border-radius: 3px; padding: 1.5px 6px; }
   .cart-item .nm .gain-chip { margin-top: 5px; }
+  .cart-item { flex-wrap: wrap; }
+  .cart-item .nm { flex: 1 1 120px; }
+  .cart-item .gain-line { flex: 0 0 100%; margin-top: 4px; }
   .gain-row span:last-child { color: #2f6d18; font-weight: 700; }
   .gain-note { margin: 6px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--ink-3); }
   /* 마이페이지 · 국내배송 노출 스위치 */
@@ -1119,6 +1122,9 @@
     .fit-head { gap: 8px; }
     .fit-now { font-size: 27px; }
     .fit-src { margin-left: 0; }
+    .cf-head { flex-wrap: wrap; }
+    .cf-head span { margin-left: 0; flex: 1 0 100%; text-align: left; }
+    .cf-head b { flex: 1 0 auto; }
   }
 </style>
 </head>
@@ -4398,9 +4404,10 @@ function renderCart() {
     const g = gainOf(p, q, payWon);
     return `<div class="cart-item">
       <div class="th"><img src="${p.img}" alt=""></div>
-      <div class="nm">${esc(p.name)}<small>${opt ? esc(opt) + " · " : ""}수량 ${q}</small>${g.qualify ? `<br>${gainChipHTML(g)}` : ""}</div>
+      <div class="nm">${esc(p.name)}<small>${opt ? esc(opt) + " · " : ""}수량 ${q}</small></div>
       <div class="pr">${won(unit * q)}원</div>
       <button class="rm" onclick="removeCart('${key}')" aria-label="삭제">×</button>
+      ${g.qualify ? `<div class="gain-line">${gainChipHTML(g)}</div>` : ""}
     </div>`;
   }).join("");
   const finalTot = sum + krShip + inShip + dutyTotal;
