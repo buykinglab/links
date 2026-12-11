@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUSIM UI 검수 (임시)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #111; }
+  .row { display: flex; gap: 0; align-items: flex-start; }
+  .panel { position: relative; flex: 0 0 auto; background: #fff; }
+  .panel .tag {
+    position: absolute; left: 0; top: 0; z-index: 5;
+    background: #d4ff24; color: #000; font: 700 10px/1 -apple-system, sans-serif;
+    padding: 3px 5px; letter-spacing: .04em;
+  }
+  iframe { display: block; border: 0; width: 100%; background: #fff; }
+</style>
+</head>
+<body>
+<div class="row" id="row"></div>
+<script>
+(function () {
+  const q = new URLSearchParams(location.search);
+  const view = q.get("v") || "home";
+  const widths = (q.get("w") || "1200").split(",").map(Number);
+  const n = Math.max(1, Number(q.get("n") || 1));
+  const y0 = Number(q.get("y") || 0);
+  const H = Math.max(400, Number(q.get("h") || (window.innerHeight || 945)));
+  const row = document.getElementById("row");
+
+  function target(w) {
+    if (view.startsWith("m-")) return "../_ui-audit/manager/index.html";
+    return "../susim/index.html";
+  }
+
+  const setup = {
+    home: (win) => {},
+    grid: (win) => { win.scrollHome && win.scrollHome(); },
+    detail: (win) => win.openDetail("m206"),
+    gull: (win) => win.openDetail("gull_warp"),
+    gullboots: (win) => win.openDetail("gull_boots"),
+    cart: (win) => { win.addCart("m206"); win.addCart("snorkel"); win.addCart("meshbag"); win.openView("cart"); },
+    cartjapan: (win) => { win.addCart("gull_warp"); win.addCart("mew"); win.addCart("smb"); win.openView("cart"); },
+    member: (win) => win.openView("member"),
+    partner: (win) => win.openPartner(),
+    footer: (win) => {},
+    "m-dash": (win) => {},
+    "m-margin": (win) => { win.document.querySelector('.tab[data-view="margin"]').click(); },
+    "m-team": (win) => { win.document.querySelector('.tab[data-view="team"]').click(); },
+    "m-ops": (win) => { win.document.querySelector('.tab[data-view="ops"]').click(); },
+    "m-sets": (win) => { win.document.querySelector('.tab[data-view="sets"]').click(); }
+  };
+
+  widths.forEach((w) => {
+    for (let i = 0; i < n; i++) {
+      const panel = document.createElement("div");
+      panel.className = "panel";
+      panel.style.width = w + "px";
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = w + "px · y" + (y0 + i * H);
+      const f = document.createElement("iframe");
+      f.style.height = H + "px";
+      f.loading = "eager";
+      f.src = target(w);
+      f.addEventListener("load", () => {
+        const win = f.contentWindow;
+        try {
+          (setup[view] || (() => {}))(win);
+        } catch (e) { console.log("setup fail", e); }
+        setTimeout(() => {
+          try {
+            if (view === "grid") {
+              const g = win.document.getElementById("prod-grid");
+              if (g) win.scrollTo(0, g.getBoundingClientRect().top + win.scrollY - 40);
+            } else if (view === "footer") {
+              const ft = win.document.querySelector("footer");
+              if (ft) win.scrollTo(0, ft.getBoundingClientRect().top + win.scrollY - 40);
+            } else {
+              win.scrollTo(0, y0 + i * H);
+            }
+          } catch (e) {}
+        }, 400);
+      });
+      panel.appendChild(tag);
+      panel.appendChild(f);
+      row.appendChild(panel);
+    }
+  });
+})();
+</script>
+</body>
+</html>
