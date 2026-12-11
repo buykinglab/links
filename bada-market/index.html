@@ -589,6 +589,11 @@
   .card-cf { margin-left: 5px; font-size: 9px; font-weight: 700; letter-spacing: .02em; padding: 1px 5px; border-radius: 99px; vertical-align: 1px; }
   .card-cf.ok { background: var(--lime-soft); color: #46550a; }
   .card-cf.tax { background: var(--cobalt-soft); color: var(--cobalt); }
+  /* 국내 최저가 대비 이득 칩 — 장바구니 줄·요약 */
+  .gain-chip { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: -.01em; color: #2f6d18; background: #eff9e6; border: 1px solid #d5eec1; border-radius: 3px; padding: 1.5px 6px; }
+  .cart-item .nm .gain-chip { margin-top: 5px; }
+  .gain-row span:last-child { color: #2f6d18; font-weight: 700; }
+  .gain-note { margin: 6px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--ink-3); }
   /* 마이페이지 · 국내배송 노출 스위치 */
   .kr-sw { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; align-items: flex-start; gap: 10px; }
   .kr-sw input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--cobalt); flex: none; }
@@ -740,7 +745,7 @@
 <span id="top"></span>
 
 <div class="wrap">
-  <div class="notice" id="notice">3개국 직수입 · <b>⚡ 국내 5만 원↑ 무료</b> · 직구 무게·부피별 자동 산정</div>
+  <div class="notice" id="notice">3개국 직수입 · <b>개인통관부호만 입력</b> · 직구 무게·부피별 자동 산정</div>
   <header class="hd">
     <div class="hd-in">
       <button class="logo" onclick="goHome()" aria-label="수심마켓 SUSIM 홈">
@@ -777,7 +782,7 @@
   <nav class="catbar" id="catbar">
     <div class="catbar-in">
       <button class="cat active" data-cat="home">전체</button>
-      <button class="cat" data-cat="kr" id="cat-kr">⚡ 국내배송 (1~2일)</button>
+      <button class="cat" data-cat="kr" id="cat-kr" style="display:none">⚡ 국내배송 (1~2일)</button>
       <button class="cat" data-cat="set">추천세트</button>
       <button class="cat" data-cat="bada">수심마켓 단독</button>
       <button class="cat" data-cat="jp">일본</button>
@@ -799,7 +804,7 @@
             <button class="btn btn-light" onclick="jumpList('home')">베스트 상품 보기</button>
             <button class="btn btn-ghost" onclick="openDetail('set_basic')">입문 4종 세트</button>
           </div>
-          <p class="hero-meta" id="hero-meta">3 COUNTRIES · 21 ITEMS · SELECTED BY SUSIM</p>
+          <p class="hero-meta" id="hero-meta">3 COUNTRIES · 17 ITEMS · SELECTED BY SUSIM</p>
         </div>
         <div class="hero-visual" aria-hidden="true">
           <figure class="hv hv-main">
@@ -854,11 +859,11 @@
         <div>
           <h5>Info</h5>
           <p>상호 수심마켓 SUSIM · 오픈 준비중 · 해외직구대행업 525105</p>
-          <p id="ft-info">직수입 상품은 개인통관부호가 필요하고, 국내배송 상품은 통관 없이 1~2일 안에 도착합니다.</p>
+          <p id="ft-info">직수입 상품은 개인통관부호가 필요합니다. 국내배송 상품은 지금 판매 준비 중입니다.</p>
         </div>
         <div>
           <h5>Shipping</h5>
-          <p id="ft-ship">국내배송 1~2일 · 5만 원 이상 무료 / 직수입 영업일 7~12일 · 배송비는 무게·부피로 자동 산정</p>
+          <p id="ft-ship">직수입 영업일 7~12일 · 배송비는 무게·부피로 자동 산정</p>
           <p class="fine">관세청 면세 한도는 미국 $200 · 일본·중국 $150이며, 넘으면 관세 8% + 부가세 10%가 붙습니다. 한도 초과분은 결제 시 예상 관부가세로 함께 선결제되어 통관 단계에서 추가 청구되지 않습니다.</p>
         </div>
       </div>
@@ -1544,6 +1549,32 @@ const PRODUCTS = [
     specs: { "브랜드": "일본 GULL WARP", "형태": "풀풋 고무핀", "사이즈": "M / L", "컬러·강도": "블랙·화이트 하드 / 레드·옐로 스탠다드", "소재": "천연 고무", "용도": "스쿠버·프리다이빙" }
   }
 ];
+
+/* ─────────────────────────────────────────────
+   국내 최저가 (장바구니 ‘국내 최저가 대비 이득’ 판정용)
+   · price: 실제 국내 판매가(배송비 제외) · src: 판매처·비교 기준 · url: 확인 링크 · asOf: 조사일
+   · 판매가(krPrice)와 다른 값입니다. krPrice는 소비자가 보는 ‘국내 시세’, 여기는 손님이 실제로 살 수 있는 최저가입니다.
+   ───────────────────────────────────────────── */
+const KR_LOW = {
+  set_basic:    { price: 100900, src: "M206 36,900 + EVA케이스 + 스트랩커버 10,000 + 스노클 45,000 개별 최저 합산", url: "", asOf: "2026-12-10" },
+  set_bag:      { price: 64000,  src: "사각 메시백 28,000(더블케이) + 파라코드 29,000 + 316 스냅 6,000 개별 합산", url: "https://divingkk.com/product/detail.html?product_no=2521", asOf: "2026-12-11" },
+  set_safety:   { price: 107000, src: "서브렉 라이칸 SMB 65,000 + 아르곤 스풀 30m 36,000 + 스냅 6,000", url: "https://www.subrec.co.kr/", asOf: "2026-12-10" },
+  m206:         { price: 36900,  src: "스네프 UFM-2511 알루미늄프레임 마스크 · 오아시스마켓(배송 0원)", url: "https://m.oasis.co.kr/product/detail/95476", asOf: "2026-12-10" },
+  meshbag:      { price: 28000,  src: "더블케이 스퀘어 메시백 34×12×25(배송 3,000원 별도)", url: "https://divingkk.com/product/detail.html?product_no=2521", asOf: "2026-12-11" },
+  paracord:     { price: 29000,  src: "국내 다이빙몰 파라코드 어깨끈 최저가(2026-12-10 조사 · 링크 미보존)", url: "", asOf: "2026-12-10" },
+  strapcover:   { price: 10000,  src: "투사 MS-20 네오프렌 스트랩 커버 · 인천스쿠버(배송 별도)", url: "https://scubamall.kr/", asOf: "2026-12-10" },
+  snorkel:      { price: 45000,  src: "국내 실리콘 건식 스노클 최저가(2026-12-10 조사 · 링크 미보존)", url: "", asOf: "2026-12-10" },
+  snap:         { price: 6000,   src: "국내 316 스냅볼트 2개 최저가(2026-12-10 조사 · 링크 미보존)", url: "", asOf: "2026-12-10" },
+  mew:          { price: 178400, src: "GULL 뮤 핀 · 웨이브몰·다이브컴퍼니(무료배송, 리뷰 193)", url: "", asOf: "2026-12-10" },
+  smb:          { price: 101000, src: "서브렉 라이칸 SMB Diver Below 65,000 + 아르곤 핑거릴 30m 36,000 조합", url: "https://www.subrec.co.kr/", asOf: "2026-12-10" },
+  magnet:       { price: 35000,  src: "세코다이브 마그네틱 호스 홀더 · 에스투알(배송 4,000원 별도)", url: "https://s2r.co.kr/product/seakodive-magnetic-hose-holder/749/", asOf: "2026-12-10" },
+  pointer:      { price: 13500,  src: "레포샵 탐침봉 카테고리 최저가", url: "https://www.leposhop.com/shop/list.php?ca_id=503010", asOf: "2026-12-10" },
+  mantis5:      { price: 150000, src: "GULL 만티스5 · 물노리·레스큐탑(배송 별도)", url: "https://www.moolnori.com/goods/goods_view.php?goodsNo=1000000174", asOf: "2026-12-10" },
+  color_meshbag:{ price: 29000,  src: "BP 프리다이빙 컬러 웨빙 사각 메쉬백(무료배송, 리뷰 67)", url: "", asOf: "2026-12-10" },
+  gull_boots:   { price: 108000, src: "GULL 뮤부츠 3mm · okscuba(배송 4,000원 별도) / 웨이브몰 110,850", url: "", asOf: "2026-12-10" },
+  gull_warp:    { price: 622500, src: "GULL 워프 핀 국내 정식 최저 · 네이버 가격비교(서핑코리아 쿠폰가 616,270)", url: "", asOf: "2026-12-10" }
+};
+PRODUCTS.forEach(p => { if (KR_LOW[p.id]) p.krLow = KR_LOW[p.id]; });
 
 /* ─────────────────────────────────────────────
    상세 가이드: 크기·재질·사용법 (상품 id 기준)
@@ -2472,10 +2503,10 @@ function priceBits(p, sel) {
 function saveLineText(p, unit) {
   if (p.soldout) return "일시 품절 · 재입고 예정";
   if (p.domestic) return "국내배송 1~2일 · 5만 원 이상 무료배송";
-  const save = p.krPrice - unit;
-  if (save > 0) return `국내 시세 대비 ${won(save)}원 절약 · 배송비는 무게·부피로 자동 산정`;
-  if (save === 0) return "국내 시세와 같은 가격 · 배송비는 무게·부피로 자동 산정";
-  return "선택한 구성 기준 금액 · 배송비는 무게·부피로 자동 산정";
+  /* 국내 최저가와 배송비·관부가세까지 따진 ‘이득’이 기준을 넘을 때만 표시하고, 아니면 아무 말도 쓰지 않는다 */
+  const g = gainOf(p, 1, unitLanded(p, unit));
+  if (g.qualify) return `국내 최저가 ${won(g.low)}원 대비 ${won(g.gain)}원 이득 (${g.pct.toFixed(1)}%) · 배송비·관부가세 포함`;
+  return "";
 }
 function comboSold(p, sel) {
   return (p.soldCombos || []).some(c => c.every((v, i) => sel[i] === v));
@@ -2945,13 +2976,42 @@ function productCustoms(p, unit) {
 }
 
 /* ─────────────────────────────────────────────
+   국내 최저가 대비 이득 (2026-12-11 사장님 지시)
+   · 비교액: 국내 최저가 − (상품가 + 배송비 + 예상 관부가세) = 국내가 − 실제 결제금액
+   · 절감률 10% 이상 그리고 3만 원 이상일 때만 손님 화면에 표시한다.
+     기준 미달·국내 최저가보다 비쌀 때·국내 최저가 미확인 상품은 아무 표시도 하지 않는다(내부 판정은 운영 매니저에 남긴다).
+   ───────────────────────────────────────────── */
+const KR_GAIN_MIN_PCT = 10;      // 최소 절감률(%)
+const KR_GAIN_MIN_WON = 30000;   // 최소 절감액(원) — 둘을 모두 넘어야 ‘이득’으로 본다
+function krLowOf(p) { return (p && p.krLow && p.krLow.price) ? Number(p.krLow.price) : 0; }
+function gainOf(p, qty, payWon) {
+  const low = krLowOf(p) * (Number(qty) || 1);
+  const pay = Number(payWon) || 0;
+  if (!low || !(pay > 0)) return { known: false, low: 0, pay, gain: 0, pct: 0, qualify: false };
+  const gain = low - pay;
+  const pct = low ? (gain / low) * 100 : 0;
+  return { known: true, low, pay, gain, pct, qualify: gain > 0 && pct >= KR_GAIN_MIN_PCT && gain >= KR_GAIN_MIN_WON };
+}
+/* 1개 기준 실결제액(상품가 + 배송비 + 예상 관부가세) — 상세페이지·라인 판정에 사용 */
+function unitLanded(p, unit) {
+  if (p.domestic) return Number(unit) || 0;
+  const fee = intlShipFee(shipKg(p));
+  const cf = customsCalc(shipOrigin(p), goodsWonOf(unit), fee);
+  return (Number(unit) || 0) + fee + cf.total;
+}
+function gainChipHTML(g) {
+  if (!g || !g.qualify) return "";
+  return `<span class="gain-chip">국내 최저가 ${won(g.low)}원 대비 ${won(g.gain)}원 이득 (${g.pct.toFixed(1)}%)</span>`;
+}
+
+/* ─────────────────────────────────────────────
    국내배송 노출 스위치 (운영 매니저와 같은 키)
    우선순위: 주소의 ?kr=0·?kr=1 → 저장값 → 기본 ON
    ───────────────────────────────────────────── */
 const KR_KEY = "susim_kr_on";
-/* 국내배송 상품 기본 노출값. 무재고 직구로 전환해 모든 손님에게 숨기려면 이 값을 false로 바꿔 배포합니다.
+/* 국내배송 상품 기본 노출값. 2026-12-11부터 무재고 직구로 시작하므로 기본 OFF — 손님에게는 국내배송 탭·4종이 보이지 않습니다.
    (방문자 브라우저마다 값이 따로 저장되므로, 화면의 스위치·?kr= 는 그 브라우저에만 적용됩니다.) */
-const KR_DEFAULT = true;
+const KR_DEFAULT = false;
 function readKrFlag() {
   try {
     const q = new URLSearchParams(location.search).get("kr");
@@ -3081,19 +3141,6 @@ function renderCart() {
     return;
   }
 
-  let sum = 0;
-  el.innerHTML = rows.map(({ key, p, q, unit }) => {
-    sum += unit * q;
-    const opt = localStorage.getItem("bm3_opt_" + key);
-    return `<div class="cart-item">
-      <div class="th"><img src="${p.img}" alt=""></div>
-      <div class="nm">${esc(p.name)}<small>${opt ? esc(opt) + " · " : ""}수량 ${q}</small></div>
-      <div class="pr">${won(unit * q)}원</div>
-      <button class="rm" onclick="removeCart('${key}')" aria-label="삭제">×</button>
-    </div>`;
-  }).join("");
-
-  const allKr = rows.every(r => r.p.domestic);
   const krRows = rows.filter(r => r.p.domestic);
   const inRows = rows.filter(r => !r.p.domestic);
 
@@ -3117,6 +3164,36 @@ function renderCart() {
     return customsCalc(e.org, goods, e.fee);
   }).filter(Boolean);
   const dutyTotal = customs.reduce((a, c) => a + c.total, 0);
+
+  /* 줄마다 배송비·관부가세 몫을 나눔(배송비=무게 비중, 관부가세=물품가 비중) → 줄별 이득 판정에 사용 */
+  const share = {};
+  intlEntries.forEach(e => {
+    const list = byOrigin[e.org];
+    const kgTot = list.reduce((a, r) => a + shipKg(r.p) * r.q, 0) || 1;
+    const goodsTot = list.reduce((a, r) => a + goodsWonOf(r.unit) * r.q, 0) || 1;
+    const cf = customs.find(c => c.origin === e.org);
+    list.forEach(r => {
+      share[r.key] = {
+        ship: e.fee * ((shipKg(r.p) * r.q) / kgTot),
+        duty: (cf && cf.over) ? cf.total * ((goodsWonOf(r.unit) * r.q) / goodsTot) : 0
+      };
+    });
+  });
+
+  let sum = 0;
+  el.innerHTML = rows.map(({ key, p, q, unit }) => {
+    sum += unit * q;
+    const opt = localStorage.getItem("bm3_opt_" + key);
+    const sh = share[key] || { ship: 0, duty: p.domestic ? 0 : 0 };
+    const payWon = unit * q + (sh.ship || 0) + (sh.duty || 0);
+    const g = gainOf(p, q, payWon);
+    return `<div class="cart-item">
+      <div class="th"><img src="${p.img}" alt=""></div>
+      <div class="nm">${esc(p.name)}<small>${opt ? esc(opt) + " · " : ""}수량 ${q}</small>${g.qualify ? `<br>${gainChipHTML(g)}` : ""}</div>
+      <div class="pr">${won(unit * q)}원</div>
+      <button class="rm" onclick="removeCart('${key}')" aria-label="삭제">×</button>
+    </div>`;
+  }).join("");
   const finalTot = sum + krShip + inShip + dutyTotal;
   const customsHTML = customs.length ? `
     <div class="cf-block">
@@ -3125,6 +3202,19 @@ function renderCart() {
       <p class="cf-note">면세 판정은 관세청 목록통관 기준(물품가 기준)으로, 같은 나라 상품을 한 주문으로 합산해 계산합니다. 면세 한도 초과분의 예상 관부가세는 결제 시 상품·배송비와 함께 선결제되어 통관 단계에서 추가 청구되지 않습니다. 실제 고지액은 통관 시점 신고가·환율에 따라 달라질 수 있습니다.</p>
     </div>` : "";
   const hiddenKrHTML = hiddenKr ? `<p class="cf-hide-note">국내배송 상품 ${hiddenKr}종은 지금 판매 준비 중이라 이 집계에서 빠졌습니다. 다시 보시려면 마이페이지에서 ‘국내배송 상품 노출’을 켜 주세요.</p>` : "";
+
+  /* 장바구니 합계 기준 이득: 국내 최저가를 아는 상품만 모아 비교하고, 기준(절감률 10%·3만 원)을 넘을 때만 한 줄로 보여 준다 */
+  const knownRows = rows.filter(r => krLowOf(r.p) > 0);
+  const lowTotal = knownRows.reduce((a, r) => a + krLowOf(r.p) * r.q, 0);
+  const knownPay = knownRows.reduce((a, r) => {
+    const sh = share[r.key] || { ship: 0, duty: 0 };
+    return a + r.unit * r.q + (sh.ship || 0) + (sh.duty || 0);
+  }, 0);
+  const cartGain = gainOf({ krLow: { price: lowTotal } }, 1, knownPay);
+  const gainRow = cartGain.qualify
+    ? `<div class="row gain-row"><span>국내 최저가 대비</span><span>${won(cartGain.gain)}원 이득 (${cartGain.pct.toFixed(1)}%)</span></div>
+       <p class="gain-note">국내 최저가 ${won(lowTotal)}원(${knownRows.length}종 조사 기준) vs 배송비·예상 관부가세 포함 결제 예상액 ${won(knownPay)}원</p>`
+    : "";
 
   const shipRows = [
     krRows.length ? `<div class="row"><span>배송비 · 국내배송 <em style="font-style:normal;color:var(--ink-3);">(${krFree ? "5만 원 이상 무료" : "5만 원 미만"})</em></span><span>${krFree ? "무료" : "+" + won(krShip) + "원"}</span></div>` : "",
@@ -3141,6 +3231,7 @@ function renderCart() {
     <div class="totals">
       <div class="row"><span>상품 합계</span><span>${won(sum)}원</span></div>
       ${shipRows}
+      ${gainRow}
       <div class="grand"><span>총 결제 금액</span><span>${won(finalTot)}원</span></div>
     </div>
     ${customsHTML}
