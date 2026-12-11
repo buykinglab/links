@@ -1140,7 +1140,7 @@
   /* ── 장바구니 줄: 이름·금액·삭제 버튼이 줄바꿈으로 어긋나지 않게 그리드로 고정 ── */
   .cart-item {
     display: grid; grid-template-columns: 72px minmax(0, 1fr) auto auto;
-    column-gap: 16px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--line);
+    column-gap: 16px; row-gap: 4px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--line);
   }
   .cart-item .th { width: 72px; height: 72px; }
   .cart-item .nm { min-width: 0; flex: none; }
@@ -1148,7 +1148,7 @@
   .cart-item .rm { align-self: start; justify-self: end; }
   .cart-item .gain-line { grid-column: 1 / -1; margin-top: 4px; }
   @media (max-width: 560px) {
-    .cart-item { grid-template-columns: 56px minmax(0, 1fr) auto; column-gap: 12px; }
+    .cart-item { grid-template-columns: 56px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 3px; }
     .cart-item .th { width: 56px; height: 56px; }
     .cart-item .pr { grid-column: 2; grid-row: 2; margin-top: 3px; text-align: left; }
     .cart-item .rm { grid-column: 3; grid-row: 1 / span 2; }
