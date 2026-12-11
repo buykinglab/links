@@ -363,21 +363,6 @@
   .pt-file-note.warn { color: #98241f; }
 
   /* ── 입점 문의 (Partner · Contact Us) ───────── */
-  .cat-div { flex: 0 0 auto; width: 1px; height: 14px; background: var(--line-2); align-self: center; margin: 0 -8px; }
-  .cat.cat-partner { color: var(--ink-2); }
-  .cat.cat-partner::after { content: "↗"; font-size: 10px; margin-left: 4px; color: var(--cobalt); }
-  .cat.cat-partner.active { color: var(--cobalt); border-bottom-color: var(--cobalt); }
-  /* 모바일은 탭이 가로로 넘치므로 입점 문의 탭만 오른쪽에 고정해 항상 보이게 */
-  @media (max-width: 820px) {
-    .catbar-in { gap: 18px; }
-    .cat-div { display: none; }
-    .cat.cat-partner {
-      position: sticky; right: 0; margin-left: 2px; padding-left: 12px; padding-right: 4px;
-      background: rgba(255,255,255,.97);
-      box-shadow: -10px 0 12px -8px rgba(3,4,7,.22);
-      border-left: 1px solid var(--line);
-    }
-  }
 
   .pt-hero {
     position: relative; overflow: hidden; color: #fff;
@@ -981,8 +966,6 @@
       <button class="cat" data-cat="jp">일본</button>
       <button class="cat" data-cat="us">미국</button>
       <button class="cat" data-cat="cn">중국</button>
-      <span class="cat-div" aria-hidden="true"></span>
-      <button class="cat cat-partner" data-cat="partner" id="cat-partner">입점 문의</button>
     </div>
   </nav>
 
