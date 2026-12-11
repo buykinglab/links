@@ -303,6 +303,7 @@
     text-transform: uppercase; color: var(--lime); font-weight: 700;
   }
   .foot p { margin: 0 0 3px; font-size: 11.5px; color: rgba(255,255,255,.66); line-height: 1.8; }
+  .foot .pt-foot-mail { color: var(--lime); font-weight: 700; -webkit-user-select: text; user-select: text; }
   .foot .fine { color: rgba(255,255,255,.38); font-size: 10.5px; }
   .ft-link {
     background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
@@ -395,7 +396,7 @@
   .pt-direct { border: 1px solid var(--line); border-radius: 3px; background: var(--paper); padding: 15px 16px 17px; }
   .pt-direct .k { margin: 0 0 6px; font-family: var(--cond); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-3); }
   .pt-direct .v { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .pt-direct a { color: var(--cobalt); font-weight: 700; font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
+  .pt-direct .pt-addr { color: var(--cobalt); font-weight: 700; font-size: 12.5px; word-break: break-all; -webkit-user-select: text; user-select: text; }
   .pt-mini-btn { border: 1px solid var(--line-2); background: #fff; color: var(--ink-2); font-family: inherit; font-size: 10.5px; font-weight: 700; border-radius: 2px; padding: 5px 9px; cursor: pointer; }
   .pt-mini-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
   .pt-side-note { margin: 18px 0 0; font-size: 11px; color: var(--ink-3); line-height: 1.8; }
@@ -436,7 +437,7 @@
   .pt-fail b { display: block; font-size: 12px; font-weight: 800; color: #98241f; margin-bottom: 5px; }
   .pt-fail p { margin: 0 0 9px; font-size: 11px; color: #7d312c; line-height: 1.65; }
   .pt-fail .v { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-  .pt-fail .v a { color: #98241f; font-weight: 700; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
+  .pt-fail .v .pt-addr { color: #98241f; font-weight: 700; font-size: 12px; word-break: break-all; -webkit-user-select: text; user-select: text; }
   .pt-fail .pt-mini-btn { border-color: #e2bdbd; color: #98241f; }
   .pt-fail .pt-mini-btn:hover { border-color: #98241f; color: #98241f; }
   .pt-done { text-align: center; padding: 30px 8px 24px; }
@@ -1120,7 +1121,7 @@
           <div class="pt-direct">
             <p class="k">E-mail</p>
             <div class="v">
-              <a href="mailto:stevek3833@gmail.com" data-pt-mail data-pt-mailto>stevek3833@gmail.com</a>
+              <span class="pt-addr" data-pt-mail>stevek3833@gmail.com</span>
               <button class="pt-mini-btn" type="button" onclick="partnerCopy(this)">주소 복사</button>
             </div>
           </div>
@@ -1197,9 +1198,9 @@
             <button class="pt-submit" id="pt-submit" type="submit">입점 문의 보내기 <span class="arrow">→</span></button>
             <div class="pt-fail hidden" id="pt-fail" role="alert">
               <b>전송 실패 — 아래 이메일로 보내 주세요</b>
-              <p>지금은 폼 전송이 되지 않았습니다. 내용은 그대로 두었으니, 아래 주소로 복사해 메일로 보내 주시면 동일하게 접수됩니다.</p>
+              <p>지금은 폼 전송이 되지 않았습니다. 내용은 그대로 두었으니, 아래 주소로 보내 주시면 동일하게 접수됩니다. 복사가 안 되면 주소를 길게 눌러 선택해 주세요.</p>
               <div class="v">
-                <a href="mailto:stevek3833@gmail.com" data-pt-mail data-pt-mailto onclick="this.href=ptMailtoHref()">stevek3833@gmail.com</a>
+                <span class="pt-addr" data-pt-mail>stevek3833@gmail.com</span>
                 <button class="pt-mini-btn" type="button" onclick="partnerCopy(this)">주소 복사</button>
                 <button class="pt-mini-btn" type="button" onclick="ptRetry()">다시 보내기</button>
               </div>
@@ -1222,7 +1223,7 @@
         <div>
           <h5>Partner</h5>
           <p>입점·제휴 문의는 위 폼으로 접수됩니다.</p>
-          <p><a class="ft-link" href="mailto:stevek3833@gmail.com" data-pt-mail data-pt-mailto>stevek3833@gmail.com</a></p>
+          <p class="pt-foot-mail" data-pt-mail>stevek3833@gmail.com</p>
         </div>
         <div>
           <h5>Info</h5>
@@ -2833,7 +2834,6 @@ function leavePartner() {
 /* 받는 주소를 상수 하나로 관리: 페이지에 보이는 주소·mailto 링크도 여기서 채운다 */
 function ptApplyMail() {
   document.querySelectorAll("[data-pt-mail]").forEach(el => { el.textContent = PARTNER_MAIL; });
-  document.querySelectorAll("[data-pt-mailto]").forEach(a => { a.setAttribute("href", "mailto:" + PARTNER_MAIL); });
 }
 
 function ptValues() {
@@ -2884,9 +2884,9 @@ function partnerCopy(btn) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(PARTNER_MAIL)
       .then(() => flash("복사됨"))
-      .catch(() => ptFallbackCopy(PARTNER_MAIL, ok => flash(ok ? "복사됨" : "복사 실패")));
+      .catch(() => ptFallbackCopy(PARTNER_MAIL, ok => flash(ok ? "복사됨" : "길게 눌러 복사")));
   } else {
-    ptFallbackCopy(PARTNER_MAIL, ok => flash(ok ? "복사됨" : "복사 실패"));
+    ptFallbackCopy(PARTNER_MAIL, ok => flash(ok ? "복사됨" : "길게 눌러 복사"));
   }
 }
 
