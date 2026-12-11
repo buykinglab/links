@@ -3149,7 +3149,7 @@ function bootFitBoxHTML(p, cur) {
       <div class="fit-cell"><span>이 부츠에 맞는 발</span><b>${GULL_BOOT_FOOT[cur] || "—"}</b></div>
       <div class="fit-cell key"><span>이 부츠에 맞는 핀</span><b>${finTxt}</b>${note ? `<em>${note}</em>` : ""}</div>
     </div>
-    <p class="fit-line">부츠와 핀은 <b>다른 사이즈</b>입니다. 같은 250mm라도 부츠는 250mm, 핀은 <b>M 또는 L</b>입니다.</p>
+    <p class="fit-line">부츠와 핀은 <b>다른 사이즈</b>입니다. ${esc(cur)} 부츠에는 핀 <b>${finTxt}</b>${ok.length === 2 ? " 중 하나" : ""}가 맞습니다.</p>
     <p class="fit-note">GULL 공식 부츠 대응표(3mm 뮤부츠) 기준입니다. 부츠는 발 실측 길이와 같은 cm를 고르고, 발볼이 넓으면 한 사이즈 위를 고르세요. 230mm(S·MS)와 270mm(XL) 부츠에 맞는 핀은 취급하지 않습니다.</p>
   </div>`;
 }
