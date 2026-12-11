@@ -312,6 +312,50 @@
   }
   .ft-link:hover { color: #fff; }
 
+  /* ── 푸터 법적 고지 · 약관 모달 ─────────────── */
+  .foot-legal {
+    max-width: 1160px; margin: 28px auto 0; padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,.13);
+  }
+  .foot-legal p { margin: 0 0 3px; font-size: 10.5px; line-height: 1.8; color: rgba(255,255,255,.42); }
+  .foot-legal p b { color: rgba(255,255,255,.66); font-weight: 600; }
+  .foot-legal .sep { margin: 0 6px; color: rgba(255,255,255,.2); }
+  .foot-legal .lg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; }
+  .foot-legal a, .foot-legal button {
+    background: none; border: 0; padding: 0; margin: 0; cursor: pointer; font-family: inherit;
+    font-size: 10.5px; color: rgba(255,255,255,.6); text-decoration: underline; text-underline-offset: 2px;
+  }
+  .foot-legal a:hover, .foot-legal button:hover { color: var(--lime); }
+  .lg-modal {
+    position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center;
+    padding: 16px; background: rgba(3,4,7,.62);
+  }
+  .lg-box {
+    width: 100%; max-width: 620px; max-height: 84vh; overflow: auto; background: #fff;
+    border-radius: 4px; padding: 22px 20px 24px; box-shadow: 0 20px 54px rgba(3,4,7,.34);
+    -webkit-overflow-scrolling: touch;
+  }
+  .lg-box h3 { margin: 0 0 5px; font-size: 16px; font-weight: 800; letter-spacing: -.03em; }
+  .lg-box .lg-sub { margin: 0 0 14px; font-size: 10.5px; color: var(--ink-3); }
+  .lg-box h4 { margin: 15px 0 5px; font-size: 12px; font-weight: 700; letter-spacing: -.02em; }
+  .lg-box p { margin: 0 0 6px; font-size: 11.5px; line-height: 1.8; color: var(--ink-2); }
+  .lg-box ol, .lg-box ul { margin: 0 0 6px; padding-left: 16px; }
+  .lg-box li { margin: 0 0 4px; font-size: 11.5px; line-height: 1.75; color: var(--ink-2); }
+  .lg-close {
+    width: 100%; margin-top: 16px; border: 1px solid var(--ink); background: var(--ink);
+    color: #fff; font-weight: 700; font-size: 12px; padding: 11px; border-radius: 2px; cursor: pointer;
+  }
+  .pt-direct-l { margin: 0; font-size: 11.5px; line-height: 1.85; color: var(--ink-2); }
+  .pt-direct-l b { font-weight: 700; }
+  .pt-f label .opt { font-weight: 500; color: var(--ink-3); letter-spacing: 0; }
+  .pt-f input[type="file"] { padding: 9px 10px; font-size: 11px; color: var(--ink-2); background: var(--paper); }
+  .pt-f input[type="file"]::file-selector-button {
+    margin-right: 9px; padding: 5px 9px; border: 1px solid var(--line-2); border-radius: 2px;
+    background: #fff; color: var(--ink-2); font-family: inherit; font-size: 10.5px; font-weight: 700; cursor: pointer;
+  }
+  .pt-file-note { margin: 6px 0 0; font-size: 10.5px; line-height: 1.7; color: var(--ink-3); }
+  .pt-file-note.warn { color: #98241f; }
+
   /* ── 입점 문의 (Partner · Contact Us) ───────── */
   .cat-div { flex: 0 0 auto; width: 1px; height: 14px; background: var(--line-2); align-self: center; margin: 0 -8px; }
   .cat.cat-partner { color: var(--ink-2); }
@@ -1013,6 +1057,17 @@
           <p class="fine">관세청 면세 한도는 미국 $200 · 일본·중국 $150이며, 넘으면 관세 8% + 부가세 10%가 붙습니다. 한도 초과분은 결제 시 예상 관부가세로 함께 선결제되어 통관 단계에서 추가 청구되지 않습니다.</p>
         </div>
       </div>
+      <div class="foot-legal">
+        <p><b>수심마켓 SUSIM</b><span class="sep">·</span>대표자 오픈 시 등록 예정<span class="sep">·</span>사업자등록번호 오픈 시 등록 예정<span class="sep">·</span>통신판매업 신고번호 오픈 시 등록 예정</p>
+        <p>주소 오픈 시 등록 예정<span class="sep">·</span>전화 오픈 시 등록 예정<span class="sep">·</span>고객응대 이메일 cs@susimmarket.kr (오픈 시 개설 예정)<span class="sep">·</span>호스팅 제공자 GitHub Pages (테스트)</p>
+        <p>개인정보 보호책임자 오픈 시 등록 예정<span class="sep">·</span>해외직구대행업 525105</p>
+        <div class="lg-row">
+          <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=" target="_blank" rel="noopener">공정위 사업자정보 확인 ↗</a>
+          <button type="button" onclick="openLegal('terms')">이용약관</button>
+          <button type="button" onclick="openLegal('privacy')">개인정보처리방침</button>
+        </div>
+        <p style="font-size:10px;color:rgba(255,255,255,.3);margin-top:4px">공정위 사업자정보 확인은 사업자등록번호를 받은 뒤 `wrkr_no`에 번호를 넣어 열립니다.</p>
+      </div>
     </footer>
   </main>
 
@@ -1052,18 +1107,14 @@
         <div>
           <p class="pt-eyebrow">Partner · Contact Us</p>
           <h1 class="pt-title">수심마켓과 함께<br><em>팔 상품</em>을 찾습니다</h1>
-          <p class="pt-lede">수심마켓은 다이빙·스노클링 장비를 일본·중국·미국에서 직접 들여오고, 국내에서는 사입해 파는 셀렉트 숍입니다. 좋은 물건을 가진 브랜드·수입사, 국내 도매·사입처, 해외 공장의 입점 문의를 받습니다.</p>
-          <p class="pt-hero-meta">SUSIM PARTNER PROGRAM · DIVE · SNORKEL · BEACH</p>
+          <p class="pt-lede">수심마켓은 스쿠버·프리다이빙·수영 장비와 소품을 일본·중국·미국에서 직접 들여오고, 국내에서는 사입해 파는 셀렉트 숍입니다. 좋은 물건을 가진 브랜드·수입사, 국내 도매·사입처, 해외 공장의 입점 문의를 받습니다.</p>
+          <p class="pt-hero-meta">SUSIM PARTNER PROGRAM · SCUBA · FREEDIVE · SWIM</p>
         </div>
         <aside class="pt-hero-card">
           <p class="pt-card-k">Contact</p>
-          <p class="pt-card-v">아래 폼으로 보내주시면 담당자가 확인해 회신드립니다. 폼이 열리지 않는 환경에서는 메일로도 받습니다.</p>
-          <button class="pt-mail" type="button" onclick="partnerCopy(this)">
-            <span data-pt-mail>stevek3833@gmail.com</span>
-            <span class="pt-copy">주소 복사</span>
-          </button>
+          <p class="pt-card-v">아래 폼으로 보내주시면 담당자가 확인해 회신드립니다. 접수는 이 페이지에서 바로 이루어지고, 회신은 남겨주신 이메일로 드립니다.</p>
           <ul class="pt-card-notes">
-            <li>영업일 1~2일 내 회신</li>
+            <li>영업일 기준 3일 내 회신</li>
             <li>공급가·수량·배송 조건은 개별 협의</li>
             <li>샘플 검수 후 등록 여부를 정합니다</li>
           </ul>
@@ -1080,7 +1131,7 @@
       <div class="pt-why">
         <article class="pt-why-card">
           <span class="n">01</span>
-          <h3>다이빙·스노클링 브랜드 / 수입사</h3>
+          <h3>스쿠버·프리다이빙·수영 브랜드 / 수입사</h3>
           <p>마스크·스노클·핀·부츠 등 정품 브랜드를 국내에 유통하는 곳. 사이즈·재질·사용법을 상세페이지에 직접 정리해 올리고, 국내 시세와 나란히 비교해 소개합니다.</p>
         </article>
         <article class="pt-why-card">
@@ -1116,31 +1167,33 @@
           <div class="pt-sec-head">
             <p class="eyebrow">Contact us</p>
             <h2 id="pt-form-h">입점 문의</h2>
-            <p>보내주신 내용은 입점 검토 목적으로만 확인합니다. 회신은 영업일 1~2일 내에 드립니다.</p>
+            <p>보내주신 내용은 입점 상담 목적으로만 확인합니다. 회신은 영업일 기준 3일 내에 드립니다.</p>
           </div>
           <div class="pt-direct">
-            <p class="k">E-mail</p>
-            <div class="v">
-              <span class="pt-addr" data-pt-mail>stevek3833@gmail.com</span>
-              <button class="pt-mini-btn" type="button" onclick="partnerCopy(this)">주소 복사</button>
-            </div>
+            <p class="k">Response</p>
+            <p class="pt-direct-l">접수 후 <b>영업일 기준 3일 내</b>에 담당자가 남겨주신 이메일로 회신드립니다. 소개서·카탈로그는 지금은 파일 첨부 대신 URL이나 본문 링크로 받고 있습니다.</p>
           </div>
-          <p class="pt-side-note">개인정보는 입점 문의 응대 목적으로만 사용하고, 처리 완료 후 1년간 보관한 뒤 파기합니다. 동의를 거부하실 수 있으나, 이 경우 문의 접수가 어렵습니다.</p>
+          <p class="pt-side-note">개인정보는 입점 상담 및 회신 목적으로만 사용하고, 상담 종료 후 1년 뒤 파기합니다. 동의를 거부하실 수 있으나, 이 경우 문의 접수가 어렵습니다.</p>
         </div>
 
         <div class="pt-form-card">
           <form id="pt-form" novalidate onsubmit="return partnerSubmit(event)">
+            <!-- [Turnstile 자리] Cloudflare Workers/Supabase 로 옮길 때 아래 위젯을 켜고 서버에서 토큰을 검증합니다.
+                 지금은 Web3Forms 자체 스팸 필터 + 허니팟(botcheck) + 제출 쿨타임으로 막습니다.
+            <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY"></div>
+            <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+            -->
             <p class="pt-alert hidden" id="pt-alert" role="alert"></p>
             <div class="pt-row">
               <div class="pt-f">
-                <label for="pt-brand">브랜드 / 회사명 <span class="req">*</span></label>
+                <label for="pt-brand">회사명 / 브랜드명 <span class="req">*</span></label>
                 <input id="pt-brand" type="text" autocomplete="organization" placeholder="예: 수심다이빙">
-                <p class="pt-fmsg">브랜드나 회사명을 입력해 주세요.</p>
+                <p class="pt-fmsg">회사명이나 브랜드명을 입력해 주세요.</p>
               </div>
               <div class="pt-f">
-                <label for="pt-person">담당자 성함 <span class="req">*</span></label>
+                <label for="pt-person">담당자 이름 <span class="req">*</span></label>
                 <input id="pt-person" type="text" autocomplete="name" placeholder="홍길동">
-                <p class="pt-fmsg">담당자 성함을 입력해 주세요.</p>
+                <p class="pt-fmsg">담당자 이름을 입력해 주세요.</p>
               </div>
             </div>
             <div class="pt-row">
@@ -1150,68 +1203,72 @@
                 <p class="pt-fmsg">연락처를 입력해 주세요.</p>
               </div>
               <div class="pt-f">
-                <label for="pt-email">이메일 <span class="req">*</span></label>
+                <label for="pt-email">회신받을 이메일 <span class="req">*</span></label>
                 <input id="pt-email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com">
                 <p class="pt-fmsg">이메일을 확인해 주세요.</p>
               </div>
             </div>
             <div class="pt-row">
               <div class="pt-f">
-                <label for="pt-cat">취급 품목 카테고리 <span class="req">*</span></label>
+                <label for="pt-country">국가</label>
+                <select id="pt-country">
+                  <option value="">선택해 주세요</option>
+                  <option>일본</option>
+                  <option>미국</option>
+                  <option>중국</option>
+                  <option>기타</option>
+                </select>
+              </div>
+              <div class="pt-f">
+                <label for="pt-cat">취급 카테고리</label>
                 <select id="pt-cat">
                   <option value="">선택해 주세요</option>
-                  <option>마스크</option>
-                  <option>스노클</option>
-                  <option>핀</option>
-                  <option>부츠</option>
-                  <option>백</option>
+                  <option>스쿠버</option>
+                  <option>프리다이빙</option>
+                  <option>수영</option>
                   <option>액세서리</option>
                   <option>기타</option>
                 </select>
-                <p class="pt-fmsg">취급 품목을 선택해 주세요.</p>
-              </div>
-              <div class="pt-f">
-                <label for="pt-channel">주 판매 채널</label>
-                <select id="pt-channel">
-                  <option value="">선택 (없으면 비워두세요)</option>
-                  <option>자사몰</option>
-                  <option>쿠팡</option>
-                  <option>네이버</option>
-                  <option>오프라인</option>
-                  <option>기타</option>
-                </select>
-                <p class="pt-fmsg">주 판매 채널을 선택해 주세요.</p>
               </div>
             </div>
             <div class="pt-f">
+              <label for="pt-site">판매처·브랜드 웹사이트 URL</label>
+              <input id="pt-site" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://brand.com">
+              <p class="pt-fmsg">주소 형식을 확인해 주세요. (예: brand.com)</p>
+            </div>
+            <div class="pt-f">
               <label for="pt-msg">문의 내용 <span class="req">*</span></label>
-              <textarea id="pt-msg" rows="5" placeholder="취급 품목, 공급 가능 수량, 희망 공급가, 샘플 제공 여부를 적어 주시면 빠르게 검토할 수 있습니다."></textarea>
+              <textarea id="pt-msg" rows="6" placeholder="취급 품목, 공급 가능 수량, 희망 공급가, 샘플 제공 여부를 적어 주시면 빠르게 검토할 수 있습니다."></textarea>
               <p class="pt-fmsg">문의 내용을 입력해 주세요.</p>
+            </div>
+            <div class="pt-f">
+              <label for="pt-file">첨부파일 <span class="opt">선택 · 소개서·카탈로그 10MB 이하</span></label>
+              <input id="pt-file" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.zip">
+              <p class="pt-file-note" id="pt-file-note">소개서 파일 첨부는 정식 서버(Cloudflare/Supabase) 연동 후 지원됩니다. 지금은 판매처·브랜드 URL이나 본문에 링크를 남겨 주세요. 본문 접수는 그대로 진행됩니다.</p>
+              <p class="pt-fmsg">10MB 이하 파일만 첨부할 수 있습니다.</p>
             </div>
             <label class="pt-consent" for="pt-agree">
               <input type="checkbox" id="pt-agree">
               <span>개인정보 수집·이용에 동의합니다 <span class="req">(필수)</span>
-                <em>수집 항목: 이름·연락처·이메일 / 수집 목적: 입점 문의 응대 / 보유기간: 처리 완료 후 1년</em>
+                <em>수집 항목: 이름·연락처·이메일·회사명 / 수집 목적: 입점 상담 및 회신 / 보관: 상담 종료 후 1년 뒤 파기</em>
               </span>
             </label>
-            <input type="checkbox" class="pt-hp" id="pt-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="checkbox" class="pt-hp" id="pt-hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button class="pt-submit" id="pt-submit" type="submit">입점 문의 보내기 <span class="arrow">→</span></button>
             <div class="pt-fail hidden" id="pt-fail" role="alert">
-              <b>전송 실패 — 아래 이메일로 보내 주세요</b>
-              <p>지금은 폼 전송이 되지 않았습니다. 내용은 그대로 두었으니, 아래 주소로 보내 주시면 동일하게 접수됩니다. 복사가 안 되면 주소를 길게 눌러 선택해 주세요.</p>
+              <b>일시적 전송 오류 — 잠시 후 다시 시도해 주세요</b>
+              <p>지금은 전송이 완료되지 않았습니다. 입력한 내용은 그대로 두었으니 잠시 뒤 다시 보내 주세요. 계속되지 않으면 고객센터(<span class="pt-cs">cs@susimmarket.kr</span> · 오픈 전 개설 예정)로 문의해 주세요.</p>
               <div class="v">
-                <span class="pt-addr" data-pt-mail>stevek3833@gmail.com</span>
-                <button class="pt-mini-btn" type="button" onclick="partnerCopy(this)">주소 복사</button>
                 <button class="pt-mini-btn" type="button" onclick="ptRetry()">다시 보내기</button>
               </div>
             </div>
-            <p class="pt-fine">보내기 버튼을 누르면 문의가 바로 접수됩니다. 회신은 영업일 1~2일 내 드립니다.</p>
+            <p class="pt-fine">보내기 버튼을 누르면 문의가 바로 접수됩니다. 회신은 영업일 기준 3일 내 드립니다.</p>
           </form>
           <div class="pt-done hidden" id="pt-done" role="status">
             <div class="ck"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <h3>접수되었습니다. 영업일 1~2일 내 회신드립니다.</h3>
-            <p>남겨주신 이메일로 답변드립니다. 급한 문의는 <span data-pt-mail>stevek3833@gmail.com</span> 으로 보내 주세요.</p>
-            <p class="sub">문의 내용은 입점 검토 목적으로만 확인하고, 처리 완료 후 1년 뒤 파기합니다.</p>
+            <h3>접수되었습니다. 영업일 기준 3일 내 회신드립니다.</h3>
+            <p>남겨주신 이메일로 회신드립니다. 회신 전에 추가 자료가 필요하면 담당자가 먼저 요청드립니다.</p>
+            <p class="sub">문의 내용은 입점 상담 및 회신 목적으로만 확인하고, 상담 종료 후 1년 뒤 파기합니다.</p>
             <button class="again" type="button" onclick="ptReset()">새 문의 작성</button>
           </div>
         </div>
@@ -1223,7 +1280,7 @@
         <div>
           <h5>Partner</h5>
           <p>입점·제휴 문의는 위 폼으로 접수됩니다.</p>
-          <p class="pt-foot-mail" data-pt-mail>stevek3833@gmail.com</p>
+          <p>회신은 영업일 기준 3일 내에 남겨주신 이메일로 드립니다.</p>
         </div>
         <div>
           <h5>Info</h5>
@@ -1233,8 +1290,19 @@
         <div>
           <h5>Notice</h5>
           <p>입점 심사 결과와 조건은 개별 안내드립니다.</p>
-          <p class="fine">보내주신 개인정보는 입점 문의 응대 목적 외에는 사용하지 않습니다. 수집 항목은 이름·연락처·이메일이며 처리 완료 후 1년간 보관합니다.</p>
+          <p class="fine">보내주신 개인정보는 입점 상담·회신 목적 외에는 사용하지 않습니다. 수집 항목은 이름·연락처·이메일·회사명이며 상담 종료 후 1년 뒤 파기합니다.</p>
         </div>
+      </div>
+      <div class="foot-legal">
+        <p><b>수심마켓 SUSIM</b><span class="sep">·</span>대표자 오픈 시 등록 예정<span class="sep">·</span>사업자등록번호 오픈 시 등록 예정<span class="sep">·</span>통신판매업 신고번호 오픈 시 등록 예정</p>
+        <p>주소 오픈 시 등록 예정<span class="sep">·</span>전화 오픈 시 등록 예정<span class="sep">·</span>고객응대 이메일 cs@susimmarket.kr (오픈 시 개설 예정)<span class="sep">·</span>호스팅 제공자 GitHub Pages (테스트)</p>
+        <p>개인정보 보호책임자 오픈 시 등록 예정<span class="sep">·</span>해외직구대행업 525105</p>
+        <div class="lg-row">
+          <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=" target="_blank" rel="noopener">공정위 사업자정보 확인 ↗</a>
+          <button type="button" onclick="openLegal('terms')">이용약관</button>
+          <button type="button" onclick="openLegal('privacy')">개인정보처리방침</button>
+        </div>
+        <p style="font-size:10px;color:rgba(255,255,255,.3);margin-top:4px">공정위 사업자정보 확인은 사업자등록번호를 받은 뒤 `wrkr_no`에 번호를 넣어 열립니다.</p>
       </div>
     </footer>
   </div>
@@ -1284,6 +1352,16 @@
     <a id="cs-prompt" href="prompt:수심마켓 CS 상담 이어서 부탁드려요">CS 상담 접수</a>
   </div>
 </section>
+
+<!-- 이용약관 · 개인정보처리방침 모달 -->
+<div id="legal-modal" class="lg-modal hidden" role="dialog" aria-modal="true" aria-labelledby="lg-title">
+  <div class="lg-box" role="document">
+    <h3 id="lg-title"></h3>
+    <p class="lg-sub" id="lg-sub"></p>
+    <div id="lg-body"></div>
+    <button class="lg-close" type="button" onclick="closeLegal()">닫기</button>
+  </div>
+</div>
 
 <script>
 /* ─────────────────────────────────────────────
@@ -2806,12 +2884,18 @@ document.querySelectorAll(".cat").forEach(b => {
 /* ─────────────────────────────────────────────
    입점 문의 (Partner · Contact Us)
    ───────────────────────────────────────────── */
-/* 접수 설정 — 받는 메일 주소를 바꾸려면 이 상수 한 곳만 고칩니다.
-   접수는 Web3Forms(무료 플랜, 월 250건)로 바로 메일이 오고, 받은 내용은 web3forms.com 대시보드에도 쌓입니다.
-   주소를 바꾸면 그 주소로 새 폼을 만들어 PARTNER_KEY도 함께 바꿔야 합니다. */
-const PARTNER_MAIL = "stevek3833@gmail.com";
+/* 접수 설정 ─────────────────────────────────────────────
+   받는 주소는 Web3Forms 쪽에만 있고, 이 페이지에는 두지 않습니다(화면·소스·스크립트 어디에도 없음).
+   폼은 키만 들고 api.web3forms.com 으로 보내고, 받는 주소·수신 대시보드는 서버 쪽에서 관리합니다.
+   Cloudflare Workers/Supabase 로 옮길 때는 PARTNER_ENDPOINT 를 자기 서버(예: api/partner)로 바꾸고
+   받는 주소·Turnstile 시크릿을 서버 환경변수로 옮깁니다. */
 const PARTNER_ENDPOINT = "https://api.web3forms.com/submit";
 const PARTNER_KEY = "2871c745-fd40-4904-9d0d-a9e1b24e17e2";
+const PARTNER_COOLDOWN_MS = 60000;            /* 같은 브라우저 연속 제출 쿨타임 60초 */
+const PARTNER_LAST_KEY = "susim_pt_last";     /* 마지막 제출 시각 */
+const PARTNER_LOG_KEY = "susim_partner_log";  /* 운영 매니저 '입점 문의 접수 내역'이 읽는 로컬 로그 */
+const PARTNER_MAX_FILE = 10 * 1024 * 1024;    /* 첨부 10MB 이하 */
+const PT_FILE_NOTE = "소개서 파일 첨부는 정식 서버(Cloudflare/Supabase) 연동 후 지원됩니다. 지금은 판매처·브랜드 URL이나 본문에 링크를 남겨 주세요. 본문 접수는 그대로 진행됩니다.";
 
 let inPartner = false;
 
@@ -2831,71 +2915,71 @@ function leavePartner() {
   try { if (location.hash === "#partner") history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
 }
 
-/* 받는 주소를 상수 하나로 관리: 페이지에 보이는 주소·mailto 링크도 여기서 채운다 */
-function ptApplyMail() {
-  document.querySelectorAll("[data-pt-mail]").forEach(el => { el.textContent = PARTNER_MAIL; });
-}
-
 function ptValues() {
   const v = id => String(($(id) || {}).value || "").trim();
+  const el = $("pt-file");
+  const file = el && el.files && el.files[0] ? el.files[0] : null;
   return {
-    brand: v("pt-brand"), person: v("pt-person"), phone: v("pt-phone"),
-    email: v("pt-email"), cat: v("pt-cat"), channel: v("pt-channel"), msg: v("pt-msg")
+    brand: v("pt-brand"), person: v("pt-person"), phone: v("pt-phone"), email: v("pt-email"),
+    country: v("pt-country"), cat: v("pt-cat"), site: v("pt-site"), msg: v("pt-msg"),
+    file: file, fileName: file ? file.name : ""
   };
 }
 
-function ptMailtoHref() {
-  const d = ptValues();
-  const subject = "[수심마켓 입점 문의] " + (d.brand || "파트너 입점 문의");
-  const body = [
-    "브랜드/회사명: " + d.brand,
-    "담당자: " + d.person,
-    "연락처: " + d.phone,
-    "이메일: " + d.email,
-    "취급 품목: " + d.cat,
-    "주 판매 채널: " + (d.channel || "-"),
-    "",
-    "[문의 내용]",
-    d.msg
-  ].join("\n");
-  return "mailto:" + PARTNER_MAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+function ptSiteUrl(site) {
+  if (!site) return "";
+  return /^https?:\/\//i.test(site) ? site : "https://" + site.replace(/^\/+/, "");
 }
 
-function ptFallbackCopy(txt, done) {
-  let ok = false;
+/* 같은 브라우저에서 60초 안에 다시 보내지 못하게 한다 */
+function ptCoolLeft() {
+  let t = 0;
+  try { t = Number(localStorage.getItem(PARTNER_LAST_KEY) || 0); } catch (e) {}
+  const left = PARTNER_COOLDOWN_MS - (Date.now() - t);
+  return left > 0 ? Math.ceil(left / 1000) : 0;
+}
+function ptCoolMark() { try { localStorage.setItem(PARTNER_LAST_KEY, String(Date.now())); } catch (e) {} }
+
+/* 접수 성공 기록 — 같은 브라우저(같은 주소)에서만 남는 테스트 로그. 운영 매니저 화면이 읽는다. */
+function ptLogAdd(d) {
   try {
-    const ta = document.createElement("textarea");
-    ta.value = txt; ta.setAttribute("readonly", "");
-    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
-    ok = document.execCommand("copy");
-    document.body.removeChild(ta);
-  } catch (e) { ok = false; }
-  done(ok);
+    const arr = JSON.parse(localStorage.getItem(PARTNER_LOG_KEY) || "[]");
+    arr.unshift({
+      t: new Date().toISOString(),
+      brand: d.brand, person: d.person, email: d.email,
+      country: d.country || "", cat: d.cat || "", site: d.site || "",
+      file: d.fileName || "", via: "Web3Forms"
+    });
+    localStorage.setItem(PARTNER_LOG_KEY, JSON.stringify(arr.slice(0, 30)));
+  } catch (e) {}
 }
 
-function partnerCopy(btn) {
-  const label = btn.querySelector(".pt-copy") || btn;
-  const orig = label.textContent;
-  const flash = msg => {
-    label.textContent = msg;
-    setTimeout(() => { label.textContent = orig; }, 1800);
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(PARTNER_MAIL)
-      .then(() => flash("복사됨"))
-      .catch(() => ptFallbackCopy(PARTNER_MAIL, ok => flash(ok ? "복사됨" : "길게 눌러 복사")));
-  } else {
-    ptFallbackCopy(PARTNER_MAIL, ok => flash(ok ? "복사됨" : "길게 눌러 복사"));
-  }
+/* 첨부파일 — 지금은 파일을 실제로 보내지 않는다. 용량과 안내를 정직하게 처리한다. */
+const ptFileEl = $("pt-file");
+if (ptFileEl) {
+  ptFileEl.addEventListener("change", function () {
+    const note = $("pt-file-note"), wrap = this.closest(".pt-f");
+    if (wrap) wrap.classList.remove("is-err");
+    const f = this.files && this.files[0];
+    if (!note) return;
+    if (!f) { note.classList.remove("warn"); note.textContent = PT_FILE_NOTE; return; }
+    if (f.size > PARTNER_MAX_FILE) {
+      note.classList.add("warn");
+      note.textContent = "10MB 를 넘는 파일입니다(" + (Math.round(f.size / 1024 / 1024 * 10) / 10) + "MB). 용량을 줄이거나 판매처·브랜드 URL과 본문에 링크를 남겨 주세요.";
+      if (wrap) wrap.classList.add("is-err");
+      return;
+    }
+    note.classList.add("warn");
+    note.textContent = "선택한 파일(" + f.name + ")은 지금 전송되지 않습니다. " + PT_FILE_NOTE;
+  });
 }
 
+/* 필수 항목만 검사한다 — 국가·취급 카테고리·사이트 URL·첨부파일은 선택. */
 const PT_FIELDS = [
-  ["pt-brand", "브랜드/회사명"],
-  ["pt-person", "담당자 성함"],
+  ["pt-brand", "회사명/브랜드명"],
+  ["pt-person", "담당자 이름"],
   ["pt-phone", "연락처"],
-  ["pt-email", "이메일"],
-  ["pt-cat", "취급 품목 카테고리"],
+  ["pt-email", "회신받을 이메일"],
   ["pt-msg", "문의 내용"]
 ];
 
@@ -2922,8 +3006,17 @@ function partnerSubmit(e) {
   if (!btn || btn.disabled) return false;
   ptClearErrors();
 
-  /* 스팸용 숨은 필드(허니팟): 봇만 채우므로 조용히 접수된 것처럼 끝낸다 */
+  /* 스팸용 숨은 필드(허니팟 · botcheck): 봇만 채우므로 조용히 접수된 것처럼 끝낸다 */
   if ($("pt-hp") && $("pt-hp").checked) { ptSuccess(); return false; }
+
+  /* 같은 브라우저 연속 제출 쿨타임 */
+  const alertEl = $("pt-alert");
+  const cool = ptCoolLeft();
+  if (cool > 0) {
+    alertEl.innerHTML = "<b>잠시 후 다시 시도해 주세요.</b> 스팸 방지를 위해 같은 브라우저에서는 " + cool + "초 뒤에 다시 보낼 수 있습니다.";
+    alertEl.classList.remove("hidden");
+    return false;
+  }
 
   const miss = [];
   PT_FIELDS.forEach(([id, label]) => {
@@ -2937,8 +3030,18 @@ function partnerSubmit(e) {
   });
   const d = ptValues();
   if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) {
-    if (miss.indexOf("이메일") < 0) miss.push("이메일 형식");
+    if (miss.indexOf("회신받을 이메일") < 0) miss.push("회신받을 이메일 형식");
     const w = $("pt-email").closest(".pt-f");
+    if (w) w.classList.add("is-err");
+  }
+  if (d.site && !/^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(:\d+)?([\/?#]\S*)?$/i.test(d.site)) {
+    miss.push("웹사이트 URL 형식");
+    const w = $("pt-site").closest(".pt-f");
+    if (w) w.classList.add("is-err");
+  }
+  if (d.file && d.file.size > PARTNER_MAX_FILE) {
+    miss.push("첨부파일 10MB 이하");
+    const w = $("pt-file").closest(".pt-f");
     if (w) w.classList.add("is-err");
   }
   if ($("pt-agree") && !$("pt-agree").checked) {
@@ -2947,36 +3050,43 @@ function partnerSubmit(e) {
     if (w) w.classList.add("is-err");
   }
   if (miss.length) {
-    const a = $("pt-alert");
-    a.innerHTML = "<b>확인이 필요합니다.</b> " + miss.join(", ") + " 부분을 채워 주세요.";
-    a.classList.remove("hidden");
+    alertEl.innerHTML = "<b>확인이 필요합니다.</b> " + miss.join(", ") + " 부분을 채워 주세요.";
+    alertEl.classList.remove("hidden");
     const first = document.querySelector("#pt-form .is-err");
     if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
     return false;
   }
 
+  const lines = [
+    "회사명 / 브랜드명: " + d.brand,
+    "담당자: " + d.person,
+    "연락처: " + d.phone,
+    "회신 이메일: " + d.email,
+    "국가: " + (d.country || "-"),
+    "취급 카테고리: " + (d.cat || "-"),
+    "사이트 URL: " + (d.site ? ptSiteUrl(d.site) : "-"),
+    "첨부파일: " + (d.fileName ? d.fileName + " (" + Math.max(1, Math.round(d.file.size / 1024)) + "KB · 서버 연동 전이라 파일 전송 없음 — 링크로 확인 필요)" : "-"),
+    "",
+    "[문의 내용]",
+    d.msg
+  ];
+
   const payload = {
     access_key: PARTNER_KEY,
+    botcheck: false,
     subject: "[수심마켓 입점 문의] " + d.brand + " · " + d.person,
     from_name: "SUSIM 입점 문의",
     name: d.person,
     email: d.email,
-    message: [
-      "브랜드/회사명: " + d.brand,
-      "담당자: " + d.person,
-      "연락처: " + d.phone,
-      "이메일: " + d.email,
-      "취급 품목: " + d.cat,
-      "주 판매 채널: " + (d.channel || "-"),
-      "",
-      "[문의 내용]",
-      d.msg
-    ].join("\n"),
-    "브랜드 / 회사명": d.brand,
-    "담당자 성함": d.person,
+    message: lines.join("\n"),
+    "회사명 / 브랜드명": d.brand,
+    "담당자 이름": d.person,
     "연락처": d.phone,
-    "취급 품목 카테고리": d.cat,
-    "주 판매 채널": d.channel || "-",
+    "회신받을 이메일": d.email,
+    "국가": d.country || "-",
+    "취급 카테고리": d.cat || "-",
+    "사이트 URL": d.site ? ptSiteUrl(d.site) : "-",
+    "첨부파일": d.fileName || "-",
     "개인정보 동의": "동의함",
     "접수 페이지": "https://buykinglab.github.io/links/susim/#partner"
   };
@@ -2990,7 +3100,10 @@ function partnerSubmit(e) {
     body: JSON.stringify(payload)
   })
     .then(r => r.json().catch(() => ({ success: r.ok })))
-    .then(res => { if (res && res.success) ptSuccess(); else ptFail(); })
+    .then(res => {
+      if (res && res.success) { ptCoolMark(); ptLogAdd(d); ptSuccess(); }
+      else ptFail();
+    })
     .catch(() => ptFail())
     .then(() => { btn.disabled = false; btn.innerHTML = label; });
   return false;
@@ -3019,6 +3132,8 @@ function ptReset() {
   const done = $("pt-done");
   if (done) done.classList.add("hidden");
   ptClearErrors();
+  const note = $("pt-file-note");
+  if (note) { note.classList.remove("warn"); note.textContent = PT_FILE_NOTE; }
   const btn = $("pt-submit");
   if (btn) { btn.disabled = false; btn.innerHTML = "입점 문의 보내기 <span class=\"arrow\">→</span>"; }
   const card = document.querySelector("#view-partner .pt-form-card");
@@ -3031,6 +3146,95 @@ function ptRetry() {
   const form = $("pt-form");
   if (form) form.dispatchEvent(new Event("submit", { cancelable: true }));
 }
+
+/* ─────────────────────────────────────────────
+   이용약관 · 개인정보처리방침 (오픈 전 초안)
+   ───────────────────────────────────────────── */
+const LEGAL_DOCS = {
+  terms: {
+    title: "이용약관",
+    sub: "2026-12-11 초안 · 오픈 전 법률 검토 예정",
+    body: [
+      "<h4>제1조 (목적)</h4>",
+      "<p>이 약관은 수심마켓(이하 '회사')이 운영하는 온라인 쇼핑몰에서 제공하는 해외 구매대행 및 국내 사입 상품의 판매·배송·반품에 관한 회사와 이용자 사이의 권리·의무를 정합니다.</p>",
+      "<h4>제2조 (정의)</h4>",
+      "<ol><li>'이용자'란 이 사이트에 접속해 상품을 주문하거나 입점 문의를 남긴 사람을 말합니다.</li>",
+      "<li>'해외 구매대행'이란 이용자의 주문에 따라 회사가 해외 판매처에서 상품을 구매해 국내로 배송하는 것을 말합니다.</li></ol>",
+      "<h4>제3조 (약관의 효력과 변경)</h4>",
+      "<p>이 약관은 사이트에 게시함으로써 효력이 생깁니다. 회사가 약관을 바꿀 때는 시행일과 바뀐 내용을 사이트에 미리 알립니다.</p>",
+      "<h4>제4조 (주문과 계약 성립)</h4>",
+      "<p>이용자가 주문하고 회사가 접수 확인을 보낸 때 계약이 성립합니다. 해외 판매처의 품절·가격 변동으로 공급이 어려우면 회사는 이용자에게 알리고 주문을 취소하거나 환불합니다.</p>",
+      "<h4>제5조 (결제·배송)</h4>",
+      "<p>결제 수단과 배송 기간은 상품 페이지에 적힌 내용을 따릅니다. 해외 구매대행 상품은 관세청 개인통관고유부호가 필요하고, 면세 한도를 넘는 금액의 관부가세는 결제 시 예상 금액으로 함께 결제됩니다.</p>",
+      "<h4>제6조 (청약철회·반품)</h4>",
+      "<p>이용자는 상품을 받은 날부터 7일 안에 청약철회를 할 수 있습니다. 단순 변심에 따른 반품 배송비는 실제 비용만큼 이용자가 부담하고, 상품의 훼손·사용으로 가치가 떨어졌거나 포장을 훼손한 경우 등은 청약철회가 제한될 수 있습니다. 불량·오배송은 회사가 전액 부담합니다.</p>",
+      "<h4>제7조 (환불)</h4>",
+      "<p>반품 상품을 확인한 뒤 3영업일 안에 결제 수단으로 환불합니다. 해외 반품이 필요한 경우 환불 시점이 늦어질 수 있으며, 그 경우 일정을 먼저 안내합니다.</p>",
+      "<h4>제8조 (회사의 의무와 면책)</h4>",
+      "<p>회사는 표시·광고한 내용과 다른 상품이 배송되지 않도록 관리합니다. 천재지변·통관 지연 등 회사가 통제할 수 없는 사유로 생긴 지연에 대해서는 책임을 지지 않으나, 진행 상황은 안내합니다.</p>",
+      "<h4>제9조 (분쟁 해결)</h4>",
+      "<p>이 약관에 정하지 않은 사항은 전자상거래 등에서의 소비자보호에 관한 법률, 소비자분쟁해결기준, 관계 법령과 상관례에 따릅니다.</p>",
+      "<p><b>※ 이 문서는 오픈 전 초안이며, 정식 오픈 전에 법률 검토를 거쳐 확정합니다.</b></p>"
+    ].join("")
+  },
+  privacy: {
+    title: "개인정보처리방침",
+    sub: "2026-12-11 초안 · 오픈 전 법률 검토 예정",
+    body: [
+      "<h4>1. 수집하는 개인정보 항목</h4>",
+      "<ul><li>입점 문의: 회사명·브랜드명, 담당자 이름, 연락처, 회신 이메일, 국가, 취급 카테고리, 판매처 URL, 문의 내용</li>",
+      "<li>주문·배송: 이름, 연락처, 이메일, 주소, 개인통관고유부호, 결제 정보</li>",
+      "<li>자동 수집: 접속 기록, 브라우저 정보, 장바구니·설정 저장용 브라우저 저장소</li></ul>",
+      "<h4>2. 수집·이용 목적</h4>",
+      "<ul><li>입점 상담 및 회신</li><li>주문 확인, 결제, 배송·통관, 교환·반품 처리</li><li>고객 문의 응대와 분쟁 처리</li></ul>",
+      "<h4>3. 보유·이용 기간</h4>",
+      "<ul><li>입점 문의: 상담 종료 후 1년 뒤 파기</li>",
+      "<li>계약 또는 청약철회에 관한 기록: 5년 (전자상거래법)</li>",
+      "<li>대금 결제 및 재화 등의 공급에 관한 기록: 5년 (전자상거래법)</li>",
+      "<li>소비자의 불만 또는 분쟁처리에 관한 기록: 3년 (전자상거래법)</li>",
+      "<li>표시·광고에 관한 기록: 6개월 (전자상거래법)</li></ul>",
+      "<h4>4. 제3자 제공·처리 위탁</h4>",
+      "<p>배송·통관을 위해 배대지, 해외 판매처, 관세사, 택배사에 주문에 필요한 최소 정보(받는 사람 이름·연락처·주소·개인통관고유부호)를 제공합니다. 그 밖의 제3자에게는 법령에 근거가 있거나 이용자가 동의한 경우에만 제공합니다.</p>",
+      "<h4>5. 정보주체의 권리</h4>",
+      "<p>이용자는 언제든지 자신의 개인정보를 조회·정정하거나 수집·이용 동의를 철회할 수 있습니다. 요청은 아래 고객응대 메일로 받습니다.</p>",
+      "<h4>6. 파기 절차와 방법</h4>",
+      "<p>보유 기간이 끝나거나 목적이 달성된 개인정보는 지체 없이 파기합니다. 전자 파일은 복구할 수 없는 방법으로 삭제하고, 종이 문서는 분쇄합니다.</p>",
+      "<h4>7. 안전성 확보 조치</h4>",
+      "<p>접근 권한 최소화, 전송 구간 암호화(HTTPS), 접속 기록 보관 등 필요한 조치를 합니다.</p>",
+      "<h4>8. 개인정보 보호책임자</h4>",
+      "<p>개인정보 보호책임자: 오픈 시 등록 예정 · 고객응대 메일: cs@susimmarket.kr (오픈 시 개설 예정)</p>",
+      "<h4>9. 고지 의무</h4>",
+      "<p>이 방침이 바뀌면 시행일과 바뀐 내용을 사이트에 미리 알립니다.</p>",
+      "<p><b>※ 이 문서는 오픈 전 초안이며, 정식 오픈 전에 법률 검토를 거쳐 확정합니다.</b></p>"
+    ].join("")
+  }
+};
+
+window.openLegal = function (kind) {
+  const doc = LEGAL_DOCS[kind];
+  if (!doc) return;
+  const box = $("legal-modal");
+  if (!box) return;
+  $("lg-title").textContent = doc.title;
+  $("lg-sub").textContent = doc.sub;
+  $("lg-body").innerHTML = doc.body;
+  box.classList.remove("hidden");
+  const panel = box.querySelector(".lg-box");
+  if (panel) panel.scrollTop = 0;
+  try { document.body.style.overflow = "hidden"; } catch (e) {}
+};
+
+window.closeLegal = function () {
+  const box = $("legal-modal");
+  if (box) box.classList.add("hidden");
+  try { document.body.style.overflow = ""; } catch (e) {}
+};
+
+const legalModal = $("legal-modal");
+if (legalModal) {
+  legalModal.addEventListener("click", e => { if (e.target === legalModal) window.closeLegal(); });
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") window.closeLegal(); });
 
 /* ─────────────────────────────────────────────
    화면 전환
@@ -3929,7 +4133,6 @@ window.csSend = function () {
    시작
    ───────────────────────────────────────────── */
 syncKrUI();
-ptApplyMail();
 renderGrid();
 updateCartCnt();
 if (location.hash === "#partner") openPartner();
