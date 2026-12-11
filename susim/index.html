@@ -526,6 +526,7 @@
   .d-price-row .off { font-size: 18px; }
   .d-price-row .price { font-size: 29px; font-weight: 800; letter-spacing: -.03em; }
   .d-price-row .price-unit { font-size: 14px; color: var(--ink); font-weight: 600; }
+  .save-line:empty { display: none; }
   .save-line {
     display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
     background: var(--cobalt-soft); color: var(--cobalt); font-size: 11.5px; font-weight: 700;
@@ -998,6 +999,7 @@
   .st-note { font-size: 12.5px; line-height: 1.7; }
   .st-table th, .st-table td { font-size: 14.5px; padding: 12px 8px; line-height: 1.55; }
   .st-table th { font-size: 13px; }
+  .st-table th:not(:first-child), .st-table td:not(:first-child) { text-align: center; }
   .st-table td.fit { color: var(--cobalt); font-weight: 800; }
   .st-table td.na { color: #98a1ac; font-weight: 500; }
   .st-table tr.hl td { background: var(--cobalt-soft); }
@@ -2123,7 +2125,7 @@ const PRODUCTS = [
     krPrice: 108000, krPlace: "국내 최저가", price: 95000,
     img: "prod-gull-boots.jpg", soldout: false,
     optionGroups: [
-      { name: "사이즈", type: "text", items: [
+      { name: "사이즈", type: "text", def: 2, items: [
         { label: "230mm" },
         { label: "240mm" },
         { label: "250mm", note: "기본" },
@@ -3097,7 +3099,7 @@ function finFitBoxHTML(p, cur) {
   if (f3.s) {
     line = `발 실측 <b>${row.bare[0]}~${row.bare[1]}mm</b>는 맨발 <b>${cur}</b> — 같은 발에 3mm 뮤부츠를 신으면 <b>${f3.s}</b>`;
   } else if (f3.official.length) {
-    line = `발 실측 <b>${row.bare[0]}~${row.bare[1]}mm</b>는 맨발 <b>${cur}</b> — 3mm 뮤부츠를 신으면 <b>${f3.official.join("·")}</b>가 필요해 저희가 취급하지 않습니다`;
+    line = `발 실측 <b>${row.bare[0]}~${row.bare[1]}mm</b>는 맨발 <b>${cur}</b> — 3mm 뮤부츠를 신으면 <b>${f3.official.join("·")}</b>이 필요해 저희가 취급하지 않습니다`;
   } else {
     line = `발 실측 <b>${row.bare[0]}~${row.bare[1]}mm</b>는 맨발 <b>${cur}</b>`;
   }
@@ -3167,7 +3169,7 @@ window.pickFoot = function (mm) {
 /* ─────────────────────────────────────────────
    유틸
    ───────────────────────────────────────────── */
-const won = n => Number(n).toLocaleString("ko-KR");
+const won = n => Math.round(Number(n) || 0).toLocaleString("ko-KR");
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const $ = id => document.getElementById(id);
 
