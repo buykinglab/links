@@ -1184,11 +1184,9 @@
 
         <div class="pt-form-card">
           <form id="pt-form" novalidate onsubmit="return partnerSubmit(event)">
-            <!-- [Turnstile 자리] Cloudflare Workers/Supabase 로 옮길 때 아래 위젯을 켜고 서버에서 토큰을 검증합니다.
+            <!-- [Turnstile 자리] Cloudflare Workers/Supabase 로 옮길 때 이 자리에 Turnstile 위젯을 넣고 서버에서 토큰을 검증합니다.
                  지금은 Web3Forms 자체 스팸 필터 + 허니팟(botcheck) + 제출 쿨타임으로 막습니다.
-            <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY"></div>
-            <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-            -->
+                 연동 시: challenges.cloudflare.com 의 turnstile api 스크립트 + data-sitekey 위젯, 시크릿은 서버 환경변수로. -->
             <p class="pt-alert hidden" id="pt-alert" role="alert"></p>
             <div class="pt-row">
               <div class="pt-f">
