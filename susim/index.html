@@ -2977,6 +2977,563 @@ const SIZING = {
       "내용물은 용량의 80%까지만 채워야 상단을 말아 잠글 수 있습니다."
     ]
   },
+};
+
+
+/* ─────────────────────────────────────────────
+   GULL 핀 ↔ 뮤부츠 사이즈 매칭 (2026-12-11 사장님 지시)
+   · 출처: GULL 공식 부츠 대응표 (gull.kinugawa-net.co.jp MEW / WARP)
+     MEW  M: 맨발 25~26 · 3mm 24~25 · 5mm 23~24cm / L: 맨발 27~28 · 3mm 25~26 · 5mm 24~25cm
+     WARP 부츠 대응표는 MEW와 동일 (S 23~24 / M 25~26 / L 27~28 / XL 28~29cm)
+   · 3mm 뮤부츠 대응: 부츠 24cm → MS·M / 25cm → M·L / 26cm → L / 27cm → XL
+   · 화면에서는 mm로 계산한다.
+   ───────────────────────────────────────────── */
+const GULL_FINS = {
+  mew: [
+    { s: "XS", bare: [220, 230], b3: null,       b5: null },
+    { s: "S",  bare: [230, 240], b3: [220, 230], b5: null },
+    { s: "MS", bare: [240, 250], b3: [230, 240], b5: [220, 230] },
+    { s: "M",  bare: [250, 260], b3: [240, 250], b5: [230, 240] },
+    { s: "L",  bare: [270, 280], b3: [250, 260], b5: [240, 250] },
+    { s: "XL", bare: [280, 290], b3: [270, 280], b5: [250, 260] }
+  ],
+  gull_warp: [
+    { s: "S",  bare: [230, 240], b3: [220, 230], b5: null },
+    { s: "M",  bare: [250, 260], b3: [240, 250], b5: [230, 240] },
+    { s: "L",  bare: [270, 280], b3: [250, 260], b5: [240, 250] },
+    { s: "XL", bare: [280, 290], b3: [270, 280], b5: [250, 260] }
+  ]
+};
+const GULL_STOCK = { mew: ["M", "L"], gull_warp: ["M", "L"] };
+const GULL_BOOT_FIT = { "230mm": ["S", "MS"], "240mm": ["MS", "M"], "250mm": ["M", "L"], "260mm": ["L"], "270mm": ["XL"] };
+const GULL_BOOT_FOOT = { "230mm": "225~232mm", "240mm": "233~240mm", "250mm": "243~250mm", "260mm": "252~258mm", "270mm": "262~268mm" };
+const FIT_FEET = [240, 245, 250, 255, 260, 265, 270, 275, 280];
+let FIT_MM = null;
+
+/* 옵션 그룹에서 지금 고른 사이즈 라벨만 뽑는다 ("M · 25~26cm" → "M") */
+function sizePickOf(p, sel) {
+  const groups = p.optionGroups || [];
+  let gi = groups.findIndex(g => /사이즈/.test(g.name || ""));
+  if (gi < 0) gi = 0;
+  const g = groups[gi];
+  const it = g && g.items ? g.items[(sel || [])[gi]] : null;
+  return { gi, label: it ? String(it.label).split("·")[0].trim() : "" };
+}
+
+/* 발 실측(mm) + 신발 종류 → 맞는 핀 사이즈. 취급하지 않는 사이즈면 official에 공식 사이즈가 담긴다 */
+function finForFoot(model, mm, mode) {
+  const rows = GULL_FINS[model] || [];
+  const stock = GULL_STOCK[model] || [];
+  const within = rows.filter(r => r[mode] && mm >= r[mode][0] && mm <= r[mode][1]);
+  const ok = within.filter(r => stock.indexOf(r.s) >= 0);
+  if (ok.length) return { s: (mode === "bare" ? ok[0] : ok[ok.length - 1]).s, official: within.map(r => r.s) };
+  return { s: null, official: within.map(r => r.s) };
+}
+
+function finResultHTML(p, mm, cur) {
+  const one = mode => {
+    const f = finForFoot(p.id, mm, mode);
+    if (f.s) return `<b>${f.s}</b>`;
+    if (f.official.length) return `<span class="bad">${f.official.join("·")} 필요 (미취급)</span>`;
+    return `<span class="bad">공식 표에 없는 구간</span>`;
+  };
+  const b3 = finForFoot(p.id, mm, "b3");
+  const warn = (b3.s && cur && b3.s !== cur)
+    ? ` <span class="bad">→ 3mm 뮤부츠를 신으시면 지금 고르신 ${esc(cur)}이 아니라 ${b3.s}입니다.</span>`
+    : "";
+  return `발 <b>${mm}mm</b> 기준 — 맨발 ${one("bare")} · 3mm 뮤부츠 ${one("b3")} · 5mm 부츠 ${one("b5")}${warn}`;
+}
+
+function finFitBoxHTML(p, cur) {
+  const rows = GULL_FINS[p.id] || [];
+  const row = rows.find(r => r.s === cur);
+  if (!row) return "";
+  const rng = a => (a ? `${a[0]}~${a[1]}mm` : "—");
+  const mid = Math.round((row.bare[0] + row.bare[1]) / 2);
+  const f3 = finForFoot(p.id, mid, "b3");
+  let line;
+  if (f3.s) {
+    line = `발 실측 <b>${row.bare[0]}~${row.bare[1]}mm</b>는 맨발 <b>${cur}</b> — 같은 발에 3mm 뮤부츠를 신으면 <b>${f3.s}</b>`;
+  } else if (f3.official.length) {
+    line = `발 실측 <b>${row.bare[0]}~${row.bare[1]}mm</b>는 맨발 <b>${cur}</b> — 3mm 뮤부츠를 신으면 <b>${f3.official.join("·")}</b>이 필요해 저희가 취급하지 않습니다`;
+  } else {
+    line = `발 실측 <b>${row.bare[0]}~${row.bare[1]}mm</b>는 맨발 <b>${cur}</b>`;
+  }
+  const bootLine = row.b3 ? `3mm 뮤부츠를 신는 분은 발 <b>${rng(row.b3)}</b>까지 이 핀을 고르세요.` : "";
+  return `<div class="fit-box" id="fit-box">
+    <div class="fit-head">
+      <span class="fit-k">지금 선택하신 사이즈 기준</span>
+      <b class="fit-now">${esc(cur)}</b>
+      <span class="fit-src">GULL 공식 부츠 대응표</span>
+    </div>
+    <div class="fit-grid">
+      <div class="fit-cell"><span>맨발로 신을 때</span><b>${rng(row.bare)}</b></div>
+      <div class="fit-cell key"><span>3mm 뮤부츠 + 이 핀</span><b>${rng(row.b3)}</b><em>부츠를 신으면 핀은 한 사이즈 크게</em></div>
+      <div class="fit-cell"><span>5mm 부츠 + 이 핀</span><b>${rng(row.b5)}</b>${row.b5 ? "" : "<em>5mm는 미취급</em>"}</div>
+    </div>
+    <p class="fit-line">${line}. ${bootLine}</p>
+    <div class="fit-pick">
+      <span class="fit-pick-l">내 발 실측(mm)을 고르면 바로 맞춰 드립니다</span>
+      <div class="fit-btns">${FIT_FEET.map(mm => `<button data-mm="${mm}" class="${FIT_MM === mm ? "on" : ""}" onclick="pickFoot(${mm})">${mm}</button>`).join("")}</div>
+      <p class="fit-res${FIT_MM ? " show" : ""}" id="fit-res">${FIT_MM ? finResultHTML(p, FIT_MM, cur) : ""}</p>
+    </div>
+    <p class="fit-note">GULL 공식 부츠 대응표(3mm 뮤부츠 기준)를 그대로 옮긴 값입니다. 5mm 부츠와 XS·S·MS·XL은 저희가 들여오지 않습니다. 260~270mm는 공식 표에서 M(26cm)과 L(27cm) 사이가 비어 있어 상품 문의로 확인해 주세요.</p>
+  </div>`;
+}
+
+function bootFitBoxHTML(p, cur) {
+  const fins = GULL_BOOT_FIT[cur] || [];
+  const ok = fins.filter(f => (GULL_STOCK[p.id] || ["M", "L"]).indexOf(f) >= 0);
+  let finTxt, note;
+  if (!fins.length) { finTxt = "—"; note = ""; }
+  else if (!ok.length) { finTxt = "—"; note = `${fins.join("·")} 핀이 필요해 저희가 취급하지 않습니다`; }
+  else if (ok.length === 2) { finTxt = ok.join(" · "); note = "M은 딱 맞게, L은 여유 있게 맞습니다"; }
+  else { finTxt = ok[0]; note = `${ok[0]} 핀이 맞습니다`; }
+  return `<div class="fit-box" id="fit-box">
+    <div class="fit-head">
+      <span class="fit-k">지금 선택하신 부츠 기준</span>
+      <b class="fit-now">${esc(cur)}</b>
+      <span class="fit-src">GULL 공식 부츠 대응표</span>
+    </div>
+    <div class="fit-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+      <div class="fit-cell"><span>이 부츠에 맞는 발</span><b>${GULL_BOOT_FOOT[cur] || "—"}</b></div>
+      <div class="fit-cell key"><span>이 부츠에 맞는 핀</span><b>${finTxt}</b>${note ? `<em>${note}</em>` : ""}</div>
+    </div>
+    <p class="fit-line">부츠와 핀은 <b>다른 사이즈</b>입니다. ${esc(cur)} 부츠에는 핀 <b>${finTxt}</b>${ok.length === 2 ? " 중 하나" : ""}가 맞습니다.</p>
+    <p class="fit-note">GULL 공식 부츠 대응표(3mm 뮤부츠) 기준입니다. 부츠는 발 실측 길이와 같은 cm를 고르고, 발볼이 넓으면 한 사이즈 위를 고르세요. 230mm(S·MS)와 270mm(XL) 부츠에 맞는 핀은 취급하지 않습니다.</p>
+  </div>`;
+}
+
+function fitBoxHTML(p, sel) {
+  const cur = sizePickOf(p, sel).label;
+  if (GULL_FINS[p.id]) return finFitBoxHTML(p, cur);
+  if (GULL_BOOT_FIT[cur]) return bootFitBoxHTML(p, cur);
+  return "";
+}
+
+/* 발 실측 버튼 */
+window.pickFoot = function (mm) {
+  FIT_MM = Number(mm);
+  const p = DETAIL.p;
+  document.querySelectorAll(".fit-btns button").forEach(b => b.classList.toggle("on", Number(b.dataset.mm) === FIT_MM));
+  const res = $("fit-res");
+  if (!res || !p || !GULL_FINS[p.id]) return;
+  res.innerHTML = finResultHTML(p, FIT_MM, sizePickOf(p, DETAIL.sel).label);
+  res.classList.add("show");
+};
+
+/* ─────────────────────────────────────────────
+   유틸
+   ───────────────────────────────────────────── */
+const won = n => Math.round(Number(n) || 0).toLocaleString("ko-KR");
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const $ = id => document.getElementById(id);
+
+/* 사진 워터마크: logo-white.png(흰 로고)를 다크 캡슐에 얹고, 없으면 텍스트 마크 */
+function wm() {
+  return `<span class="wm"><img class="wm-i" src="logo-header.png" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()"><span class="wm-t">SUSIM</span></span>`;
+}
+
+function showToast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove("show"), 1900);
+}
+
+/* ─────────────────────────────────────────────
+   홈 · 검색
+   ───────────────────────────────────────────── */
+let curCat = "home";
+let curQuery = "";
+
+function onSearch(v) {
+  if (inPartner) {
+    leavePartner();
+    $("view-home").classList.remove("hidden");
+    $("catbar").classList.remove("hidden");
+  }
+  curQuery = (v || "").trim().toLowerCase();
+  const a = $("q2"), b = $("q");
+  if (a && a.value !== v) a.value = v;
+  if (b && b.value !== v) b.value = v;
+  renderGrid();
+}
+function toggleSearch() {
+  const el = $("m-search");
+  el.classList.toggle("open");
+  if (el.classList.contains("open")) $("q2").focus();
+}
+function jumpList(cat) {
+  curCat = cat;
+  document.querySelectorAll(".cat").forEach(x => x.classList.toggle("active", x.dataset.cat === cat));
+  renderGrid();
+  if (syncHero()) {
+    const top = $("catbar").getBoundingClientRect().top + window.scrollY - 58;
+    window.scrollTo({ top: top, behavior: "smooth" });
+  } else {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+/* 카테고리를 고르거나 검색어가 있으면 히어로·안내 배너를 감춰 상품 목록이 바로 보이게 한다 */
+function syncHero() {
+  const show = curCat === "home" && !curQuery;
+  document.querySelectorAll(".hero, .trust").forEach(el => { el.style.display = show ? "" : "none"; });
+  return show;
+}
+
+function renderGrid() {
+  syncHero();
+  const pool = visibleProducts();
+  let list = curCat === "home" ? pool : pool.filter(p => p.cat.includes(curCat));
+  if (curQuery) {
+    list = list.filter(p => (p.name + " " + p.country + " " + (p.sub || "")).toLowerCase().includes(curQuery));
+  }
+  $("list-count").textContent = "총 " + list.length + "개 상품";
+  const grid = $("prod-grid");
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">검색 결과가 없습니다. 다른 키워드로 찾아보세요.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(p => {
+    const dc = discPct(p.krPrice, p.price);
+    const cf = productCustoms(p, p.price);
+    return `
+      <button class="card ${p.soldout ? "is-sold" : ""}" onclick="openDetail('${p.id}')" aria-label="${esc(p.name)}">
+        <div class="card-img">
+          ${p.badge ? `<span class="badge${/^(BEST|SET)/.test(p.badge) ? " badge-hot" : ""}">${p.badge}</span>` : ""}
+          <img src="${p.img}" alt="${esc(p.name)}" decoding="async">
+          ${p.domestic ? `<span class="kr-chip">⚡ 국내 당일출발 · 통관부호 불필요</span>` : ""}
+          ${wm()}
+          ${p.soldout ? `<span class="sold-out">SOLD OUT</span>` : ""}
+        </div>
+        <div class="card-body">
+          <div class="card-line"><span class="cl-t">${esc(p.country)}</span>${cf ? `<span class="card-cf ${cf.over ? "tax" : "ok"}">${cf.over ? "관부가세 선결제" : "면세"}</span>` : ""}</div>
+          <div class="card-name">${esc(p.name)}</div>
+          <div class="price-row">
+            ${!p.soldout && dc > 0 ? `<span class="off">${pctText(dc)}%</span>` : ""}
+            <span class="price">${won(p.price)}</span><span class="price-unit">원</span>
+          </div>
+          <div class="orig">${esc(p.krPlace)} ${won(p.krPrice)}원</div>
+          <div class="card-meta"><span class="ck-ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${p.domestic ? "국내 재고 · 당일 출발" : "공식 검수 완료"}</div>
+        </div>
+      </button>`;
+  }).join("");
+}
+
+document.querySelectorAll(".cat").forEach(b => {
+  b.addEventListener("click", () => {
+    if (b.dataset.cat === "partner") { openPartner(); return; }
+    leavePartner();
+    hideAll();
+    $("view-home").classList.remove("hidden");
+    $("catbar").classList.remove("hidden");
+    document.querySelectorAll(".cat").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    curCat = b.dataset.cat;
+    renderGrid();
+    window.scrollTo({ top: 0, behavior: "auto" });
+  });
+});
+
+/* ─────────────────────────────────────────────
+   입점 문의 (Partner · Contact Us)
+   ───────────────────────────────────────────── */
+/* 접수 설정 ─────────────────────────────────────────────
+   받는 주소는 Web3Forms 쪽에만 있고, 이 페이지에는 두지 않습니다(화면·소스·스크립트 어디에도 없음).
+   폼은 키만 들고 api.web3forms.com 으로 보내고, 받는 주소·수신 대시보드는 서버 쪽에서 관리합니다.
+   Cloudflare Workers/Supabase 로 옮길 때는 PARTNER_ENDPOINT 를 자기 서버(예: api/partner)로 바꾸고
+   받는 주소·Turnstile 시크릿을 서버 환경변수로 옮깁니다. */
+const PARTNER_ENDPOINT = "https://api.web3forms.com/submit";
+const PARTNER_KEY = "2871c745-fd40-4904-9d0d-a9e1b24e17e2";
+const PARTNER_COOLDOWN_MS = 60000;            /* 같은 브라우저 연속 제출 쿨타임 60초 */
+const PARTNER_LAST_KEY = "susim_pt_last";     /* 마지막 제출 시각 */
+const PARTNER_LOG_KEY = "susim_partner_log";  /* 운영 매니저 '입점 문의 접수 내역'이 읽는 로컬 로그 */
+const PARTNER_MAX_FILE = 10 * 1024 * 1024;    /* 첨부 10MB 이하 */
+const PT_FILE_NOTE = "소개서 파일 첨부는 정식 서버(Cloudflare/Supabase) 연동 후 지원됩니다. 지금은 판매처·브랜드 URL이나 본문에 링크를 남겨 주세요. 본문 접수는 그대로 진행됩니다.";
+
+let inPartner = false;
+
+window.openPartner = function () {
+  inPartner = true;
+  hideAll();
+  $("view-partner").classList.remove("hidden");
+  $("catbar").classList.remove("hidden");
+  document.querySelectorAll(".cat").forEach(x => x.classList.toggle("active", x.dataset.cat === "partner"));
+  try { if (location.hash !== "#partner") history.replaceState(null, "", location.pathname + location.search + "#partner"); } catch (e) {}
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+function leavePartner() {
+  if (!inPartner) return;
+  inPartner = false;
+  try { if (location.hash === "#partner") history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+}
+
+function ptValues() {
+  const v = id => String(($(id) || {}).value || "").trim();
+  const el = $("pt-file");
+  const file = el && el.files && el.files[0] ? el.files[0] : null;
+  return {
+    brand: v("pt-brand"), person: v("pt-person"), phone: v("pt-phone"), email: v("pt-email"),
+    country: v("pt-country"), cat: v("pt-cat"), site: v("pt-site"), msg: v("pt-msg"),
+    file: file, fileName: file ? file.name : ""
+  };
+}
+
+function ptSiteUrl(site) {
+  if (!site) return "";
+  return /^https?:\/\//i.test(site) ? site : "https://" + site.replace(/^\/+/, "");
+}
+
+/* 같은 브라우저에서 60초 안에 다시 보내지 못하게 한다 */
+function ptCoolLeft() {
+  let t = 0;
+  try { t = Number(localStorage.getItem(PARTNER_LAST_KEY) || 0); } catch (e) {}
+  const left = PARTNER_COOLDOWN_MS - (Date.now() - t);
+  return left > 0 ? Math.ceil(left / 1000) : 0;
+}
+function ptCoolMark() { try { localStorage.setItem(PARTNER_LAST_KEY, String(Date.now())); } catch (e) {} }
+
+/* 접수 성공 기록 — 같은 브라우저(같은 주소)에서만 남는 테스트 로그. 운영 매니저 화면이 읽는다. */
+function ptLogAdd(d) {
+  try {
+    const arr = JSON.parse(localStorage.getItem(PARTNER_LOG_KEY) || "[]");
+    arr.unshift({
+      t: new Date().toISOString(),
+      brand: d.brand, person: d.person, email: d.email,
+      country: d.country || "", cat: d.cat || "", site: d.site || "",
+      file: d.fileName || "", via: "Web3Forms"
+    });
+    localStorage.setItem(PARTNER_LOG_KEY, JSON.stringify(arr.slice(0, 30)));
+  } catch (e) {}
+}
+
+/* 첨부파일 — 지금은 파일을 실제로 보내지 않는다. 용량과 안내를 정직하게 처리한다. */
+const ptFileEl = $("pt-file");
+if (ptFileEl) {
+  ptFileEl.addEventListener("change", function () {
+    const note = $("pt-file-note"), wrap = this.closest(".pt-f");
+    if (wrap) wrap.classList.remove("is-err");
+    const f = this.files && this.files[0];
+    if (!note) return;
+    if (!f) { note.classList.remove("warn"); note.textContent = PT_FILE_NOTE; return; }
+    if (f.size > PARTNER_MAX_FILE) {
+      note.classList.add("warn");
+      note.textContent = "10MB 를 넘는 파일입니다(" + (Math.round(f.size / 1024 / 1024 * 10) / 10) + "MB). 용량을 줄이거나 판매처·브랜드 URL과 본문에 링크를 남겨 주세요.";
+      if (wrap) wrap.classList.add("is-err");
+      return;
+    }
+    note.classList.add("warn");
+    note.textContent = "선택한 파일(" + f.name + ")은 지금 전송되지 않습니다. " + PT_FILE_NOTE;
+  });
+}
+
+/* 필수 항목만 검사한다 — 국가·취급 카테고리·사이트 URL·첨부파일은 선택. */
+const PT_FIELDS = [
+  ["pt-brand", "회사명/브랜드명"],
+  ["pt-person", "담당자 이름"],
+  ["pt-phone", "연락처"],
+  ["pt-email", "회신받을 이메일"],
+  ["pt-msg", "문의 내용"]
+];
+
+/* 칸을 고치기 시작하면 그 칸의 오류 표시를 바로 지운다 */
+document.querySelectorAll("#pt-form input, #pt-form select, #pt-form textarea").forEach(el => {
+  const ev = (el.tagName === "SELECT" || el.type === "checkbox") ? "change" : "input";
+  el.addEventListener(ev, () => {
+    const w = el.closest(".pt-f") || el.closest(".pt-consent");
+    if (w) w.classList.remove("is-err");
+  });
+});
+
+function ptClearErrors() {
+  document.querySelectorAll("#pt-form .is-err").forEach(el => el.classList.remove("is-err"));
+  const a = $("pt-alert");
+  if (a) { a.textContent = ""; a.classList.add("hidden"); }
+  const f = $("pt-fail");
+  if (f) f.classList.add("hidden");
+}
+
+function partnerSubmit(e) {
+  if (e) e.preventDefault();
+  const btn = $("pt-submit");
+  if (!btn || btn.disabled) return false;
+  ptClearErrors();
+
+  /* 스팸용 숨은 필드(허니팟 · botcheck): 봇만 채우므로 조용히 접수된 것처럼 끝낸다 */
+  if ($("pt-hp") && $("pt-hp").checked) { ptSuccess(); return false; }
+
+  /* 같은 브라우저 연속 제출 쿨타임 */
+  const alertEl = $("pt-alert");
+  const cool = ptCoolLeft();
+  if (cool > 0) {
+    alertEl.innerHTML = "<b>잠시 후 다시 시도해 주세요.</b> 스팸 방지를 위해 같은 브라우저에서는 " + cool + "초 뒤에 다시 보낼 수 있습니다.";
+    alertEl.classList.remove("hidden");
+    return false;
+  }
+
+  const miss = [];
+  PT_FIELDS.forEach(([id, label]) => {
+    const el = $(id);
+    if (!el) return;
+    if (!String(el.value || "").trim()) {
+      miss.push(label);
+      const w = el.closest(".pt-f");
+      if (w) w.classList.add("is-err");
+    }
+  });
+  const d = ptValues();
+  if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) {
+    if (miss.indexOf("회신받을 이메일") < 0) miss.push("회신받을 이메일 형식");
+    const w = $("pt-email").closest(".pt-f");
+    if (w) w.classList.add("is-err");
+  }
+  if (d.site && !/^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(:\d+)?([\/?#]\S*)?$/i.test(d.site)) {
+    miss.push("웹사이트 URL 형식");
+    const w = $("pt-site").closest(".pt-f");
+    if (w) w.classList.add("is-err");
+  }
+  if (d.file && d.file.size > PARTNER_MAX_FILE) {
+    miss.push("첨부파일 10MB 이하");
+    const w = $("pt-file").closest(".pt-f");
+    if (w) w.classList.add("is-err");
+  }
+  if ($("pt-agree") && !$("pt-agree").checked) {
+    miss.push("개인정보 수집·이용 동의");
+    const w = $("pt-agree").closest(".pt-consent");
+    if (w) w.classList.add("is-err");
+  }
+  if (miss.length) {
+    alertEl.innerHTML = "<b>확인이 필요합니다.</b> " + miss.join(", ") + " 부분을 채워 주세요.";
+    alertEl.classList.remove("hidden");
+    const first = document.querySelector("#pt-form .is-err");
+    if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+    return false;
+  }
+
+  const lines = [
+    "회사명 / 브랜드명: " + d.brand,
+    "담당자: " + d.person,
+    "연락처: " + d.phone,
+    "회신 이메일: " + d.email,
+    "국가: " + (d.country || "-"),
+    "취급 카테고리: " + (d.cat || "-"),
+    "사이트 URL: " + (d.site ? ptSiteUrl(d.site) : "-"),
+    "첨부파일: " + (d.fileName ? d.fileName + " (" + Math.max(1, Math.round(d.file.size / 1024)) + "KB · 서버 연동 전이라 파일 전송 없음 — 링크로 확인 필요)" : "-"),
+    "",
+    "[문의 내용]",
+    d.msg
+  ];
+
+  const payload = {
+    access_key: PARTNER_KEY,
+    botcheck: false,
+    subject: "[수심마켓 입점 문의] " + d.brand + " · " + d.person,
+    from_name: "SUSIM 입점 문의",
+    name: d.person,
+    email: d.email,
+    message: lines.join("\n"),
+    "회사명 / 브랜드명": d.brand,
+    "담당자 이름": d.person,
+    "연락처": d.phone,
+    "회신받을 이메일": d.email,
+    "국가": d.country || "-",
+    "취급 카테고리": d.cat || "-",
+    "사이트 URL": d.site ? ptSiteUrl(d.site) : "-",
+    "첨부파일": d.fileName || "-",
+    "개인정보 동의": "동의함",
+    "접수 페이지": "https://buykinglab.github.io/links/susim/#partner"
+  };
+
+  const label = btn.innerHTML;
+  btn.disabled = true;
+  btn.textContent = "보내는 중…";
+  fetch(PARTNER_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(payload)
+  })
+    .then(r => r.json().catch(() => ({ success: r.ok })))
+    .then(res => {
+      if (res && res.success) { ptCoolMark(); ptLogAdd(d); ptSuccess(); }
+      else ptFail();
+    })
+    .catch(() => ptFail())
+    .then(() => { btn.disabled = false; btn.innerHTML = label; });
+  return false;
+}
+
+function ptSuccess() {
+  const f = $("pt-form"), done = $("pt-done");
+  if (f) f.classList.add("hidden");
+  if (done) {
+    done.classList.remove("hidden");
+    done.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+function ptFail() {
+  const f = $("pt-fail");
+  if (f) {
+    f.classList.remove("hidden");
+    f.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+function ptReset() {
+  const f = $("pt-form");
+  if (f) { f.reset(); f.classList.remove("hidden"); }
+  const done = $("pt-done");
+  if (done) done.classList.add("hidden");
+  ptClearErrors();
+  const note = $("pt-file-note");
+  if (note) { note.classList.remove("warn"); note.textContent = PT_FILE_NOTE; }
+  const btn = $("pt-submit");
+  if (btn) { btn.disabled = false; btn.innerHTML = "입점 문의 보내기 <span class=\"arrow\">→</span>"; }
+  const card = document.querySelector("#view-partner .pt-form-card");
+  if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function ptRetry() {
+  const f = $("pt-fail");
+  if (f) f.classList.add("hidden");
+  const form = $("pt-form");
+  if (form) form.dispatchEvent(new Event("submit", { cancelable: true }));
+}
+
+/* ─────────────────────────────────────────────
+   이용약관 · 개인정보처리방침 (오픈 전 초안)
+   ───────────────────────────────────────────── */
+const LEGAL_DOCS = {
+  terms: {
+    title: "이용약관",
+    sub: "2026-12-11 초안 · 오픈 전 법률 검토 예정",
+    body: [
+      "<h4>제1조 (목적)</h4>",
+      "<p>이 약관은 수심마켓(이하 '회사')이 운영하는 온라인 쇼핑몰에서 제공하는 해외 구매대행 및 국내 사입 상품의 판매·배송·반품에 관한 회사와 이용자 사이의 권리·의무를 정합니다.</p>",
+      "<h4>제2조 (정의)</h4>",
+      "<ol><li>'이용자'란 이 사이트에 접속해 상품을 주문하거나 입점 문의를 남긴 사람을 말합니다.</li>",
+      "<li>'해외 구매대행'이란 이용자의 주문에 따라 회사가 해외 판매처에서 상품을 구매해 국내로 배송하는 것을 말합니다.</li></ol>",
+      "<h4>제3조 (약관의 효력과 변경)</h4>",
+      "<p>이 약관은 사이트에 게시함으로써 효력이 생깁니다. 회사가 약관을 바꿀 때는 시행일과 바뀐 내용을 사이트에 미리 알립니다.</p>",
+      "<h4>제4조 (주문과 계약 성립)</h4>",
+      "<p>이용자가 주문하고 회사가 접수 확인을 보낸 때 계약이 성립합니다. 해외 판매처의 품절·가격 변동으로 공급이 어려우면 회사는 이용자에게 알리고 주문을 취소하거나 환불합니다.</p>",
+      "<h4>제5조 (결제·배송)</h4>",
+      "<p>결제 수단과 배송 기간은 상품 페이지에 적힌 내용을 따릅니다. 해외 구매대행 상품은 관세청 개인통관고유부호가 필요하고, 면세 한도를 넘는 금액의 관부가세는 결제 시 예상 금액으로 함께 결제됩니다.</p>",
+      "<h4>제6조 (청약철회·반품)</h4>",
+      "<p>이용자는 상품을 받은 날부터 7일 안에 청약철회를 할 수 있습니다. 단순 변심에 따른 반품 배송비는 실제 비용만큼 이용자가 부담하고, 상품의 훼손·사용으로 가치가 떨어졌거나 포장을 훼손한 경우 등은 청약철회가 제한될 수 있습니다. 불량·오배송은 회사가 전액 부담합니다.</p>",
+      "<h4>제7조 (환불)</h4>",
+      "<p>반품 상품을 확인한 뒤 3영업일 안에 결제 수단으로 환불합니다. 해외 반품이 필요한 경우 환불 시점이 늦어질 수 있으며, 그 경우 일정을 먼저 안내합니다.</p>",
+      "<h4>제8조 (회사의 의무와 면책)</h4>",
+      "<p>회사는 표시·광고한 내용과 다른 상품이 배송되지 않도록 관리합니다. 천재지변·통관 지연 등 회사가 통제할 수 없는 사유로 생긴 지연에 대해서는 책임을 지지 않으나, 진행 상황은 안내합니다.</p>",
+      "<h4>제9조 (분쟁 해결)</h4>",
+      "<p>이 약관에 정하지 않은 사항은 전자상거래 등에서의 소비자보호에 관한 법률, 소비자분쟁해결기준, 관계 법령과 상관례에 따릅니다.</p>",
+      "<p><b>※ 이 문서는 오픈 전 초안이며, 정식 오픈 전에 법률 검토를 거쳐 확정합니다.</b></p>"
+    ].join("")
+  },
   privacy: {
     title: "개인정보처리방침",
     sub: "2026-12-11 초안 · 오픈 전 법률 검토 예정",
