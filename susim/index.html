@@ -1160,7 +1160,7 @@
 <span id="top"></span>
 
 <div class="wrap">
-  <div class="notice" id="notice">3개국 직수입 · <b>중국 알리 직발송 무료배송</b> · 일본·미국만 배대지비 산정</div>
+  <div class="notice" id="notice">3개국 직수입 · <b>10만 원 이상 무료배송</b> · 배송비는 상품마다 자동 계산</div>
   <header class="hd">
     <div class="hd-in">
       <button class="logo" onclick="goHome()" aria-label="수심마켓 SUSIM 홈">
@@ -1214,7 +1214,7 @@
           <img class="hero-mark" src="logo-white.png" alt="수심마켓 SUSIM" width="2747" height="943">
           <p class="eyebrow">Ocean Edit · 2026 Winter</p>
           <h1>물 앞에서 가장<br><em>단정한</em> 준비</h1>
-          <p class="lede">일본·중국·미국에서 직접 들여온 다이빙 장비를 국내 시세와 나란히 놓고 골랐습니다. 중국은 알리 직발송으로 배송비 없이, 일본·미국은 통관 한 번으로 끝납니다.</p>
+          <p class="lede">일본·중국·미국에서 직접 들여온 다이빙 장비를 국내 시세와 나란히 놓고 골랐습니다. 10만 원 이상 담으면 배송비가 무료이고, 통관은 한 번으로 끝납니다.</p>
           <div class="hero-cta">
             <button class="btn btn-light" onclick="jumpList('home')">베스트 상품 보기</button>
             <button class="btn btn-ghost" onclick="openDetail('set_basic')">입문 4종 세트</button>
@@ -1245,7 +1245,7 @@
       </div>
       <div class="trust-i">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 7.5 16 20 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 12.5a8 8 0 1 1-5-7.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <div><h4>중국은 알리 직발송 무료배송</h4><p>배대지·배송비 0원 · 일본·미국만 무게·부피 산정</p></div>
+        <div><h4>10만 원 이상 무료배송</h4><p>그 아래는 상품·무게에 맞춰 배송비 자동 계산</p></div>
       </div>
       <div class="trust-i">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -1279,7 +1279,7 @@
         </div>
         <div>
           <h5>Shipping</h5>
-          <p id="ft-ship">직수입 영업일 7~12일 · 중국 무료배송 / 일본·미국 무게·부피별 산정</p>
+          <p id="ft-ship">직수입 영업일 7~12일 · 10만 원 이상 무료배송</p>
           <p class="fine">관세청 면세 한도는 미국 $200 · 일본·중국 $150이며, 넘으면 관세 8% + 부가세 10%가 붙습니다. 한도 초과분은 결제 시 예상 관부가세로 함께 선결제되어 통관 단계에서 추가 청구되지 않습니다.</p>
         </div>
       </div>
@@ -1321,7 +1321,7 @@
   <!-- 장바구니 -->
   <div id="view-cart" class="hidden panel">
     <h2>장바구니</h2>
-    <p class="p-lede" id="cart-lede">중국 직구 상품은 알리 직발송 무료배송(0원)이며, 일본·미국 직구 상품만 나라별 배대지 무게·부피별 배송비를 산정합니다.</p>
+    <p class="p-lede" id="cart-lede">주문 상품 합계 10만 원 이상이면 배송비가 무료입니다. 10만 원 미만은 상품과 무게에 맞춰 배송비가 자동으로 붙습니다.</p>
     <div id="cart-items"></div>
     <div id="cart-totals"></div>
   </div>
@@ -1594,7 +1594,7 @@
    ───────────────────────────────────────────── */
 const PRODUCTS = [
   {
-    id: "set_basic", cat: ["set", "bada"], badge: "SET 01", country: "수심마켓 단독", pieces: 4,
+    id: "set_basic", cat: ["set", "bada"], badge: "SET 01", country: "수심마켓 단독", pieces: 4, freeShip: true,  /* 중국 자체 직배송 — 금액과 관계없이 무료 */
     weightKg: 1.2, volKg: 1.9, boxCm: "34×24×14",
     name: "[입문 4종 세트] M206 마스크 + EVA 케이스 + 스트랩커버 + 건식 스노클",
     sub: "첫 장비를 한 번에, 마스크부터 스노클까지",
@@ -1628,7 +1628,7 @@ const PRODUCTS = [
     specs: { "구성": "마스크 + EVA 케이스 + 스트랩 커버 + 건식 스노클", "마스크": "4.0mm 강화유리 · 알루미늄 프레임", "추천": "오픈워터·프리다이빙 입문자" }
   },
   {
-    id: "set_bag", cat: ["set", "bada"], badge: "SET 02", country: "수심마켓 단독", pieces: 3,
+    id: "set_bag", cat: ["set", "bada"], badge: "SET 02", country: "수심마켓 단독", pieces: 3, freeShip: true,  /* 중국 자체 직배송 — 금액과 관계없이 무료 */
     weightKg: 0.85, volKg: 1.67, boxCm: "40×25×10",
     name: "[망가방 3종 세트] 사각 메쉬백 + 파라코드 스트랩 + 스냅볼트",
     sub: "젖은 장비를 그대로 담고, 말리고, 들고 다니는 구성",
@@ -1693,7 +1693,7 @@ const PRODUCTS = [
     specs: { "구성": "SMB 1.5m + 스풀 30m + 스냅볼트", "재질": "210D 나일론 · 알루미늄 · 316 스테인리스", "컬러": "형광 오렌지" }
   },
   {
-    id: "m206", cat: ["bada", "cn"], badge: "BEST", country: "중국 직수입",
+    id: "m206", cat: ["bada", "cn"], badge: "BEST", country: "중국 직수입", freeShip: true,  /* 중국 자체 직배송 — 금액과 관계없이 무료 */
     weightKg: 0.45, volKg: 0.51, boxCm: "22×14×10",
     name: "M206 알루미늄 프레임 마스크",
     sub: "로우 볼륨 · 4.0mm 강화유리 · 액상 실리콘",
@@ -1724,7 +1724,7 @@ const PRODUCTS = [
     specs: { "렌즈": "4.0mm 강화유리", "프레임": "알루미늄 합금 (아노다이징)", "스커트": "액상 실리콘", "무게": "약 215g", "컬러": "스카이 블루", "구성": "단품 / EVA 하드케이스 (+9,900원)" }
   },
   {
-    id: "meshbag", cat: ["bada", "cn"], badge: "NEW", country: "중국 직수입",
+    id: "meshbag", cat: ["bada", "cn"], badge: "NEW", country: "중국 직수입", freeShip: true,  /* 중국 자체 직배송 — 금액과 관계없이 무료 */
     weightKg: 0.65, volKg: 1.32, boxCm: "38×26×8",
     name: "사각 다이빙 메쉬 망가방",
     sub: "사각 박스형 · 앞면 D링 2개 · 하드 몰디드 바닥",
@@ -1746,7 +1746,7 @@ const PRODUCTS = [
     specs: { "형태": "사각 박스형", "부착": "앞면 D링 2개", "바닥": "하드 몰디드 PVC", "소재": "PVC 코팅 메쉬" }
   },
   {
-    id: "paracord", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
+    id: "paracord", cat: ["bada", "cn"], badge: "", country: "중국 직수입", freeShip: true,  /* 중국 자체 직배송 — 금액과 관계없이 무료 */
     weightKg: 0.18, volKg: 0.35, boxCm: "26×16×5",
     name: "파라코드 어깨 스트랩 (316 스냅볼트 포함)",
     sub: "550 파라코드 코브라 매듭 · 메쉬백·BCD 겸용",
@@ -1773,7 +1773,7 @@ const PRODUCTS = [
     specs: { "소재": "550 파라코드", "직조": "코브라(솔로몬) 매듭", "구성": "스트랩 + 316 스냅볼트 2개" }
   },
   {
-    id: "strapcover", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
+    id: "strapcover", cat: ["bada", "cn"], badge: "", country: "중국 직수입", freeShip: true,  /* 중국 자체 직배송 — 금액과 관계없이 무료 */
     weightKg: 0.12, volKg: 0.14, boxCm: "18×12×4",
     name: "네오프렌 마스크 스트랩 커버",
     sub: "뒷머리 눌림과 머리카락 걸림을 줄이는 쿠션",
@@ -1799,7 +1799,7 @@ const PRODUCTS = [
     specs: { "소재": "네오프렌", "용도": "마스크 스트랩 쿠션", "컬러": "블랙" }
   },
   {
-    id: "snorkel", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
+    id: "snorkel", cat: ["bada", "cn"], badge: "", country: "중국 직수입", freeShip: true,  /* 중국 자체 직배송 — 금액과 관계없이 무료 */
     weightKg: 0.35, volKg: 0.42, boxCm: "42×10×6",
     name: "실리콘 건식 스노클",
     sub: "드라이탑 밸브 · 스플래시 가드 · 블루", 
@@ -1826,7 +1826,7 @@ const PRODUCTS = [
     specs: { "구조": "드라이탑", "소재": "실리콘 · PVC", "컬러": "블루 · 핑크" }
   },
   {
-    id: "snap", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
+    id: "snap", cat: ["bada", "cn"], badge: "", country: "중국 직수입", /* 중국 소싱처 미확정 — 알리 직배송 기준(10만 원 미만 배송비) */
     weightKg: 0.05, volKg: 0.05, boxCm: "12×8×3",
     name: "316 스테인리스 스냅볼트",
     sub: "염수에 강한 316L · 단품 또는 2개 세트",
@@ -1886,7 +1886,7 @@ const PRODUCTS = [
     checks: [
       { k: "정품", t: "일본 GULL 정품, 박스·보증 씰 동봉" },
       { k: "사이즈", t: "M 25~26cm / L 27~28cm (맨발 기준) · 3mm 뮤부츠를 신으면 한 사이즈 크게 · 셸블루와 토르말린 핑크는 공식 재고에 L이 없습니다" },
-      { k: "운임", t: "표시 가격에 국제운임이 반영되어 있고, 국내 배송비는 무게로 따로 계산됩니다" },
+      { k: "운임", t: "표시 가격에 국제운임이 반영되어 있고, 배송비는 주문 합계 10만 원 이상이면 무료입니다" },
       { k: "교환", t: "사이즈 교환은 수령 후 7일 이내 미사용 상태에서 가능" }
     ],
     specs: { "브랜드": "일본 GULL 정품", "소재": "천연 고무", "사이즈": "M(25~26cm) / L(27~28cm)", "무게": "약 750g (M)", "컬러": "셸블루·화이트·블랙·루비레드·토르말린핑크" }
@@ -1949,7 +1949,7 @@ const PRODUCTS = [
     specs: { "구성": "30m 스풀 + 316 더블엔더 스냅", "재질": "아노다이징 알루미늄 · 나일론 라인 · 316 스테인리스", "크기": "지름 9 × 폭 5cm", "무게": "약 300g (스냅 포함 340g)" }
   },
   {
-    id: "magnet", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
+    id: "magnet", cat: ["bada", "cn"], badge: "", country: "중국 직수입", /* 중국 소싱처 미확정 — 알리 직배송 기준(10만 원 미만 배송비) */
     weightKg: 0.1, volKg: 0.06, boxCm: "12×8×4",
     name: "알루미늄 마그네틱 호스 홀더",
     sub: "네오디뮴 자석 · 아노다이징 알루미늄 · 레드·블루",
@@ -1976,7 +1976,7 @@ const PRODUCTS = [
     specs: { "재질": "아노다이징 알루미늄 + 네오디뮴 자석", "무게": "약 50g", "컬러": "레드 · 블루" }
   },
   {
-    id: "pointer", cat: ["bada", "cn"], badge: "", country: "중국 직수입",
+    id: "pointer", cat: ["bada", "cn"], badge: "", country: "중국 직수입", /* 중국 소싱처 미확정 — 알리 직배송 기준(10만 원 미만 배송비) */
     weightKg: 0.15, volKg: 0.2, boxCm: "40×6×5",
     name: "알루미늄 다이빙 지시봉 35cm",
     sub: "버디 케어·펀다이빙 커뮤니케이션",
@@ -3654,7 +3654,7 @@ function priceBits(p, sel) {
 }
 function saveLineText(p, unit) {
   if (p.soldout) return "일시 품절 · 재입고 예정";
-  if (p.domestic) return "국내배송 1~2일 · 5만 원 이상 무료배송";
+  if (p.domestic) return "국내배송 1~2일 · 10만 원 이상 무료배송";
   /* 국내 최저가와 배송비·관부가세까지 따진 ‘이득’이 기준을 넘을 때만 표시하고, 아니면 아무 말도 쓰지 않는다.
      할인율(%)은 카드·상세·장바구니 모두 판매가 기준(discPct)만 쓰고, 결제액 기준 비교는 금액만 적는다. */
   const g = gainOf(p, 1, unitLanded(p, unit));
@@ -3835,9 +3835,12 @@ window.openDetail = function (id) {
     </section>` : "";
 
   const specRows = Object.entries(p.specs).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")
-    + (p.domestic ? "" : (isCnFree(p)
-        ? `<tr><th>배송</th><td>알리 직발송 무료배송 (배대지 비용 없음) · 무게·부피 산정 없음</td></tr>`
-        : `<tr><th>배송 무게</th><td>실무게 ${p.weightKg}kg · 부피무게 ${p.volKg}kg (${esc(p.boxCm)}cm ÷ 6,000) · 적용 ${shipKg(p).toFixed(2)}kg</td></tr>`));
+    + (p.domestic
+        ? `<tr><th>배송</th><td>국내배송 · 주문 합계 10만 원 이상 무료배송</td></tr>`
+        : (isCnFree(p)
+        ? `<tr><th>배송</th><td>무료배송 (금액과 관계없이 배송비 0원)</td></tr>`
+        : `<tr><th>배송</th><td>주문 합계 10만 원 이상 무료배송 · 미만 시 ${won(productShipFee(p, unit))}원</td></tr>
+           <tr><th>배송 무게</th><td>실무게 ${p.weightKg}kg · 부피무게 ${p.volKg}kg (${esc(p.boxCm)}cm ÷ 6,000) · 적용 ${shipKg(p).toFixed(2)}kg</td></tr>`));
 
   $("detail-content").innerHTML = `
     <div class="d-nav"><button onclick="goHome()" style="background:none;border:0;padding:0;color:var(--cobalt);font-size:12.5px;cursor:pointer;">← 목록으로</button> &nbsp;/&nbsp; ${esc(p.country)}</div>
@@ -3876,9 +3879,9 @@ window.openDetail = function (id) {
         </div>
 
         <div class="d-notes">
-          <div class="d-note"><b>배송</b><span>${p.domestic ? "국내 당일출발 · 영업일 기준 1~2일<br>평일 2시 이전 결제 · 5만 원 이상 무료" : (isCnFree(p)
-            ? "해외직구 · 영업일 기준 7~12일<br>알리 직발송 무료배송 (배대지 비용 없음)"
-            : `해외직구 · 영업일 기준 7~12일<br>무게·부피별 배대지 배송비 자동 산정 (<span class="nw">적용 ${shipKg(p).toFixed(2)}kg</span>)`)}</span></div>
+          <div class="d-note"><b>배송</b><span>${p.domestic ? "국내 당일출발 · 영업일 기준 1~2일<br>평일 2시 이전 결제 · 10만 원 이상 무료" : (isCnFree(p)
+            ? "해외직수입 · 영업일 기준 7~12일<br>무료배송 (금액과 관계없이 0원)"
+            : `해외직수입 · 영업일 기준 7~12일<br>10만 원 이상 무료 · 미만 시 ${won(productShipFee(p, unit))}원<br><span class="nw">무게·부피별 자동 계산 (적용 ${shipKg(p).toFixed(2)}kg)</span>`)}</span></div>
           ${p.domestic ? "" : `<div class="d-note"><b>통관</b><span>개인통관고유부호만 입력<br>별도 배대지 가입이 필요 없습니다</span></div>`}
           ${cf ? `<div class="d-note"><b>관부가세</b><span id="d-duty">${dutyNoteHTML(p, unit)}</span></div>` : ""}
           <div class="d-note"><b>교환</b><span>수령 후 7일 이내 미사용 시 가능</span></div>
@@ -4078,8 +4081,13 @@ function getCart() {
   }
   return out;
 }
-/* 배송비: 국내배송은 5만 원 이상 무료, 중국 직구는 알리 직발송 무료배송(0원), 일본·미국만 무게·부피로 배대지비 산정 */
-const KR_FREE_LIMIT = 50000;
+/* 배송비 (2026-12-13 대표님 지시로 교체)
+   · 주문 상품 합계 10만 원 이상 → 배송비 무료(0원)
+   · 중국 자체 직배송 상품(freeShip) → 금액과 관계없이 무료
+   · 10만 원 미만의 나머지는 상품 속성으로 자동 계산: 국내·중국 직배송 3,000원, 일본·미국 배대지 1kg까지 5,500원 + 0.5kg마다 1,200원 */
+const FREE_SHIP_LIMIT = 100000;
+const CN_PARCEL_FEE = 3000;   // 중국 알리 직배송(10만 원 미만) 국내 택배 기준
+const KR_PARCEL_FEE = 3000;   // 국내배송(10만 원 미만)
 const INT_SHIP_BASE = 5500;   // 1kg까지 (일본·미국 배대지)
 const INT_SHIP_STEP = 1200;   // 0.5kg마다 추가
 function shipOrigin(p) {
@@ -4088,18 +4096,28 @@ function shipOrigin(p) {
   if ((p.cat || []).includes("us") || (p.country || "").includes("미국")) return "미국";
   return "중국";
 }
-/* 2026-12-11 사장님 지시: 중국 상품은 알리 직발송(무료배송)이라 배대지를 쓰지 않는다 → 배송비 0원.
-   수심마켓 단독 세트(set_basic·set_bag)는 구성품이 모두 중국 직발송이라 중국으로 계산된다. */
-function isCnFree(p) { return shipOrigin(p) === "중국"; }
+/* 중국 자체 직배송(공장 직수입) 상품만 배송비 0원 — 상품 데이터의 freeShip 플래그로 표시한다.
+   알리익스프레스 소싱 상품은 자체 직배송이 아니라서 10만 원 미만이면 배송비가 붙는다. */
+function isCnFree(p) { return p.freeShip === true; }
 function shipKg(p) { return Math.max(Number(p.weightKg) || 0, Number(p.volKg) || 0); }
 function intlShipFee(kg) {          // 일본·미국 배대지 요율 (1kg까지 5,500원 + 0.5kg마다 1,200원)
   if (!(kg > 0)) return 0;
   const steps = Math.ceil(Math.max(0, kg - 1) / 0.5);
   return INT_SHIP_BASE + steps * INT_SHIP_STEP;
 }
-/* 나라별 배송비: 중국 0원(알리 직발송), 일본·미국은 배대지 요율 */
-function originShipFee(origin, kg) { return origin === "중국" ? 0 : intlShipFee(kg); }
-function productShipFee(p) { return p.domestic ? 0 : originShipFee(shipOrigin(p), shipKg(p)); }
+/* 나라별 10만 원 미만 기본 배송비 */
+function originShipFee(origin, kg) {
+  if (origin === "국내") return KR_PARCEL_FEE;
+  if (origin === "중국") return CN_PARCEL_FEE;
+  return intlShipFee(kg);
+}
+/* 상품 하나(또는 한 줄) 기준 배송비: 중국 자체 직배송·10만 원 이상이면 0원 */
+function shipFeeFor(p, goodsWon) {
+  if (p.freeShip === true) return 0;
+  if ((Number(goodsWon) || 0) >= FREE_SHIP_LIMIT) return 0;
+  return originShipFee(shipOrigin(p), shipKg(p));
+}
+function productShipFee(p, unit) { return shipFeeFor(p, Number(unit) || 0); }
 
 /* ─────────────────────────────────────────────
    통관 · 관부가세 — 지역별 면세 한도와 관세 8% + 부가세 10%
@@ -4160,7 +4178,7 @@ function customsBadgeHTML(c) {
 }
 function productCustoms(p, unit) {
   if (p.domestic) return null;
-  return customsCalc(shipOrigin(p), goodsWonOf(unit), productShipFee(p));
+  return customsCalc(shipOrigin(p), goodsWonOf(unit), productShipFee(p, unit));
 }
 
 /* ─────────────────────────────────────────────
@@ -4183,7 +4201,7 @@ function gainOf(p, qty, payWon) {
 /* 1개 기준 실결제액(상품가 + 배송비 + 예상 관부가세) — 상세페이지·라인 판정에 사용 */
 function unitLanded(p, unit) {
   if (p.domestic) return Number(unit) || 0;
-  const fee = productShipFee(p);
+  const fee = productShipFee(p, unit);
   const cf = customsCalc(shipOrigin(p), goodsWonOf(unit), fee);
   return (Number(unit) || 0) + fee + cf.total;
 }
@@ -4226,12 +4244,10 @@ function syncKrUI() {
     : "직수입 상품은 개인통관부호가 필요합니다. 국내배송 상품은 지금 판매 준비 중입니다.";
   const ship = $("ft-ship");
   if (ship) ship.textContent = KR_SHOWN
-    ? "국내배송 1~2일 · 5만 원 이상 무료 / 직수입 영업일 7~12일 · 중국 무료배송, 일본·미국 무게·부피별 산정"
-    : "직수입 영업일 7~12일 · 중국 무료배송, 일본·미국 무게·부피별 산정";
+    ? "국내배송 1~2일 · 직수입 영업일 7~12일 · 10만 원 이상 무료배송"
+    : "직수입 영업일 7~12일 · 10만 원 이상 무료배송";
   const notice = $("notice");
-  if (notice) notice.innerHTML = KR_SHOWN
-    ? "3개국 직수입 · <b>⚡ 국내 5만 원↑ 무료</b> · 중국 알리 직발송 무료배송"
-    : "3개국 직수입 · <b>중국 알리 직발송 무료배송</b> · 일본·미국만 배대지비 산정";
+  if (notice) notice.innerHTML = "3개국 직수입 · <b>10만 원 이상 무료배송</b> · 배송비는 상품마다 자동 계산";
   if (!KR_SHOWN && curCat === "kr") {
     curCat = "home";
     document.querySelectorAll(".cat").forEach(x => x.classList.toggle("active", x.dataset.cat === "home"));
@@ -4317,10 +4333,10 @@ function renderCart() {
   const lede = $("cart-lede");
 
   const DUTY_LEDE = " 직구 상품의 물품가가 그 나라 면세 한도(미국 $200 · 일본·중국 $150)를 넘으면 예상 관부가세(관세 8% + 부가세 10%)를 아래에 계산해 결제 시 함께 선결제합니다. 한도 이내면 0원입니다.";
-  const SHIP_LEDE = "중국 직구 상품은 알리 직발송 무료배송(0원)이며, 일본·미국 직구 상품만 나라별 배대지 무게·부피별 배송비를 산정합니다.";
+  const SHIP_LEDE = "주문 상품 합계가 10만 원 이상이면 배송비가 무료입니다.";
   if (lede) lede.textContent = (rows.length && rows.every(r => r.p.domestic))
-    ? "국내배송 상품은 통관 없이 1~2일 안에 도착합니다. 국내배송 합계 5만 원 이상이면 배송비가 무료입니다."
-    : ((KR_SHOWN && rows.some(r => r.p.domestic)) ? "국내배송은 5만 원 이상이면 배송비가 무료입니다. " : "") + SHIP_LEDE + DUTY_LEDE;
+    ? "국내배송 상품은 통관 없이 1~2일 안에 도착합니다. 주문 상품 합계 10만 원 이상이면 배송비가 무료입니다."
+    : SHIP_LEDE + DUTY_LEDE;
 
   if (!rows.length) {
     el.innerHTML = `<div class="empty" style="padding:50px 0;">장바구니가 비어 있어요.</div>`;
@@ -4333,15 +4349,19 @@ function renderCart() {
 
   const krSum = krRows.reduce((a, r) => a + r.unit * r.q, 0);
   const inSum = inRows.reduce((a, r) => a + r.unit * r.q, 0);
-  const krFree = krSum >= 50000;
-  const krShip = krRows.length ? (krFree ? 0 : 3000) : 0;
+  /* 2026-12-13 대표님 지시: 주문 상품 합계 10만 원 이상이면 배송비 전부 무료.
+     그 아래에서도 중국 자체 직배송 상품(p.freeShip)만은 금액과 관계없이 0원이다. */
+  const goodsTotal = krSum + inSum;
+  const freeOrder = goodsTotal >= FREE_SHIP_LIMIT;
+  const krShip = (!krRows.length || freeOrder) ? 0 : KR_PARCEL_FEE;
 
   const byOrigin = { "중국": [], "일본": [], "미국": [] };
   inRows.forEach(r => { byOrigin[shipOrigin(r.p)].push(r); });
   const intlEntries = Object.entries(byOrigin).filter(([, list]) => list.length > 0).map(([org, list]) => {
-    const kg = list.reduce((a, r) => a + shipKg(r.p) * r.q, 0);
-    const fee = originShipFee(org, kg);   // 중국은 알리 직발송 무료배송 0원, 일본·미국만 배대지 요율
-    return { org, kg, fee };
+    const paid = list.filter(r => r.p.freeShip !== true);   // 중국 자체 직배송 상품은 배송비 계산에서 뺀다
+    const kg = paid.reduce((a, r) => a + shipKg(r.p) * r.q, 0);
+    const fee = (freeOrder || !paid.length) ? 0 : originShipFee(org, kg);
+    return { org, kg, fee, freeCount: list.length - paid.length };
   });
   const inShip = intlEntries.reduce((a, e) => a + e.fee, 0);
 
@@ -4356,12 +4376,13 @@ function renderCart() {
   const share = {};
   intlEntries.forEach(e => {
     const list = byOrigin[e.org];
-    const kgTot = list.reduce((a, r) => a + shipKg(r.p) * r.q, 0) || 1;
+    const paid = list.filter(r => r.p.freeShip !== true);
+    const kgTot = paid.reduce((a, r) => a + shipKg(r.p) * r.q, 0) || 1;
     const goodsTot = list.reduce((a, r) => a + goodsWonOf(r.unit) * r.q, 0) || 1;
     const cf = customs.find(c => c.origin === e.org);
     list.forEach(r => {
       share[r.key] = {
-        ship: e.fee * ((shipKg(r.p) * r.q) / kgTot),
+        ship: (r.p.freeShip === true || !e.fee) ? 0 : e.fee * ((shipKg(r.p) * r.q) / kgTot),
         duty: (cf && cf.over) ? cf.total * ((goodsWonOf(r.unit) * r.q) / goodsTot) : 0
       };
     });
@@ -4405,17 +4426,17 @@ function renderCart() {
     : "";
 
   const shipRows = [
-    krRows.length ? `<div class="row"><span>배송비 · 국내배송 <em style="font-style:normal;color:var(--ink-3);">(${krFree ? "5만 원 이상 무료" : "5만 원 미만"})</em></span><span>${krFree ? "무료" : "+" + won(krShip) + "원"}</span></div>` : "",
-    ...intlEntries.map(e => e.org === "중국"
-      ? `<div class="row"><span>배송비 · 중국 알리 직발송</span><span style="color:var(--cobalt);font-weight:700;">0원 (무료배송)</span></div>`
-      : `<div class="row"><span>배송비 · ${e.org} 배대지 <em style="font-style:normal;color:var(--ink-3);">(${e.kg.toFixed(1)}kg 합산)</em></span><span style="color:var(--rose);font-weight:600;">+${won(e.fee)}원</span></div>`),
+    krRows.length ? `<div class="row"><span>배송비 · 국내배송 <em style="font-style:normal;color:var(--ink-3);">(${freeOrder ? "10만 원 이상 무료" : "10만 원 미만"})</em></span><span>${krShip ? "+" + won(krShip) + "원" : "무료"}</span></div>` : "",
+    ...intlEntries.map(e => `<div class="row"><span>배송비 · ${e.org === "중국" ? "중국 직수입" : e.org + " 배대지"} <em style="font-style:normal;color:var(--ink-3);">(${e.fee ? (e.org === "중국" ? "10만 원 미만" : e.kg.toFixed(1) + "kg 합산") : "무료배송"})</em></span><span style="color:${e.fee ? "var(--rose)" : "var(--cobalt)"};font-weight:${e.fee ? 600 : 700};">${e.fee ? "+" + won(e.fee) + "원" : "0원 (무료배송)"}</span></div>`),
     intlEntries.length ? `<div class="row"><span>예상 관부가세 <em style="font-style:normal;color:var(--ink-3);">(선결제)</em></span><span style="color:${dutyTotal ? "var(--rose)" : "var(--ink-2)"};font-weight:600;">${dutyTotal ? "+" + won(dutyTotal) + "원" : "0원 (면세)"}</span></div>` : ""
   ].join("");
 
-  const jpUsShip = intlEntries.some(e => e.org !== "중국");
+  const jpUsShip = intlEntries.some(e => e.org !== "중국" && e.fee > 0);
   const shipNote = [
-    krRows.length ? "국내배송은 5만 원 이상이면 배송비가 면제됩니다." : "",
-    inRows.length ? SHIP_LEDE + (jpUsShip ? " 일본·미국 배송비는 실무게·부피무게(가로×세로×높이÷6,000) 중 큰 값을 합산해 1kg까지 5,500원, 이후 0.5kg마다 1,200원으로 산정합니다." : "") : ""
+    freeOrder
+      ? "상품 합계가 10만 원 이상이라 배송비가 무료입니다."
+      : "상품 합계 10만 원 미만은 상품과 무게에 맞춰 배송비가 붙고, 10만 원 이상이면 무료입니다.",
+    jpUsShip ? "일본·미국 배송비는 실무게·부피무게(가로×세로×높이÷6,000) 중 큰 값을 합산해 1kg까지 5,500원, 이후 0.5kg마다 1,200원으로 산정합니다." : ""
   ].filter(Boolean).join(" ");
 
   tot.innerHTML = `
@@ -4499,7 +4520,7 @@ function csAnswer(q) {
     return "개인통관고유부호는 관세청 유니패스(unipass.customs.go.kr)에서 바로 발급됩니다. P로 시작하는 13자리를 결제 화면에 한 번만 입력해 주세요. 이름과 휴대폰 번호가 주문자와 같아야 통관이 막히지 않습니다.";
   }
   if (/배송|며칠|언제|도착|기간/.test(t)) {
-    return "해외 직수입 상품은 결제 후 영업일 기준 7~12일 안에 도착합니다. 통관이 길어지면 개별로 안내드립니다. 중국 직구 상품은 알리 직발송으로 배송비가 0원(무료배송)이고, 일본·미국 직구 상품만 무게와 부피로 배대지 배송비가 계산됩니다. 국내배송 상품은 5만 원 이상이면 무료입니다. 세트 상품은 구성품을 한 박스로 합배송합니다.";
+    return "해외 직수입 상품은 결제 후 영업일 기준 7~12일 안에 도착합니다. 통관이 길어지면 개별로 안내드립니다. 배송비는 주문 상품 합계 10만 원 이상이면 무료이고, 그 아래는 상품에 따라 자동으로 붙습니다(국내·중국 직배송 3,000원, 일본·미국은 무게·부피로 계산). 세트 상품은 구성품을 한 박스로 합배송합니다.";
   }
   if (/교환|반품|환불|취소|사이즈교환/.test(t)) {
     return "수령 후 7일 이내, 사용하지 않은 상태라면 교환·반품이 가능합니다. 단순 변심은 왕복 배송비가 발생하고, 핀·마스크는 위생상 개봉 후 교환이 어렵습니다. 주문번호와 사진을 함께 남겨주시면 바로 접수해 드릴게요.";
@@ -4508,7 +4529,7 @@ function csAnswer(q) {
     return "상품명을 함께 남겨주시면 사이즈·소재를 정확히 확인해 드립니다. 예를 들어 GULL 뮤 핀은 M(25~26cm)·L(27~28cm), 메쉬백은 S(소품용)·M(중형)·L(대형 풀장비)로 나갑니다. 상세페이지 '상세 스펙'에도 같은 내용이 정리되어 있어요.";
   }
   if (/할인|쿠폰|무료배송|결제|가격/.test(t)) {
-    return "국내배송 상품은 5만 원 이상이면 배송비가 무료이고, 5만 원 미만은 3,000원입니다. 중국 직구 상품은 알리 직발송 무료배송(0원)이고, 일본·미국 직구 상품만 무게·부피로 배대지비를 계산합니다(1kg까지 5,500원, 이후 0.5kg마다 1,200원).";
+    return "배송비는 주문 상품 합계 10만 원 이상이면 무료입니다. 10만 원 미만은 국내배송·중국 직배송 상품이 3,000원이고, 일본·미국 상품은 무게·부피로 계산합니다(1kg까지 5,500원, 이후 0.5kg마다 1,200원). 중국 자체 직배송 상품은 금액과 관계없이 무료입니다.";
   }
   if (/안녕|반가|감사|고마/.test(t)) {
     return "네, 반갑습니다. 상품명이나 궁금한 점을 남겨주시면 바로 확인해 드릴게요.";
