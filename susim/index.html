@@ -3460,7 +3460,7 @@ function renderGrid() {
         <div class="card-img">
           ${p.badge ? `<span class="badge${/^(BEST|SET)/.test(p.badge) ? " badge-hot" : ""}">${p.badge}</span>` : ""}
           <img src="${p.img}" alt="${esc(p.name)}" decoding="async">
-          ${p.domestic ? `<span class="kr-chip">⚡ 국내 당일출발 · 통관부호 불필요</span>` : ""}
+          ${p.domestic && !p.soldout ? `<span class="kr-chip">⚡ 국내 당일출발 · 통관부호 불필요</span>` : ""}
           ${wm()}
           ${p.soldout ? `<span class="sold-out">SOLD OUT</span>` : ""}
         </div>
@@ -3472,7 +3472,7 @@ function renderGrid() {
             <span class="price">${won(p.price)}</span><span class="price-unit">원</span>
           </div>
           <div class="orig">${esc(p.krPlace)} ${won(p.krPrice)}원</div>
-          <div class="card-meta"><span class="ck-ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${p.domestic ? "국내 재고 · 당일 출발" : "공식 검수 완료"}</div>
+          <div class="card-meta"><span class="ck-ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${p.soldout ? "일시 품절 · 재입고 예정" : p.domestic ? "국내 재고 · 당일 출발" : "공식 검수 완료"}</div>
         </div>
       </button>`;
   }).join("");
@@ -4112,7 +4112,7 @@ window.openDetail = function (id) {
 
       <div class="d-info">
         <div class="d-collection">${p.domestic ? "국내배송 — 수심마켓" : esc(p.country) + " — SUSIM Select"}</div>
-        ${p.domestic ? `<div class="kr-chip kr-chip-detail">⚡ 국내 당일출발 · 통관부호 불필요</div>` : ""}
+        ${p.domestic && !p.soldout ? `<div class="kr-chip kr-chip-detail">⚡ 국내 당일출발 · 통관부호 불필요</div>` : ""}
         <h1 class="d-title">${esc(p.name)}</h1>
         <p class="d-sub">${esc(p.sub || "")}</p>
         <div class="d-stars"><span class="s" style="display:inline-flex;"><svg viewBox="0 0 24 24" fill="none" width="13" height="13" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${p.domestic ? `<b>재고 보유 · 당일 출발</b><span>국내 창고에서 바로 발송</span>` : `<b>공식 검수 완료</b><span>정품 · 입고 전 3단계 검수</span>`}</div>
